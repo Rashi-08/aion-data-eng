@@ -1,0 +1,38 @@
+{
+  "validated_utc": "2026-12-12T07:34:58Z",
+  "checks": {
+    "osv": {
+      "expected_normalized_ok": 2670858,
+      "records_jsonl_zst": {
+        "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\osv\\20261211T202925Z\\records.jsonl.zst",
+        "size_bytes": 1077619791,
+        "valid_json_lines": 2670858
+      },
+      "records_count_match": true,
+      "identity_index_jsonl_zst": {
+        "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\osv\\20261211T202925Z\\identity_index.jsonl.zst",
+        "size_bytes": 97881318,
+        "valid_json_lines": 2670858
+      },
+      "index_count_match": true
+    },
+    "cwe": {
+      "expected_normalized_ok": 1477,
+      "records_jsonl_zst": {
+        "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\cwe\\20261212T071640Z\\records.jsonl.zst",
+        "size_bytes": 564649,
+        "valid_json_lines": 1477
+      },
+      "records_count_match": true
+    },
+    "mitre": {
+      "expected_normalized_ok": 31975,
+      "records_jsonl_zst": {
+        "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\mitre\\20261212T072502Z\\records.jsonl.zst",
+        "size_bytes": 8336257,
+        "valid_json_lines": 31975
+      },
+      "records_count_match": true
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "source": "osv",
+  "snapshot_id": "20261211T202925Z",
+  "snapshot_dir": "data/raw/osv/snapshots/20261211T202925Z",
+  "acquisition_method": "https_streaming_resumable",
+  "retrieval_started_utc": "2026-12-11T20:29:25Z",
+  "retrieval_completed_utc": "2026-12-11T21:09:11Z",
+  "documentation_url": "https://google.github.io/osv.dev/data/",
+  "source_version": {
+    "all_zip_x_goog_generation": "1797020366153789",
+    "all_zip_last_modified": "Fri, 11 Dec 2026 20:19:26 GMT",
+    "all_zip_etag": "\"dbb69934b134bb1a60e8f1c04f340a3e\"",
+    "modified_csv_x_goog_generation": "1797023019435168",
+    "modified_csv_last_modified": "Fri, 11 Dec 2026 21:03:39 GMT",
+    "modified_csv_latest_entry": "2026-12-11T21:01:09.824523067Z"
+  },
+  "licensing": {
+    "status": "mixed_upstream_licenses",
+    "attribution_required": true,
+    "notes": "OSV aggregates advisories from multiple upstream sources with different licenses (e.g., CC-BY 4.0, CC0 1.0, MIT, Apache 2.0, BSD, CC-BY-SA 4.0, and Chainguard CC-BY-NC-ND 4.0 / Chainguard License for Commercial Scanners). Individual JSON records do not embed a license field; licensing must be tracked per upstream source/ecosystem prefix per https://google.github.io/osv.dev/data/.",
+    "reference_url": "https://google.github.io/osv.dev/data/"
+  },
+  "artifacts": [
+    {
+      "url": "https://storage.googleapis.com/osv-vulnerabilities/all.zip",
+      "filename": "all.zip",
+      "local_path": "data/raw/osv/snapshots/20261211T202925Z/all.zip",
+      "size_bytes": 3333640271,
+      "sha256": "f8cfe5de71ef340ae8d6ffe29cb8e3efa285eddfe296ee5376f80d40654717c6",
+      "md5": "dbb69934b134bb1a60e8f1c04f340a3e",
+      "remote_md5_verified": true,
+      "retrieval_started_utc": "2026-12-11T20:29:25Z",
+      "retrieval_completed_utc": "2026-12-11T21:07:07Z",
+      "http_headers": {
+        "content_length": "3333640271",
+        "last_modified": "Fri, 11 Dec 2026 20:19:26 GMT",
+        "etag": "\"dbb69934b134bb1a60e8f1c04f340a3e\"",
+        "x_goog_generation": "1797020366153789",
+        "x_goog_metageneration": "1",
+        "x_goog_hash": "crc32c=6TlmZQ==, md5=27aZNLE0uxpg6PHATzQKPg=="
+      }
+    },
+    {
+      "url": "https://storage.googleapis.com/osv-vulnerabilities/modified_id.csv",
+      "filename": "modified_id.csv",
+      "local_path": "data/raw/osv/snapshots/20261211T202925Z/modified_id.csv",
+      "size_bytes": 177791325,
+      "sha256": "ce9cf5548488cb0f2fccf85fbb2f4f02f66c7fe41061b935a6e42db1f0fe4116",
+      "md5": "6d704025189aa5298670d1bc63c2d043",
+      "remote_md5_verified": true,
+      "retrieval_started_utc": "2026-12-11T21:07:07Z",
+      "retrieval_completed_utc": "2026-12-11T21:08:29Z",
+      "http_headers": {
+        "content_length": "177791325",
+        "last_modified": "Fri, 11 Dec 2026 21:03:39 GMT",
+        "etag": "\"6d704025189aa5298670d1bc63c2d043\"",
+        "x_goog_generation": "1797023019435168",
+        "x_goog_metageneration": "1",
+        "x_goog_hash": "crc32c=bbZ9JQ==, md5=bXBAJRiapSmGcNG8Y8LQQw=="
+      }
+    }
+  ],
+  "archive_inspection": {
+    "total_file_entries": 2670858,
+    "json_record_entries": 2670858,
+    "non_json_entries": [],
+    "non_json_entry_count": 0,
+    "declared_uncompressed_bytes": 16938521621,
+    "distinct_ecosystem_dirs": 1,
+    "top_ecosystem_dirs": {
+      "[ROOT]": 2670858
+    },
+    "full_crc_tested": false
+  },
+  "modified_index_inspection": {
+    "row_count": 3106652,
+    "latest_modified_in_csv": "2026-12-11T21:01:09.824523067Z",
+    "earliest_modified_in_csv": "2010-11-06T00:00:00Z",
+    "first_rows_sample": [
+      {
+        "modified": "2026-12-11T21:01:09.824523067Z",
+        "record_path": "GIT/CVE-2026-86468"
+      },
+      {
+        "modified": "2026-12-11T21:01:09.765505418Z",
+        "record_path": "GIT/CVE-2026-82337"
+      },
+      {
+        "modified": "2026-12-11T21:01:09.73973313Z",
+        "record_path": "GIT/CVE-2026-82310"
+      },
+      {
+        "modified": "2026-12-11T21:01:09.675332349Z",
+        "record_path": "GIT/CVE-2026-82311"
+      },
+      {
+        "modified": "2026-12-11T21:01:09.636304806Z",
+        "record_path": "GIT/CVE-2026-82355"
+      }
+    ]
+  }
+}

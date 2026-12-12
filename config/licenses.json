@@ -1,0 +1,373 @@
+{
+  "schema_note": "Official dataset/upstream licensing documented from https://google.github.io/osv.dev/data/, https://cwe.mitre.org/about/termsofuse.html, and https://github.com/mitre-attack/attack-stix-data. Records whose upstream prefix or ecosystem cannot be mapped unambiguously are flagged as 'unclear_or_unverified' rather than guessed.",
+  "osv_id_prefix_licenses": {
+    "GHSA-": {
+      "upstream_source": "GitHub Advisory Database",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "PYSEC-": {
+      "upstream_source": "PyPI Advisory Database",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "GO-": {
+      "upstream_source": "Go Vulnerability Database",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "RUSTSEC-": {
+      "upstream_source": "Rust Advisory Database",
+      "spdx_id": "CC0-1.0",
+      "attribution_required": false,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "DRUPAL-": {
+      "upstream_source": "Drupal Advisory Database",
+      "spdx_id": "MIT",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "GSD-": {
+      "upstream_source": "Global Security Database",
+      "spdx_id": "CC0-1.0",
+      "attribution_required": false,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "OSV-": {
+      "upstream_source": "OSS-Fuzz",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "RLSA-": {
+      "upstream_source": "Rocky Linux",
+      "spdx_id": "BSD",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "RXSA-": {
+      "upstream_source": "Rocky Linux",
+      "spdx_id": "BSD",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "ALSA-": {
+      "upstream_source": "AlmaLinux",
+      "spdx_id": "MIT",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "ALEA-": {
+      "upstream_source": "AlmaLinux",
+      "spdx_id": "MIT",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "ALBA-": {
+      "upstream_source": "AlmaLinux",
+      "spdx_id": "MIT",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "HSEC-": {
+      "upstream_source": "Haskell Security Advisories",
+      "spdx_id": "CC0-1.0",
+      "attribution_required": false,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "RSEC-": {
+      "upstream_source": "RConsortium Advisory Database",
+      "spdx_id": "Apache-2.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "MAL-": {
+      "upstream_source": "OpenSSF Malicious Packages",
+      "spdx_id": "Apache-2.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "PSF-": {
+      "upstream_source": "Python Software Foundation Database",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "BIT-": {
+      "upstream_source": "Bitnami Vulnerability Database",
+      "spdx_id": "Apache-2.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "UBUNTU-": {
+      "upstream_source": "Ubuntu",
+      "spdx_id": "CC-BY-SA-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "share_alike_required": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "USN-": {
+      "upstream_source": "Ubuntu",
+      "spdx_id": "CC-BY-SA-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "share_alike_required": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "OPAM-": {
+      "upstream_source": "opam (OCaml package manager)",
+      "spdx_id": "CC0-1.0",
+      "attribution_required": false,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "EEF-": {
+      "upstream_source": "Erlang Ecosystem Foundation CNA",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "ASB-A-": {
+      "upstream_source": "Android",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "A-": {
+      "upstream_source": "Android",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "PUB-A-": {
+      "upstream_source": "Android",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "CURL-": {
+      "upstream_source": "Curl",
+      "spdx_id": "MIT",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "CGA-": {
+      "upstream_source": "Chainguard / Wolfi",
+      "spdx_id": "CC-BY-NC-ND-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": false,
+      "no_derivatives": true,
+      "warning": "Chainguard / Wolfi advisories are licensed under CC-BY-NC-ND 4.0 / Chainguard License for Commercial Scanners. Verify commercial/derivative rights before downstream redistribution.",
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "DSA-": {
+      "upstream_source": "Debian Security Advisories",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "DLA-": {
+      "upstream_source": "Debian Security Advisories",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "DTSA-": {
+      "upstream_source": "Debian Security Advisories",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "DEBIAN-": {
+      "upstream_source": "Debian Security Advisories",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "ALPINE-": {
+      "upstream_source": "Alpine SecDB",
+      "spdx_id": "CC-BY-SA-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "share_alike_required": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "CVE-": {
+      "upstream_source": "NVD and CVEListV5 CVEs converted by OSV.dev (or upstream CVE-keyed conversions)",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "note": "Check zip ecosystem directory (e.g. Alpine vs Ubuntu vs NVD/CVE) because CVE-prefixed records may appear in converted distribution feeds (e.g. Alpine SecDB CC-BY-SA 4.0 or Ubuntu CC-BY-SA 4.0) as well as OSV CVE conversion (CC-BY 4.0).",
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "RHSA-": {
+      "upstream_source": "Red Hat Security Data",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "RHBA-": {
+      "upstream_source": "Red Hat Security Data",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "RHEA-": {
+      "upstream_source": "Red Hat Security Data",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "SUSE-": {
+      "upstream_source": "SUSE / openSUSE",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "openSUSE-": {
+      "upstream_source": "SUSE / openSUSE",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "JULIA-": {
+      "upstream_source": "Julia Security Advisories",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "OESA-": {
+      "upstream_source": "openEuler",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "AZL-": {
+      "upstream_source": "Azure Linux",
+      "spdx_id": "MIT",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "BELL-": {
+      "upstream_source": "BellSoft",
+      "spdx_id": "MIT",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "CLEANSTART-": {
+      "upstream_source": "CleanStart",
+      "spdx_id": "Apache-2.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "DHI-": {
+      "upstream_source": "Docker Hardened Images",
+      "spdx_id": "Apache-2.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "ECHO-": {
+      "upstream_source": "Echo",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "JLSEC-": {
+      "upstream_source": "Julia Security Advisories",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "MINI-": {
+      "upstream_source": "MinimOS",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "RHLW-": {
+      "upstream_source": "Red Hat Lightwell",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    },
+    "ASB-": {
+      "upstream_source": "Android",
+      "spdx_id": "CC-BY-4.0",
+      "attribution_required": true,
+      "commercial_use_allowed": true,
+      "reference_url": "https://google.github.io/osv.dev/data/"
+    }
+  },
+  "osv_ecosystem_dir_overrides": {
+    "Alpine": {
+      "upstream_source": "Alpine SecDB",
+      "spdx_id": "CC-BY-SA-4.0",
+      "attribution_required": true,
+      "share_alike_required": true
+    },
+    "Ubuntu": {
+      "upstream_source": "Ubuntu",
+      "spdx_id": "CC-BY-SA-4.0",
+      "attribution_required": true,
+      "share_alike_required": true
+    },
+    "Chainguard": {
+      "upstream_source": "Chainguard / Wolfi",
+      "spdx_id": "CC-BY-NC-ND-4.0",
+      "commercial_use_allowed": false,
+      "no_derivatives": true
+    },
+    "Wolfi": {
+      "upstream_source": "Chainguard / Wolfi",
+      "spdx_id": "CC-BY-NC-ND-4.0",
+      "commercial_use_allowed": false,
+      "no_derivatives": true
+    }
+  }
+}

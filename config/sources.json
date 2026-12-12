@@ -1,0 +1,31 @@
+{
+  "project": "AION Data Engineering (OSV, CWE, MITRE, NVD[reserved])",
+  "sources": {
+    "osv": {
+      "name": "Open Source Vulnerabilities (OSV)",
+      "dataset_url": "https://storage.googleapis.com/osv-vulnerabilities/all.zip",
+      "modified_index_url": "https://storage.googleapis.com/osv-vulnerabilities/modified_id.csv",
+      "documentation_url": "https://google.github.io/osv.dev/data/",
+      "schema_url": "https://ossf.github.io/osv-schema/",
+      "licensing_notes": "OSV aggregates multiple upstream vulnerability databases under distinct licenses (e.g., CC-BY 4.0, CC0 1.0, MIT, Apache 2.0, BSD, CC-BY-SA 4.0, and Chainguard CC-BY-NC-ND 4.0 / Chainguard License for Commercial Scanners). See https://google.github.io/osv.dev/data/ for source-by-source licensing; do not assume uniform licensing across records."
+    },
+    "cwe": {
+      "name": "MITRE Common Weakness Enumeration (CWE)",
+      "dataset_url": "https://cwe.mitre.org/data/xml/cwec_latest.xml.zip",
+      "documentation_url": "https://cwe.mitre.org/data/downloads.html",
+      "schema_url": "https://cwe.mitre.org/data/xsd/cwe_schema_latest.xsd",
+      "terms_url": "https://cwe.mitre.org/about/termsofuse.html"
+    },
+    "mitre": {
+      "name": "MITRE ATT&CK (Enterprise, Mobile, ICS STIX 2.1)",
+      "repository_url": "https://github.com/mitre-attack/attack-stix-data.git",
+      "index_url": "https://api.github.com/repos/mitre-attack/attack-stix-data/contents/index.json",
+      "documentation_url": "https://github.com/mitre-attack/attack-stix-data/blob/master/USAGE.md",
+      "terms_url": "https://attack.mitre.org/resources/legal-and-branding/terms-of-use/"
+    },
+    "nvd": {
+      "status": "reserved_for_later_phase",
+      "notes": "Do not ingest in this phase."
+    }
+  }
+}

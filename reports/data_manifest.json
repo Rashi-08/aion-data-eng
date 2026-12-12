@@ -1,0 +1,564 @@
+{
+  "manifest_version": "2.0.0",
+  "generated_utc": "2026-12-12T07:40:01Z",
+  "dataset_scope": [
+    "osv",
+    "cwe",
+    "mitre",
+    "nvd(reserved)"
+  ],
+  "removed_independent_pipelines": [
+    "ghsa"
+  ],
+  "common_contract": {
+    "name": "aion_data_engineering_common_provenance_v2",
+    "external_d001_contract_found_in_repo": false,
+    "note": "No D001 schema file existed in workspace; implemented local common provenance contract v2.0.0."
+  },
+  "datasets": {
+    "osv": {
+      "snapshot_id": "20261211T202925Z",
+      "manifest_path": "manifests/osv_20261211T202925Z.manifest.json",
+      "source_version": {
+        "all_zip_x_goog_generation": "1797020366153789",
+        "all_zip_last_modified": "Fri, 11 Dec 2026 20:19:26 GMT",
+        "all_zip_etag": "\"dbb69934b134bb1a60e8f1c04f340a3e\"",
+        "modified_csv_x_goog_generation": "1797023019435168",
+        "modified_csv_last_modified": "Fri, 11 Dec 2026 21:03:39 GMT",
+        "modified_csv_latest_entry": "2026-12-11T21:01:09.824523067Z"
+      },
+      "retrieval_started_utc": "2026-12-11T20:29:25Z",
+      "retrieval_completed_utc": "2026-12-11T21:09:11Z",
+      "reconciliation": {
+        "source": "osv",
+        "snapshot_id": "20261211T202925Z",
+        "reconciled_utc": "2026-12-12T07:09:34Z",
+        "archive_vs_index": {
+          "all_zip_json_entries": 2670858,
+          "modified_csv_rows": 3106652,
+          "modified_csv_unique_ids": 2670948,
+          "in_zip_and_csv": 2670858,
+          "in_csv_not_in_zip_unresolved_skew": 90,
+          "in_zip_not_in_csv": 0,
+          "unresolved_skew_file": "data/quarantine/osv/20261211T202925Z/unresolved_index_skew.jsonl"
+        },
+        "normalized_reconciliation": {
+          "normalized_records_seen": 2670858,
+          "unique_normalized_ids": 2670858,
+          "duplicate_ids": 0,
+          "active_records": 2510396,
+          "withdrawn_records": 160462,
+          "active_plus_withdrawn_equals_total": true,
+          "contract_compliant": 2670858,
+          "contract_errors": 0,
+          "mentions_rejected_marker": 916,
+          "mentions_disputed_marker": 212,
+          "records_with_malformed_references": 20453
+        },
+        "licensing_and_redistribution": {
+          "spdx_breakdown": {
+            "CC-BY-NC-ND-4.0": 1562602,
+            "CC-BY-4.0": 586782,
+            "Apache-2.0": 286062,
+            "CC-BY-SA-4.0": 92316,
+            "UNVERIFIED": 65372,
+            "MIT": 57091,
+            "CC0-1.0": 15294,
+            "BSD": 5339
+          },
+          "redistribution_counts": {
+            "included_permissive_and_attribution": 950568,
+            "included_share_alike_cc_by_sa_4_0": 92316,
+            "excluded_restricted_or_unverified": 1627974,
+            "excluded:UNVERIFIED": 65372,
+            "excluded:CC-BY-NC-ND-4.0": 1562602
+          },
+          "redistribution_manifest_path": "data/bundles/osv_redistributable/20261211T202925Z/redistribution_manifest.json"
+        }
+      },
+      "normalized_summary_path": "data/normalized/osv/20261211T202925Z/summary.json",
+      "output_validation": {
+        "expected_normalized_ok": 2670858,
+        "records_jsonl_zst": {
+          "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\osv\\20261211T202925Z\\records.jsonl.zst",
+          "size_bytes": 1077619791,
+          "valid_json_lines": 2670858
+        },
+        "records_count_match": true,
+        "identity_index_jsonl_zst": {
+          "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\osv\\20261211T202925Z\\identity_index.jsonl.zst",
+          "size_bytes": 97881318,
+          "valid_json_lines": 2670858
+        },
+        "index_count_match": true
+      },
+      "checksum_verification": {
+        "source": "osv",
+        "snapshot_id": "20261211T202925Z",
+        "manifest_path": "manifests/osv_20261211T202925Z.manifest.json",
+        "verified_utc": "2026-12-12T07:34:48Z",
+        "status": "PASS",
+        "artifacts": [
+          {
+            "filename": "all.zip",
+            "local_path": "data/raw/osv/snapshots/20261211T202925Z/all.zip",
+            "exists": true,
+            "expected_size_bytes": 3333640271,
+            "actual_size_bytes": 3333640271,
+            "size_match": true,
+            "expected_sha256": "f8cfe5de71ef340ae8d6ffe29cb8e3efa285eddfe296ee5376f80d40654717c6",
+            "actual_sha256": "f8cfe5de71ef340ae8d6ffe29cb8e3efa285eddfe296ee5376f80d40654717c6",
+            "sha256_match": true,
+            "zip_valid": true,
+            "ok": true
+          },
+          {
+            "filename": "modified_id.csv",
+            "local_path": "data/raw/osv/snapshots/20261211T202925Z/modified_id.csv",
+            "exists": true,
+            "expected_size_bytes": 177791325,
+            "actual_size_bytes": 177791325,
+            "size_match": true,
+            "expected_sha256": "ce9cf5548488cb0f2fccf85fbb2f4f02f66c7fe41061b935a6e42db1f0fe4116",
+            "actual_sha256": "ce9cf5548488cb0f2fccf85fbb2f4f02f66c7fe41061b935a6e42db1f0fe4116",
+            "sha256_match": true,
+            "zip_valid": null,
+            "ok": true
+          }
+        ]
+      }
+    },
+    "cwe": {
+      "snapshot_id": "20261212T071640Z",
+      "manifest_path": "manifests/cwe_20261212T071640Z.manifest.json",
+      "source_version": {
+        "catalog_version": "5.0",
+        "catalog_date": "2026-10-28",
+        "xml_member_filename": "cwec_v5.0.xml",
+        "http_last_modified": "Tue, 27 Oct 2026 19:46:06 GMT",
+        "http_etag": null,
+        "zip_size_bytes": 2119263
+      },
+      "retrieval_started_utc": "2026-12-12T07:16:40Z",
+      "retrieval_completed_utc": "2026-12-12T07:16:54Z",
+      "summary": {
+        "source": "cwe",
+        "snapshot_id": "20261212T071640Z",
+        "catalog_version": "5.0",
+        "catalog_date": "2026-10-28",
+        "xml_sha256": "47165a9593def89c69b9ef50c34d99ac68db55df8373613e85e9cc9ceecefb1d",
+        "started_utc": "2026-12-12T07:18:27Z",
+        "completed_utc": "2026-12-12T07:18:29Z",
+        "output_records_path": "data/normalized/cwe/20261212T071640Z/records.jsonl.zst",
+        "quarantine_records_path": "data/quarantine/cwe/20261212T071640Z/quarantined.jsonl",
+        "counts": {
+          "total_elements_scanned": 1477,
+          "parsed_ok": 1477,
+          "normalized_ok": 1477,
+          "records_with_observed_cve_examples": 596,
+          "records_with_capec_links": 336
+        },
+        "unique_cwe_ids": 1477,
+        "dangling_related_weakness_targets": 0,
+        "record_kind_breakdown": {
+          "weakness": 984,
+          "grouping": 431,
+          "view": 62
+        },
+        "status_breakdown": {
+          "Incomplete": 701,
+          "Draft": 520,
+          "Deprecated": 67,
+          "Stable": 91,
+          "Obsolete": 98
+        },
+        "weakness_abstraction_breakdown": {
+          "Variant": 300,
+          "Base": 536,
+          "Class": 131,
+          "Pillar": 10,
+          "Compound": 7
+        },
+        "mapping_usage_breakdown": {
+          "Allowed": 755,
+          "Allowed-with-Review": 100,
+          "Prohibited": 578,
+          "Discouraged": 44
+        },
+        "quarantine_reason_counts": {},
+        "licensing": {
+          "spdx_id": "MITRE-CWE-TOU",
+          "upstream_source": "MITRE Common Weakness Enumeration (CWE)",
+          "license_status": "verified_official_terms_of_use",
+          "attribution_required": true,
+          "attribution_text": "CWE (version 5.0): Copyright © The MITRE Corporation. Licensed under the CWE Terms of Use (royalty-free for research, development, and commercial use provided copyright and Terms of Use notice are reproduced).",
+          "commercial_use_allowed": true,
+          "share_alike_required": false,
+          "no_derivatives": false,
+          "internal_processing_permitted": true,
+          "redistribution_eligible": true,
+          "redistribution_restriction_reason": "mitre_copyright_and_tou_notice_required",
+          "source_url": "https://cwe.mitre.org/about/termsofuse.html",
+          "warning": null
+        }
+      },
+      "output_validation": {
+        "expected_normalized_ok": 1477,
+        "records_jsonl_zst": {
+          "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\cwe\\20261212T071640Z\\records.jsonl.zst",
+          "size_bytes": 564649,
+          "valid_json_lines": 1477
+        },
+        "records_count_match": true
+      },
+      "checksum_verification": {
+        "source": "cwe",
+        "snapshot_id": "20261212T071640Z",
+        "manifest_path": "manifests/cwe_20261212T071640Z.manifest.json",
+        "verified_utc": "2026-12-12T07:34:49Z",
+        "status": "PASS",
+        "artifacts": [
+          {
+            "filename": "cwec_latest.xml.zip",
+            "local_path": "data/raw/cwe/snapshots/20261212T071640Z/cwec_latest.xml.zip",
+            "exists": true,
+            "expected_size_bytes": 2119263,
+            "actual_size_bytes": 2119263,
+            "size_match": true,
+            "expected_sha256": "bcda44c9abf61ff977f50c3c6649eea5a97a7b0626b0396c2c3ec4bfb973a3dc",
+            "actual_sha256": "bcda44c9abf61ff977f50c3c6649eea5a97a7b0626b0396c2c3ec4bfb973a3dc",
+            "sha256_match": true,
+            "zip_valid": true,
+            "ok": true
+          },
+          {
+            "filename": "cwe_schema_latest.xsd",
+            "local_path": "data/raw/cwe/snapshots/20261212T071640Z/cwe_schema_latest.xsd",
+            "exists": true,
+            "expected_size_bytes": 122840,
+            "actual_size_bytes": 122840,
+            "size_match": true,
+            "expected_sha256": "6e1c7c6ae0a2a216ec9bdae65f0d13162fe5ff64f2d20ac697c2cea4db79643b",
+            "actual_sha256": "6e1c7c6ae0a2a216ec9bdae65f0d13162fe5ff64f2d20ac697c2cea4db79643b",
+            "sha256_match": true,
+            "zip_valid": null,
+            "ok": true
+          }
+        ]
+      }
+    },
+    "mitre": {
+      "snapshot_id": "20261212T072502Z",
+      "manifest_path": "manifests/mitre_20261212T072502Z.manifest.json",
+      "source_version": {
+        "commit_sha": "a8db2f52eb933c9c99060c123e088b3326d3a607",
+        "commit_timestamp": "2026-11-05T11:45:17-05:00",
+        "tags_at_head": [],
+        "release_label": "v20.1",
+        "domain_versions": {
+          "x-mitre-collection--1f5f1533-f617-4ca8-9ab4-6a02367fa019": "20.1",
+          "x-mitre-collection--90c00720-636b-4485-b342-8751d232bf09": "20.1",
+          "x-mitre-collection--dac0d2d7-8653-445c-9bff-82f934c1e858": "20.1"
+        }
+      },
+      "retrieval_started_utc": "2026-12-12T07:25:02Z",
+      "retrieval_completed_utc": "2026-12-12T07:27:09Z",
+      "summary": {
+        "source": "mitre",
+        "dataset": "mitre_attack_stix_2_1",
+        "snapshot_id": "20261212T072502Z",
+        "commit_sha": "a8db2f52eb933c9c99060c123e088b3326d3a607",
+        "release_label": "v20.1",
+        "domain_versions": {
+          "x-mitre-collection--1f5f1533-f617-4ca8-9ab4-6a02367fa019": "20.1",
+          "x-mitre-collection--90c00720-636b-4485-b342-8751d232bf09": "20.1",
+          "x-mitre-collection--dac0d2d7-8653-445c-9bff-82f934c1e858": "20.1"
+        },
+        "started_utc": "2026-12-12T07:28:01Z",
+        "completed_utc": "2026-12-12T07:28:05Z",
+        "output_records_path": "data/normalized/mitre/20261212T072502Z/records.jsonl.zst",
+        "output_relationships_path": "data/normalized/mitre/20261212T072502Z/relationships.jsonl.zst",
+        "quarantine_records_path": "data/quarantine/mitre/20261212T072502Z/quarantined.jsonl",
+        "counts": {
+          "total_objects_scanned": 31975,
+          "parsed_ok": 31975,
+          "normalized_ok": 31975,
+          "objects_with_attack_id": 6358,
+          "objects_with_capec_links": 36,
+          "relationship_edges": 25608
+        },
+        "unique_stix_ids_per_domain": {
+          "enterprise-attack": 26699,
+          "ics-attack": 2570,
+          "mobile-attack": 2706
+        },
+        "dangling_relationship_endpoints": 0,
+        "domain_object_counts": {
+          "enterprise-attack": 26699,
+          "ics-attack": 2570,
+          "mobile-attack": 2706
+        },
+        "stix_type_breakdown": {
+          "relationship": 25608,
+          "x-mitre-analytic": 2288,
+          "attack-pattern": 1184,
+          "x-mitre-detection-strategy": 939,
+          "malware": 910,
+          "course-of-action": 336,
+          "intrusion-set": 231,
+          "x-mitre-data-component": 178,
+          "tool": 97,
+          "campaign": 71,
+          "x-mitre-data-source": 61,
+          "x-mitre-tactic": 41,
+          "x-mitre-asset": 18,
+          "x-mitre-matrix": 4,
+          "x-mitre-collection": 3,
+          "identity": 3,
+          "marking-definition": 3
+        },
+        "status_breakdown": {
+          "active": 31396,
+          "deprecated": 356,
+          "revoked": 223
+        },
+        "relationship_type_breakdown": {
+          "uses": 20864,
+          "mitigates": 2068,
+          "detects": 935,
+          "targets": 933,
+          "subtechnique-of": 554,
+          "revoked-by": 222,
+          "attributed-to": 32
+        },
+        "quarantine_reason_counts": {},
+        "licensing": {
+          "spdx_id": "MITRE-ATTACK-TOU",
+          "upstream_source": "MITRE ATT&CK (attack-stix-data)",
+          "license_status": "verified_official_license",
+          "attribution_required": true,
+          "attribution_text": "MITRE ATT&CK (version v20.1): Copyright © The MITRE Corporation. Non-exclusive, royalty-free license for research, development, and commercial use with copyright and license notice reproduction.",
+          "commercial_use_allowed": true,
+          "share_alike_required": false,
+          "no_derivatives": false,
+          "internal_processing_permitted": true,
+          "redistribution_eligible": true,
+          "redistribution_restriction_reason": "mitre_copyright_and_license_notice_required",
+          "source_url": "https://github.com/mitre-attack/attack-stix-data/blob/master/LICENSE",
+          "warning": null
+        }
+      },
+      "output_validation": {
+        "expected_normalized_ok": 31975,
+        "records_jsonl_zst": {
+          "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\mitre\\20261212T072502Z\\records.jsonl.zst",
+          "size_bytes": 8336257,
+          "valid_json_lines": 31975
+        },
+        "records_count_match": true
+      },
+      "checksum_verification": {
+        "source": "mitre",
+        "snapshot_id": "20261212T072502Z",
+        "manifest_path": "manifests/mitre_20261212T072502Z.manifest.json",
+        "verified_utc": "2026-12-12T07:34:49Z",
+        "status": "PASS",
+        "artifacts": [
+          {
+            "filename": "index.json",
+            "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/index.json",
+            "exists": true,
+            "expected_size_bytes": 33842,
+            "actual_size_bytes": 33842,
+            "size_match": true,
+            "expected_sha256": "cac2458fdcf9368aec5354f4c942f7b078cd83e10f1d372bae40a96b7e4f2527",
+            "actual_sha256": "cac2458fdcf9368aec5354f4c942f7b078cd83e10f1d372bae40a96b7e4f2527",
+            "sha256_match": true,
+            "zip_valid": null,
+            "ok": true
+          },
+          {
+            "filename": "LICENSE.txt",
+            "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/LICENSE.txt",
+            "exists": true,
+            "expected_size_bytes": 1354,
+            "actual_size_bytes": 1354,
+            "size_match": true,
+            "expected_sha256": "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e",
+            "actual_sha256": "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e",
+            "sha256_match": true,
+            "zip_valid": null,
+            "ok": true
+          },
+          {
+            "filename": "README.md",
+            "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/README.md",
+            "exists": true,
+            "expected_size_bytes": 5278,
+            "actual_size_bytes": 5278,
+            "size_match": true,
+            "expected_sha256": "dc0317fd9f727bb878861bd6122d8da4928203bbad0f950b7b70009a5a7dbd5f",
+            "actual_sha256": "dc0317fd9f727bb878861bd6122d8da4928203bbad0f950b7b70009a5a7dbd5f",
+            "sha256_match": true,
+            "zip_valid": null,
+            "ok": true
+          },
+          {
+            "filename": "USAGE.md",
+            "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/USAGE.md",
+            "exists": true,
+            "expected_size_bytes": 38733,
+            "actual_size_bytes": 38733,
+            "size_match": true,
+            "expected_sha256": "bf7745170e5455b452ef662599a690701ccc6a23fb5409409f06f05c589ba207",
+            "actual_sha256": "bf7745170e5455b452ef662599a690701ccc6a23fb5409409f06f05c589ba207",
+            "sha256_match": true,
+            "zip_valid": null,
+            "ok": true
+          },
+          {
+            "filename": "enterprise-attack-20.1.json",
+            "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/enterprise-attack/enterprise-attack-20.1.json",
+            "exists": true,
+            "expected_size_bytes": 55277605,
+            "actual_size_bytes": 55277605,
+            "size_match": true,
+            "expected_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+            "actual_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+            "sha256_match": true,
+            "zip_valid": null,
+            "ok": true
+          },
+          {
+            "filename": "ics-attack-20.1.json",
+            "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/ics-attack/ics-attack-20.1.json",
+            "exists": true,
+            "expected_size_bytes": 5291092,
+            "actual_size_bytes": 5291092,
+            "size_match": true,
+            "expected_sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff",
+            "actual_sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff",
+            "sha256_match": true,
+            "zip_valid": null,
+            "ok": true
+          },
+          {
+            "filename": "mobile-attack-20.1.json",
+            "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/mobile-attack/mobile-attack-20.1.json",
+            "exists": true,
+            "expected_size_bytes": 6144331,
+            "actual_size_bytes": 6144331,
+            "size_match": true,
+            "expected_sha256": "632e2ec40848394f9873a7a3485fc32f92b861a4e7271f7e88e0cb02f11bb6af",
+            "actual_sha256": "632e2ec40848394f9873a7a3485fc32f92b861a4e7271f7e88e0cb02f11bb6af",
+            "sha256_match": true,
+            "zip_valid": null,
+            "ok": true
+          }
+        ]
+      }
+    },
+    "nvd": {
+      "status": "reserved_not_started",
+      "directories": [
+        "data/raw/nvd",
+        "data/normalized/nvd",
+        "data/quarantine/nvd"
+      ]
+    }
+  },
+  "cross_dataset_mappings": {
+    "run_id": "20261212T072854Z",
+    "generated_utc": "2026-12-12T07:33:58Z",
+    "snapshots": {
+      "osv": "20261211T202925Z",
+      "cwe": "20261212T071640Z",
+      "mitre": "20261212T072502Z"
+    },
+    "totals": {
+      "osv_records_scanned": 2670858,
+      "osv_to_cwe_explicit_edges": 141760,
+      "cwe_observed_example_to_osv_edges": 1195,
+      "cwe_to_attack_via_capec_edges": 69,
+      "shared_capec_bridge_ids": 27,
+      "osv_to_mitre_attack_direct_edges": 0
+    },
+    "osv_to_cwe_mapping_usage_breakdown": {
+      "Allowed": 86443,
+      "Allowed-with-Review": 32995,
+      "Discouraged": 21447,
+      "Prohibited": 875
+    },
+    "notes": "No direct CVE->ATT&CK or OSV->ATT&CK associations are invented (ATT&CK STIX 2.1 contains 0 CVE refs and 0 CWE refs). Cross-dataset edges are emitted strictly from explicit source assertions.",
+    "outputs": {
+      "osv_to_cwe_explicit": "data/bundles/cross_dataset_mappings_20261212T072854Z/osv_to_cwe_explicit.jsonl.zst",
+      "cwe_observed_examples_to_osv": "data/bundles/cross_dataset_mappings_20261212T072854Z/cwe_observed_examples_to_osv.jsonl.zst",
+      "cwe_to_attack_via_capec": "data/bundles/cross_dataset_mappings_20261212T072854Z/cwe_to_attack_via_capec.jsonl"
+    }
+  },
+  "freshness_check": {
+    "checked_utc": "2026-12-12T07:34:50Z",
+    "sources": {
+      "osv": {
+        "source": "osv",
+        "snapshot_id": "20261211T202925Z",
+        "checked_utc": "2026-12-12T07:34:53Z",
+        "is_stale": true,
+        "local": {
+          "x_goog_generation": "1797020366153789",
+          "etag": "\"dbb69934b134bb1a60e8f1c04f340a3e\"",
+          "last_modified": "Fri, 11 Dec 2026 20:19:26 GMT",
+          "all_zip_last_modified_utc": "2026-12-11T20:19:26Z",
+          "modified_csv_latest_entry": "2026-12-11T21:01:09.824523067Z"
+        },
+        "remote": {
+          "x_goog_generation": "1797060872136591",
+          "etag": "\"a1634c3356189231edfe30bb9969aa72\"",
+          "last_modified": "Sat, 12 Dec 2026 07:34:32 GMT",
+          "content_length": "3335608263",
+          "modified_csv_x_goog_generation": "1797060815643997",
+          "modified_csv_latest_entry": "2026-12-12T07:32:49.183939389Z"
+        },
+        "new_or_modified_entries_since_all_zip": 7650,
+        "new_or_modified_entries_since_modified_csv": 7337,
+        "delta_scan_capped": false
+      },
+      "cwe": {
+        "source": "cwe",
+        "snapshot_id": "20261212T071640Z",
+        "checked_utc": "2026-12-12T07:34:56Z",
+        "is_stale": false,
+        "local": {
+          "catalog_version": "5.0",
+          "catalog_date": "2026-10-28",
+          "xml_member_filename": "cwec_v5.0.xml",
+          "http_last_modified": "Tue, 27 Oct 2026 19:46:06 GMT",
+          "http_etag": null,
+          "zip_size_bytes": 2119263
+        },
+        "remote": {
+          "etag": null,
+          "last_modified": "Tue, 27 Oct 2026 19:46:06 GMT",
+          "content_length": "2119263"
+        }
+      },
+      "mitre": {
+        "source": "mitre",
+        "snapshot_id": "20261212T072502Z",
+        "checked_utc": "2026-12-12T07:34:57Z",
+        "is_stale": false,
+        "local_domain_versions": {
+          "x-mitre-collection--1f5f1533-f617-4ca8-9ab4-6a02367fa019": "20.1",
+          "x-mitre-collection--90c00720-636b-4485-b342-8751d232bf09": "20.1",
+          "x-mitre-collection--dac0d2d7-8653-445c-9bff-82f934c1e858": "20.1"
+        },
+        "remote_latest_versions": {
+          "x-mitre-collection--1f5f1533-f617-4ca8-9ab4-6a02367fa019": "20.1",
+          "x-mitre-collection--90c00720-636b-4485-b342-8751d232bf09": "20.1",
+          "x-mitre-collection--dac0d2d7-8653-445c-9bff-82f934c1e858": "20.1"
+        },
+        "version_differences": {}
+      }
+    }
+  }
+}

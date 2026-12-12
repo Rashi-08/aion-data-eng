@@ -1,0 +1,175 @@
+{
+  "verified_utc": "2026-12-12T07:34:13Z",
+  "results": {
+    "osv": {
+      "source": "osv",
+      "snapshot_id": "20261211T202925Z",
+      "manifest_path": "manifests/osv_20261211T202925Z.manifest.json",
+      "verified_utc": "2026-12-12T07:34:48Z",
+      "status": "PASS",
+      "artifacts": [
+        {
+          "filename": "all.zip",
+          "local_path": "data/raw/osv/snapshots/20261211T202925Z/all.zip",
+          "exists": true,
+          "expected_size_bytes": 3333640271,
+          "actual_size_bytes": 3333640271,
+          "size_match": true,
+          "expected_sha256": "f8cfe5de71ef340ae8d6ffe29cb8e3efa285eddfe296ee5376f80d40654717c6",
+          "actual_sha256": "f8cfe5de71ef340ae8d6ffe29cb8e3efa285eddfe296ee5376f80d40654717c6",
+          "sha256_match": true,
+          "zip_valid": true,
+          "ok": true
+        },
+        {
+          "filename": "modified_id.csv",
+          "local_path": "data/raw/osv/snapshots/20261211T202925Z/modified_id.csv",
+          "exists": true,
+          "expected_size_bytes": 177791325,
+          "actual_size_bytes": 177791325,
+          "size_match": true,
+          "expected_sha256": "ce9cf5548488cb0f2fccf85fbb2f4f02f66c7fe41061b935a6e42db1f0fe4116",
+          "actual_sha256": "ce9cf5548488cb0f2fccf85fbb2f4f02f66c7fe41061b935a6e42db1f0fe4116",
+          "sha256_match": true,
+          "zip_valid": null,
+          "ok": true
+        }
+      ]
+    },
+    "cwe": {
+      "source": "cwe",
+      "snapshot_id": "20261212T071640Z",
+      "manifest_path": "manifests/cwe_20261212T071640Z.manifest.json",
+      "verified_utc": "2026-12-12T07:34:49Z",
+      "status": "PASS",
+      "artifacts": [
+        {
+          "filename": "cwec_latest.xml.zip",
+          "local_path": "data/raw/cwe/snapshots/20261212T071640Z/cwec_latest.xml.zip",
+          "exists": true,
+          "expected_size_bytes": 2119263,
+          "actual_size_bytes": 2119263,
+          "size_match": true,
+          "expected_sha256": "bcda44c9abf61ff977f50c3c6649eea5a97a7b0626b0396c2c3ec4bfb973a3dc",
+          "actual_sha256": "bcda44c9abf61ff977f50c3c6649eea5a97a7b0626b0396c2c3ec4bfb973a3dc",
+          "sha256_match": true,
+          "zip_valid": true,
+          "ok": true
+        },
+        {
+          "filename": "cwe_schema_latest.xsd",
+          "local_path": "data/raw/cwe/snapshots/20261212T071640Z/cwe_schema_latest.xsd",
+          "exists": true,
+          "expected_size_bytes": 122840,
+          "actual_size_bytes": 122840,
+          "size_match": true,
+          "expected_sha256": "6e1c7c6ae0a2a216ec9bdae65f0d13162fe5ff64f2d20ac697c2cea4db79643b",
+          "actual_sha256": "6e1c7c6ae0a2a216ec9bdae65f0d13162fe5ff64f2d20ac697c2cea4db79643b",
+          "sha256_match": true,
+          "zip_valid": null,
+          "ok": true
+        }
+      ]
+    },
+    "mitre": {
+      "source": "mitre",
+      "snapshot_id": "20261212T072502Z",
+      "manifest_path": "manifests/mitre_20261212T072502Z.manifest.json",
+      "verified_utc": "2026-12-12T07:34:49Z",
+      "status": "PASS",
+      "artifacts": [
+        {
+          "filename": "index.json",
+          "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/index.json",
+          "exists": true,
+          "expected_size_bytes": 33842,
+          "actual_size_bytes": 33842,
+          "size_match": true,
+          "expected_sha256": "cac2458fdcf9368aec5354f4c942f7b078cd83e10f1d372bae40a96b7e4f2527",
+          "actual_sha256": "cac2458fdcf9368aec5354f4c942f7b078cd83e10f1d372bae40a96b7e4f2527",
+          "sha256_match": true,
+          "zip_valid": null,
+          "ok": true
+        },
+        {
+          "filename": "LICENSE.txt",
+          "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/LICENSE.txt",
+          "exists": true,
+          "expected_size_bytes": 1354,
+          "actual_size_bytes": 1354,
+          "size_match": true,
+          "expected_sha256": "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e",
+          "actual_sha256": "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e",
+          "sha256_match": true,
+          "zip_valid": null,
+          "ok": true
+        },
+        {
+          "filename": "README.md",
+          "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/README.md",
+          "exists": true,
+          "expected_size_bytes": 5278,
+          "actual_size_bytes": 5278,
+          "size_match": true,
+          "expected_sha256": "dc0317fd9f727bb878861bd6122d8da4928203bbad0f950b7b70009a5a7dbd5f",
+          "actual_sha256": "dc0317fd9f727bb878861bd6122d8da4928203bbad0f950b7b70009a5a7dbd5f",
+          "sha256_match": true,
+          "zip_valid": null,
+          "ok": true
+        },
+        {
+          "filename": "USAGE.md",
+          "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/USAGE.md",
+          "exists": true,
+          "expected_size_bytes": 38733,
+          "actual_size_bytes": 38733,
+          "size_match": true,
+          "expected_sha256": "bf7745170e5455b452ef662599a690701ccc6a23fb5409409f06f05c589ba207",
+          "actual_sha256": "bf7745170e5455b452ef662599a690701ccc6a23fb5409409f06f05c589ba207",
+          "sha256_match": true,
+          "zip_valid": null,
+          "ok": true
+        },
+        {
+          "filename": "enterprise-attack-20.1.json",
+          "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/enterprise-attack/enterprise-attack-20.1.json",
+          "exists": true,
+          "expected_size_bytes": 55277605,
+          "actual_size_bytes": 55277605,
+          "size_match": true,
+          "expected_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+          "actual_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+          "sha256_match": true,
+          "zip_valid": null,
+          "ok": true
+        },
+        {
+          "filename": "ics-attack-20.1.json",
+          "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/ics-attack/ics-attack-20.1.json",
+          "exists": true,
+          "expected_size_bytes": 5291092,
+          "actual_size_bytes": 5291092,
+          "size_match": true,
+          "expected_sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff",
+          "actual_sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff",
+          "sha256_match": true,
+          "zip_valid": null,
+          "ok": true
+        },
+        {
+          "filename": "mobile-attack-20.1.json",
+          "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/mobile-attack/mobile-attack-20.1.json",
+          "exists": true,
+          "expected_size_bytes": 6144331,
+          "actual_size_bytes": 6144331,
+          "size_match": true,
+          "expected_sha256": "632e2ec40848394f9873a7a3485fc32f92b861a4e7271f7e88e0cb02f11bb6af",
+          "actual_sha256": "632e2ec40848394f9873a7a3485fc32f92b861a4e7271f7e88e0cb02f11bb6af",
+          "sha256_match": true,
+          "zip_valid": null,
+          "ok": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "source": "cwe",
+  "snapshot_id": "20261212T071640Z",
+  "snapshot_dir": "data/raw/cwe/snapshots/20261212T071640Z",
+  "acquisition_method": "https_streaming_resumable",
+  "retrieval_started_utc": "2026-12-12T07:16:40Z",
+  "retrieval_completed_utc": "2026-12-12T07:16:54Z",
+  "documentation_url": "https://cwe.mitre.org/data/downloads.html",
+  "source_version": {
+    "catalog_version": "5.0",
+    "catalog_date": "2026-10-28",
+    "xml_member_filename": "cwec_v5.0.xml",
+    "http_last_modified": "Tue, 27 Oct 2026 19:46:06 GMT",
+    "http_etag": null,
+    "zip_size_bytes": 2119263
+  },
+  "licensing": {
+    "spdx_id": "MITRE-CWE-TOU",
+    "upstream_source": "MITRE Common Weakness Enumeration (CWE)",
+    "license_status": "verified_official_terms_of_use",
+    "attribution_required": true,
+    "attribution_text": "CWE (version 5.0): Copyright © The MITRE Corporation. Licensed under the CWE Terms of Use (royalty-free for research, development, and commercial use provided copyright and Terms of Use notice are reproduced).",
+    "commercial_use_allowed": true,
+    "share_alike_required": false,
+    "no_derivatives": false,
+    "internal_processing_permitted": true,
+    "redistribution_eligible": true,
+    "redistribution_restriction_reason": "mitre_copyright_and_tou_notice_required",
+    "source_url": "https://cwe.mitre.org/about/termsofuse.html",
+    "warning": null
+  },
+  "artifacts": [
+    {
+      "url": "https://cwe.mitre.org/data/xml/cwec_latest.xml.zip",
+      "filename": "cwec_latest.xml.zip",
+      "local_path": "data/raw/cwe/snapshots/20261212T071640Z/cwec_latest.xml.zip",
+      "size_bytes": 2119263,
+      "sha256": "bcda44c9abf61ff977f50c3c6649eea5a97a7b0626b0396c2c3ec4bfb973a3dc",
+      "md5": "0ba9d9e010df1b7dc34d851f9705928b",
+      "remote_md5_verified": false,
+      "retrieval_started_utc": "2026-12-12T07:16:45Z",
+      "retrieval_completed_utc": "2026-12-12T07:16:51Z",
+      "http_headers": {
+        "content_length": "2119263",
+        "last_modified": "Tue, 27 Oct 2026 19:46:06 GMT",
+        "etag": null,
+        "x_goog_generation": null,
+        "x_goog_metageneration": null,
+        "x_goog_hash": null
+      }
+    },
+    {
+      "url": "https://cwe.mitre.org/data/xsd/cwe_schema_latest.xsd",
+      "filename": "cwe_schema_latest.xsd",
+      "local_path": "data/raw/cwe/snapshots/20261212T071640Z/cwe_schema_latest.xsd",
+      "size_bytes": 122840,
+      "sha256": "6e1c7c6ae0a2a216ec9bdae65f0d13162fe5ff64f2d20ac697c2cea4db79643b",
+      "md5": "4fb6a72b0b8bd19729917b342e79c1f8",
+      "remote_md5_verified": false,
+      "retrieval_started_utc": "2026-12-12T07:16:52Z",
+      "retrieval_completed_utc": "2026-12-12T07:16:53Z",
+      "http_headers": {
+        "content_length": "122840",
+        "last_modified": "Tue, 27 Oct 2026 19:46:06 GMT",
+        "etag": null,
+        "x_goog_generation": null,
+        "x_goog_metageneration": null,
+        "x_goog_hash": null
+      }
+    }
+  ],
+  "archive_inspection": {
+    "xml_member_filename": "cwec_v5.0.xml",
+    "xml_namespace": "http://cwe.mitre.org/cwe-8",
+    "catalog_name": "CWE",
+    "catalog_version": "5.0",
+    "catalog_date": "2026-10-28",
+    "weaknesses_count": 984,
+    "categories_count": 0,
+    "views_count": 62,
+    "external_references_count": 1081
+  }
+}

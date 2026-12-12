@@ -1,0 +1,47 @@
+{
+  "source": "osv",
+  "snapshot_id": "20261211T202925Z",
+  "reconciled_utc": "2026-12-12T07:09:34Z",
+  "archive_vs_index": {
+    "all_zip_json_entries": 2670858,
+    "modified_csv_rows": 3106652,
+    "modified_csv_unique_ids": 2670948,
+    "in_zip_and_csv": 2670858,
+    "in_csv_not_in_zip_unresolved_skew": 90,
+    "in_zip_not_in_csv": 0,
+    "unresolved_skew_file": "data/quarantine/osv/20261211T202925Z/unresolved_index_skew.jsonl"
+  },
+  "normalized_reconciliation": {
+    "normalized_records_seen": 2670858,
+    "unique_normalized_ids": 2670858,
+    "duplicate_ids": 0,
+    "active_records": 2510396,
+    "withdrawn_records": 160462,
+    "active_plus_withdrawn_equals_total": true,
+    "contract_compliant": 2670858,
+    "contract_errors": 0,
+    "mentions_rejected_marker": 916,
+    "mentions_disputed_marker": 212,
+    "records_with_malformed_references": 20453
+  },
+  "licensing_and_redistribution": {
+    "spdx_breakdown": {
+      "CC-BY-NC-ND-4.0": 1562602,
+      "CC-BY-4.0": 586782,
+      "Apache-2.0": 286062,
+      "CC-BY-SA-4.0": 92316,
+      "UNVERIFIED": 65372,
+      "MIT": 57091,
+      "CC0-1.0": 15294,
+      "BSD": 5339
+    },
+    "redistribution_counts": {
+      "included_permissive_and_attribution": 950568,
+      "included_share_alike_cc_by_sa_4_0": 92316,
+      "excluded_restricted_or_unverified": 1627974,
+      "excluded:UNVERIFIED": 65372,
+      "excluded:CC-BY-NC-ND-4.0": 1562602
+    },
+    "redistribution_manifest_path": "data/bundles/osv_redistributable/20261211T202925Z/redistribution_manifest.json"
+  }
+}

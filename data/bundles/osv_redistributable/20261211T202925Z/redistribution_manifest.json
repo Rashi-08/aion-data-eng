@@ -1,0 +1,31 @@
+{
+  "source": "osv",
+  "snapshot_id": "20261211T202925Z",
+  "generated_utc": "2026-12-12T07:09:34Z",
+  "policy": "Restricted (CC-BY-NC-ND-4.0 Chainguard) and UNVERIFIED records are retained in internal normalized storage (data/normalized/osv/) but strictly excluded from redistributable bundles. CC-BY-SA-4.0 records are isolated into a separate Share-Alike bundle.",
+  "bundles": {
+    "permissive_and_attribution": {
+      "path": "data/bundles/osv_redistributable/20261211T202925Z/records_permissive_and_attribution.jsonl.zst",
+      "record_count": 950568,
+      "spdx_included": [
+        "CC-BY-4.0",
+        "Apache-2.0",
+        "MIT",
+        "CC0-1.0",
+        "BSD"
+      ]
+    },
+    "share_alike_cc_by_sa_4_0": {
+      "path": "data/bundles/osv_redistributable/20261211T202925Z/records_share_alike_cc_by_sa_4_0.jsonl.zst",
+      "record_count": 92316,
+      "spdx_included": [
+        "CC-BY-SA-4.0"
+      ]
+    }
+  },
+  "excluded_from_redistribution": {
+    "total_excluded": 1627974,
+    "CC-BY-NC-ND-4.0": 1562602,
+    "UNVERIFIED": 65372
+  }
+}

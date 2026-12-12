@@ -1,0 +1,138 @@
+{
+  "source": "mitre",
+  "dataset": "mitre_attack_stix_2_1",
+  "snapshot_id": "20261212T072502Z",
+  "snapshot_dir": "data/raw/mitre/snapshots/20261212T072502Z",
+  "repository_local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data",
+  "acquisition_method": "git_clone_depth_1",
+  "repository_url": "https://github.com/mitre-attack/attack-stix-data.git",
+  "documentation_url": "https://github.com/mitre-attack/attack-stix-data/blob/master/USAGE.md",
+  "retrieval_started_utc": "2026-12-12T07:25:02Z",
+  "retrieval_completed_utc": "2026-12-12T07:27:09Z",
+  "source_version": {
+    "commit_sha": "a8db2f52eb933c9c99060c123e088b3326d3a607",
+    "commit_timestamp": "2026-11-05T11:45:17-05:00",
+    "tags_at_head": [],
+    "release_label": "v20.1",
+    "domain_versions": {
+      "x-mitre-collection--1f5f1533-f617-4ca8-9ab4-6a02367fa019": "20.1",
+      "x-mitre-collection--90c00720-636b-4485-b342-8751d232bf09": "20.1",
+      "x-mitre-collection--dac0d2d7-8653-445c-9bff-82f934c1e858": "20.1"
+    }
+  },
+  "licensing": {
+    "spdx_id": "MITRE-ATTACK-TOU",
+    "upstream_source": "MITRE ATT&CK (attack-stix-data)",
+    "license_status": "verified_official_license",
+    "attribution_required": true,
+    "attribution_text": "MITRE ATT&CK (version v20.1): Copyright © The MITRE Corporation. Non-exclusive, royalty-free license for research, development, and commercial use with copyright and license notice reproduction.",
+    "commercial_use_allowed": true,
+    "share_alike_required": false,
+    "no_derivatives": false,
+    "internal_processing_permitted": true,
+    "redistribution_eligible": true,
+    "redistribution_restriction_reason": "mitre_copyright_and_license_notice_required",
+    "source_url": "https://github.com/mitre-attack/attack-stix-data/blob/master/LICENSE",
+    "warning": null
+  },
+  "pinned_domain_bundles": [
+    {
+      "filename": "enterprise-attack-20.1.json",
+      "domain": "enterprise-attack",
+      "collection_id": "x-mitre-collection--1f5f1533-f617-4ca8-9ab4-6a02367fa019",
+      "collection_name": "Enterprise ATT&CK",
+      "version": "20.1",
+      "modified": "2026-11-05T15:11:27.678Z",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.1.json",
+      "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/enterprise-attack/enterprise-attack-20.1.json",
+      "size_bytes": 55277605,
+      "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5"
+    },
+    {
+      "filename": "ics-attack-20.1.json",
+      "domain": "ics-attack",
+      "collection_id": "x-mitre-collection--90c00720-636b-4485-b342-8751d232bf09",
+      "collection_name": "ICS ATT&CK",
+      "version": "20.1",
+      "modified": "2026-11-05T05:00:37.128Z",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/ics-attack/ics-attack-20.1.json",
+      "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/ics-attack/ics-attack-20.1.json",
+      "size_bytes": 5291092,
+      "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+    },
+    {
+      "filename": "mobile-attack-20.1.json",
+      "domain": "mobile-attack",
+      "collection_id": "x-mitre-collection--dac0d2d7-8653-445c-9bff-82f934c1e858",
+      "collection_name": "Mobile ATT&CK",
+      "version": "20.1",
+      "modified": "2026-11-05T05:02:21.441Z",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/mobile-attack/mobile-attack-20.1.json",
+      "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/mobile-attack/mobile-attack-20.1.json",
+      "size_bytes": 6144331,
+      "sha256": "632e2ec40848394f9873a7a3485fc32f92b861a4e7271f7e88e0cb02f11bb6af"
+    }
+  ],
+  "artifacts": [
+    {
+      "filename": "index.json",
+      "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/index.json",
+      "size_bytes": 33842,
+      "sha256": "cac2458fdcf9368aec5354f4c942f7b078cd83e10f1d372bae40a96b7e4f2527"
+    },
+    {
+      "filename": "LICENSE.txt",
+      "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/LICENSE.txt",
+      "size_bytes": 1354,
+      "sha256": "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e"
+    },
+    {
+      "filename": "README.md",
+      "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/README.md",
+      "size_bytes": 5278,
+      "sha256": "dc0317fd9f727bb878861bd6122d8da4928203bbad0f950b7b70009a5a7dbd5f"
+    },
+    {
+      "filename": "USAGE.md",
+      "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/USAGE.md",
+      "size_bytes": 38733,
+      "sha256": "bf7745170e5455b452ef662599a690701ccc6a23fb5409409f06f05c589ba207"
+    },
+    {
+      "filename": "enterprise-attack-20.1.json",
+      "domain": "enterprise-attack",
+      "collection_id": "x-mitre-collection--1f5f1533-f617-4ca8-9ab4-6a02367fa019",
+      "collection_name": "Enterprise ATT&CK",
+      "version": "20.1",
+      "modified": "2026-11-05T15:11:27.678Z",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.1.json",
+      "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/enterprise-attack/enterprise-attack-20.1.json",
+      "size_bytes": 55277605,
+      "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5"
+    },
+    {
+      "filename": "ics-attack-20.1.json",
+      "domain": "ics-attack",
+      "collection_id": "x-mitre-collection--90c00720-636b-4485-b342-8751d232bf09",
+      "collection_name": "ICS ATT&CK",
+      "version": "20.1",
+      "modified": "2026-11-05T05:00:37.128Z",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/ics-attack/ics-attack-20.1.json",
+      "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/ics-attack/ics-attack-20.1.json",
+      "size_bytes": 5291092,
+      "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff"
+    },
+    {
+      "filename": "mobile-attack-20.1.json",
+      "domain": "mobile-attack",
+      "collection_id": "x-mitre-collection--dac0d2d7-8653-445c-9bff-82f934c1e858",
+      "collection_name": "Mobile ATT&CK",
+      "version": "20.1",
+      "modified": "2026-11-05T05:02:21.441Z",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/mobile-attack/mobile-attack-20.1.json",
+      "local_path": "data/raw/mitre/snapshots/20261212T072502Z/attack-stix-data/mobile-attack/mobile-attack-20.1.json",
+      "size_bytes": 6144331,
+      "sha256": "632e2ec40848394f9873a7a3485fc32f92b861a4e7271f7e88e0cb02f11bb6af"
+    }
+  ]
+}

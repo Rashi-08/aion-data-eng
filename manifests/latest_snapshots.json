@@ -1,0 +1,17 @@
+{
+  "osv": {
+    "snapshot_id": "20261211T202925Z",
+    "manifest_path": "manifests/osv_20261211T202925Z.manifest.json",
+    "updated_utc": "2026-12-11T21:09:11Z"
+  },
+  "cwe": {
+    "snapshot_id": "20261212T071640Z",
+    "manifest_path": "manifests/cwe_20261212T071640Z.manifest.json",
+    "updated_utc": "2026-12-12T07:16:54Z"
+  },
+  "mitre": {
+    "snapshot_id": "20261212T072502Z",
+    "manifest_path": "manifests/mitre_20261212T072502Z.manifest.json",
+    "updated_utc": "2026-12-12T07:27:10Z"
+  }
+}
