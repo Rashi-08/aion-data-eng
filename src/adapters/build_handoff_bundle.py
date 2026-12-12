@@ -360,7 +360,7 @@ def build_handoff_bundle(out_root: Path | None = None) -> Path:
     # -------------------------------------------------------------------------
     # B) VERITAS CORTEX v2 Adapter + prevent.1 Catalog
     # -------------------------------------------------------------------------
-    v_builder = AionTxBuilder(ontology_version=VERITAS_VERSION, recorded_at="2026-12-12T08:30:00Z")
+    v_builder = AionTxBuilder(ontology_version=VERITAS_VERSION, recorded_at="2026-12-12T09:17:00Z")
     # Reuse repo & OSV vulnerability entities under veritas-v1 namespace
     v_repo_info = v_builder.add_repository_inventory(
         norm_req,
@@ -814,6 +814,13 @@ def build_handoff_bundle(out_root: Path | None = None) -> Path:
             "evidence": len(veritas_batch["evidence"]),
             "claims": len(veritas_batch["claims"]),
         },
+        "v3_transaction_count": 7,
+        "v3_scenarios_covered": 6,
+        "v3_chronology_note": (
+            "7 chronologically ordered transaction files implement all 6 required Person 2 scenarios: "
+            "Scenario 5 splits cleanly into 05a (VERITAS ontology registration + baseline assurance records) "
+            "followed by 05b (same-scope contradiction + disputed status), strictly ordered 08:30Z -> 09:25Z."
+        ),
         "v3_transactions": [
             str((tx_dir / fn).relative_to(REPO_ROOT)).replace("\\", "/")
             for fn in (

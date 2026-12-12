@@ -33,7 +33,12 @@ def count_and_validate_zst_jsonl(path: Path) -> dict[str, Any]:
         if buf.strip():
             orjson.loads(buf)
             line_count += 1
-    return {"path": str(path), "size_bytes": path.stat().st_size, "valid_json_lines": line_count}
+    rel = (
+        str(path.resolve().relative_to(REPO_ROOT)).replace("\\", "/")
+        if path.resolve().is_relative_to(REPO_ROOT)
+        else str(path)
+    )
+    return {"path": rel, "size_bytes": path.stat().st_size, "valid_json_lines": line_count}
 
 
 def main() -> None:

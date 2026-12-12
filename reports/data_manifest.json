@@ -1,6 +1,6 @@
 {
   "manifest_version": "3.0.0",
-  "generated_utc": "2026-12-12T08:49:34Z",
+  "generated_utc": "2026-12-12T09:06:32Z",
   "dataset_scope": [
     "osv",
     "nvd",
@@ -84,13 +84,13 @@
       "output_validation": {
         "expected_normalized_ok": 2670858,
         "records_jsonl_zst": {
-          "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\osv\\20261211T202925Z\\records.jsonl.zst",
+          "path": "data/normalized/osv/20261211T202925Z/records.jsonl.zst",
           "size_bytes": 1077619791,
           "valid_json_lines": 2670858
         },
         "records_count_match": true,
         "identity_index_jsonl_zst": {
-          "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\osv\\20261211T202925Z\\identity_index.jsonl.zst",
+          "path": "data/normalized/osv/20261211T202925Z/identity_index.jsonl.zst",
           "size_bytes": 97881318,
           "valid_json_lines": 2670858
         },
@@ -216,13 +216,13 @@
       "output_validation": {
         "expected_normalized_ok": 444546,
         "records_jsonl_zst": {
-          "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\nvd\\20261212T080957Z\\records.jsonl.zst",
+          "path": "data/normalized/nvd/20261212T080957Z/records.jsonl.zst",
           "size_bytes": 186444100,
           "valid_json_lines": 444546
         },
         "records_count_match": true,
         "identity_index_jsonl_zst": {
-          "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\nvd\\20261212T080957Z\\identity_index.jsonl.zst",
+          "path": "data/normalized/nvd/20261212T080957Z/identity_index.jsonl.zst",
           "size_bytes": 23299394,
           "valid_json_lines": 444546
         },
@@ -310,7 +310,7 @@
       "output_validation": {
         "expected_normalized_ok": 1477,
         "records_jsonl_zst": {
-          "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\cwe\\20261212T071640Z\\records.jsonl.zst",
+          "path": "data/normalized/cwe/20261212T071640Z/records.jsonl.zst",
           "size_bytes": 564649,
           "valid_json_lines": 1477
         },
@@ -457,7 +457,7 @@
       "output_validation": {
         "expected_normalized_ok": 31975,
         "records_jsonl_zst": {
-          "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\mitre\\20261212T072502Z\\records.jsonl.zst",
+          "path": "data/normalized/mitre/20261212T072502Z/records.jsonl.zst",
           "size_bytes": 8346249,
           "valid_json_lines": 31975
         },
@@ -603,7 +603,7 @@
     }
   },
   "aion_p2_handoff_bundle": {
-    "generated_utc": "2026-12-12T08:37:49Z",
+    "generated_utc": "2026-12-12T09:00:53Z",
     "cortex_adapter_dir": "data/bundles/aion_handoff_p2/d001_adapter",
     "veritas_adapter_dir": "data/bundles/aion_handoff_p2/veritas_adapter",
     "prevent_catalog_path": "data/bundles/aion_handoff_p2/prevent_catalog.json",
@@ -631,6 +631,9 @@
       "evidence": 3,
       "claims": 149
     },
+    "v3_transaction_count": 7,
+    "v3_scenarios_covered": 6,
+    "v3_chronology_note": "7 chronologically ordered transaction files implement all 6 required Person 2 scenarios: Scenario 5 splits cleanly into 05a (VERITAS ontology registration + baseline assurance records) followed by 05b (same-scope contradiction + disputed status), strictly ordered 08:30Z -> 09:25Z.",
     "v3_transactions": [
       "data/bundles/aion_handoff_p2/transactions/01-initial-ingestion.json",
       "data/bundles/aion_handoff_p2/transactions/02-evidence-correction.json",

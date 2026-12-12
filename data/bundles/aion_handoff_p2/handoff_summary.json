@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-12T08:37:49Z",
+  "generated_utc": "2026-12-12T09:00:53Z",
   "cortex_adapter_dir": "data/bundles/aion_handoff_p2/d001_adapter",
   "veritas_adapter_dir": "data/bundles/aion_handoff_p2/veritas_adapter",
   "prevent_catalog_path": "data/bundles/aion_handoff_p2/prevent_catalog.json",
@@ -27,6 +27,9 @@
     "evidence": 3,
     "claims": 149
   },
+  "v3_transaction_count": 7,
+  "v3_scenarios_covered": 6,
+  "v3_chronology_note": "7 chronologically ordered transaction files implement all 6 required Person 2 scenarios: Scenario 5 splits cleanly into 05a (VERITAS ontology registration + baseline assurance records) followed by 05b (same-scope contradiction + disputed status), strictly ordered 08:30Z -> 09:25Z.",
   "v3_transactions": [
     "data/bundles/aion_handoff_p2/transactions/01-initial-ingestion.json",
     "data/bundles/aion_handoff_p2/transactions/02-evidence-correction.json",

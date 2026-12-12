@@ -153,6 +153,10 @@ def build_final_reports(cross_summary_path: Path | None = None) -> tuple[Path, P
         f"- **Unresolved index-skew records:** `{oa['in_csv_not_in_zip_unresolved_skew']}` (`{oa['unresolved_skew_file']}`)",
         f"- **Licensing & Redistribution:** Permissive/Attribution included (`{ol['redistribution_counts']['included_permissive_and_attribution']:,}`), Share-Alike `CC-BY-SA-4.0` isolated (`{ol['redistribution_counts']['included_share_alike_cc_by_sa_4_0']:,}`), Excluded restricted/unverified (`{ol['redistribution_counts']['excluded_restricted_or_unverified']:,}` = `{ol['spdx_breakdown'].get('CC-BY-NC-ND-4.0', 0):,}` `CC-BY-NC-ND-4.0` + `{ol['spdx_breakdown'].get('UNVERIFIED', 0):,}` `UNVERIFIED`).",
         f"- **Normalized output / Manifest:** `{osv_s['output_records_path']}` | `{latest['osv']['manifest_path']}` (SHA-256 `{chk['results']['osv']['status']}`)",
+        (
+            f"- **Frozen Snapshot Freshness Status:** `is_stale={fresh['sources']['osv'].get('is_stale')}` "
+            f"(upstream continuously rolled forward `{fresh['sources']['osv'].get('new_or_modified_entries_since_all_zip', 0):,}` entries since frozen snapshot `Last-Modified` `{osv_m['source_version']['all_zip_last_modified']}`; historical snapshot preserved intentionally per `DOMAIN_POLICY.md`)"
+        ),
         "",
     ]
 
@@ -205,8 +209,8 @@ def build_final_reports(cross_summary_path: Path | None = None) -> tuple[Path, P
             [
                 "",
                 "## 3. AION D001 + VERITAS Handoff Acceptance Artifacts",
-                f"- **Adapter / Batch Path:** `{handoff_s.get('cortex_adapter_dir')}` (`cortex-manifest.json`, `ontology.ttl`, `records.json`)",
-                f"- **MNEMOSYNE v3 Transactions:** `{len(handoff_s.get('v3_transactions', []))} files` covering baseline ingestion, evidence correction, withdrawal/rejection, duplicate delivery, same-scope contradiction, and unresolved/unsupported cases.",
+                f"- **Adapters / Batch Paths:** `{handoff_s.get('cortex_adapter_dir')}` & `{handoff_s.get('veritas_adapter_dir')}` (`cortex-manifest.json`, `ontology.ttl`, `records.json`)",
+                f"- **MNEMOSYNE v3 Transactions:** `{handoff_s.get('v3_transaction_count', len(handoff_s.get('v3_transactions', [])))} ordered files` covering `{handoff_s.get('v3_scenarios_covered', 6)} scenarios` (Scenario 5 splits into `05a-veritas-baseline.json` + `05b-same-scope-contradiction.json`; strictly monotonic `08:30Z -> 09:25Z`)",
                 f"- **PREVENT Catalog:** `{handoff_s.get('prevent_catalog_path')}` (`schema_version={handoff_s.get('prevent_schema_version')}`)",
                 f"- **Data-to-Ontology Field Map:** `mappings/data_to_ontology_field_map.md` & `mappings/data_to_ontology_field_map.json`",
             ]

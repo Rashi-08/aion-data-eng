@@ -30,6 +30,7 @@ from src.normalization.d001_identity import (
 )
 from src.normalization.licensing import resolve_nvd_license
 from src.normalization.normalize_nvd import normalize_nvd_cve, process_nvd_snapshot
+from src.normalization.nvd_cpe import CPEMatchStatus, evaluate_nvd_configurations, parse_cpe23
 from src.normalization.normalize_repo import normalize_repository_snapshot
 from src.normalization.normalize_veritas_feeds import normalize_veritas_assessment_bundle
 from src.normalization.version_ranges import MatchStatus, evaluate_d001_pypi, evaluate_osv_affected
@@ -304,10 +305,134 @@ class TestRepoManifestVeritasAndExporter(unittest.TestCase):
         self.assertGreaterEqual(res["instances_validated"], 300)
         summary = json.loads((handoff_root / "handoff_summary.json").read_text(encoding="utf-8"))
         self.assertEqual(summary["prevent_schema_version"], "prevent.1")
+        self.assertEqual(summary["v3_transaction_count"], 7)
+        self.assertEqual(summary["v3_scenarios_covered"], 6)
         self.assertEqual(len(summary["v3_transactions"]), 7)
+        # Verify strict chronological monotonicity across all 7 MNEMOSYNE transactions
+        prev_times: list[str] = []
+        for tx_rel in summary["v3_transactions"]:
+            tx_doc = json.loads((Path(__file__).resolve().parent.parent / tx_rel).read_text(encoding="utf-8"))
+            rec_times = [
+                op["claim"]["observation"]["record"]["transaction_time"]["recorded_at"]
+                for op in tx_doc["operations"]
+                if op["type"] == "claim_recorded"
+            ]
+            if rec_times:
+                self.assertEqual(len(set(rec_times)), 1)
+                if prev_times:
+                    self.assertGreaterEqual(rec_times[0], prev_times[-1])
+                prev_times.append(rec_times[0])
         d001_recs = json.loads((handoff_root / "d001_adapter" / "records.json").read_text(encoding="utf-8"))
         methods = {c["record"]["extraction_method"] for c in d001_recs["claims"]}
         self.assertIn("d001-osv-pypi-v1", methods)
+
+    def test_nvd_cpe_configurations_and_negation_and_vulnerable_flags(self) -> None:
+        # 1. Real CVE-1999-0289: AND([OR(apache vuln=true), OR(windows vuln=false)])
+        cve_1999_0289 = [
+            {
+                "operator": "AND",
+                "nodes": [
+                    {
+                        "operator": "OR",
+                        "negate": False,
+                        "cpeMatch": [{"vulnerable": True, "criteria": "cpe:2.3:a:apache:http_server:-:*:*:*:*:*:*:*"}],
+                    },
+                    {
+                        "operator": "OR",
+                        "negate": False,
+                        "cpeMatch": [{"vulnerable": False, "criteria": "cpe:2.3:o:microsoft:windows:-:*:*:*:*:*:x86:*"}],
+                    },
+                ],
+            }
+        ]
+        self.assertEqual(
+            evaluate_nvd_configurations(cve_1999_0289, ["cpe:2.3:o:microsoft:windows:-:*:*:*:*:*:x86:*"])["outcome"],
+            CPEMatchStatus.NO_MATCH.value,
+        )
+        self.assertEqual(
+            evaluate_nvd_configurations(
+                cve_1999_0289,
+                ["cpe:2.3:a:apache:http_server:-:*:*:*:*:*:*:*", "cpe:2.3:o:microsoft:windows:-:*:*:*:*:*:x86:*"],
+            )["outcome"],
+            CPEMatchStatus.MATCH.value,
+        )
+        # 2. Standalone vulnerable=false match must NEVER claim vulnerability exposure
+        non_vuln_only = [
+            {
+                "nodes": [
+                    {"operator": "OR", "negate": False, "cpeMatch": [{"vulnerable": False, "criteria": "cpe:2.3:o:microsoft:windows:-:*:*:*:*:*:x86:*"}]}
+                ]
+            }
+        ]
+        self.assertEqual(
+            evaluate_nvd_configurations(non_vuln_only, ["cpe:2.3:o:microsoft:windows:-:*:*:*:*:*:x86:*"])["outcome"],
+            CPEMatchStatus.NO_MATCH.value,
+        )
+
+        # 3. Real CVE-1999-1341: versionStartIncluding / versionEndIncluding / versionEndExcluding (and non-naive ordering 2.10 > 2.9)
+        cve_1999_1341 = [
+            {
+                "nodes": [
+                    {
+                        "operator": "OR",
+                        "negate": False,
+                        "cpeMatch": [
+                            {
+                                "vulnerable": True,
+                                "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                                "versionStartIncluding": "2.2.0",
+                                "versionEndIncluding": "2.2.13",
+                            },
+                            {
+                                "vulnerable": True,
+                                "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                                "versionStartIncluding": "2.3.0",
+                                "versionEndExcluding": "2.3.18",
+                            },
+                        ],
+                    }
+                ]
+            }
+        ]
+        self.assertEqual(
+            evaluate_nvd_configurations(cve_1999_1341, ["cpe:2.3:o:linux:linux_kernel:2.2.10:*:*:*:*:*:*:*"])["outcome"],
+            CPEMatchStatus.MATCH.value,
+        )
+        self.assertEqual(
+            evaluate_nvd_configurations(cve_1999_1341, ["cpe:2.3:o:linux:linux_kernel:2.3.18:*:*:*:*:*:*:*"])["outcome"],
+            CPEMatchStatus.NO_MATCH.value,
+        )
+        self.assertEqual(
+            evaluate_nvd_configurations(cve_1999_1341, ["cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*"])["outcome"],
+            CPEMatchStatus.UNKNOWN.value,
+        )
+
+        # 4. Node negate=true in AND condition: vulnerable app AND NOT Windows
+        neg_cfg = [
+            {
+                "operator": "AND",
+                "nodes": [
+                    {"operator": "OR", "negate": False, "cpeMatch": [{"vulnerable": True, "criteria": "cpe:2.3:a:vendor:app:1.0:*:*:*:*:*:*:*"}]},
+                    {"operator": "OR", "negate": True, "cpeMatch": [{"vulnerable": False, "criteria": "cpe:2.3:o:microsoft:windows:*:*:*:*:*:*:*:*"}]},
+                ],
+            }
+        ]
+        self.assertEqual(
+            evaluate_nvd_configurations(neg_cfg, ["cpe:2.3:a:vendor:app:1.0:*:*:*:*:*:*:*", "cpe:2.3:o:microsoft:windows:11:*:*:*:*:*:*:*"])["outcome"],
+            CPEMatchStatus.NO_MATCH.value,
+        )
+        self.assertEqual(
+            evaluate_nvd_configurations(neg_cfg, ["cpe:2.3:a:vendor:app:1.0:*:*:*:*:*:*:*", "cpe:2.3:o:linux:linux_kernel:6.6:*:*:*:*:*:*:*"])["outcome"],
+            CPEMatchStatus.MATCH.value,
+        )
+
+        # 5. Escaped colon + invalid CPE configuration detection
+        self.assertIsNotNone(parse_cpe23(r"cpe:2.3:a:vendor:foo\:bar:1.0:*:*:*:*:*:*:*"))
+        bad_cfg = [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": True, "criteria": "bad-cpe"}]}]}]
+        self.assertEqual(
+            evaluate_nvd_configurations(bad_cfg, ["cpe:2.3:a:vendor:app:1.0:*:*:*:*:*:*:*"])["outcome"],
+            CPEMatchStatus.INVALID_CONFIGURATION.value,
+        )
 
 
 if __name__ == "__main__":

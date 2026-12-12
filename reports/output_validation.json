@@ -1,16 +1,16 @@
 {
-  "validated_utc": "2026-12-12T08:44:14Z",
+  "validated_utc": "2026-12-12T09:01:12Z",
   "checks": {
     "osv": {
       "expected_normalized_ok": 2670858,
       "records_jsonl_zst": {
-        "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\osv\\20261211T202925Z\\records.jsonl.zst",
+        "path": "data/normalized/osv/20261211T202925Z/records.jsonl.zst",
         "size_bytes": 1077619791,
         "valid_json_lines": 2670858
       },
       "records_count_match": true,
       "identity_index_jsonl_zst": {
-        "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\osv\\20261211T202925Z\\identity_index.jsonl.zst",
+        "path": "data/normalized/osv/20261211T202925Z/identity_index.jsonl.zst",
         "size_bytes": 97881318,
         "valid_json_lines": 2670858
       },
@@ -19,13 +19,13 @@
     "nvd": {
       "expected_normalized_ok": 444546,
       "records_jsonl_zst": {
-        "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\nvd\\20261212T080957Z\\records.jsonl.zst",
+        "path": "data/normalized/nvd/20261212T080957Z/records.jsonl.zst",
         "size_bytes": 186444100,
         "valid_json_lines": 444546
       },
       "records_count_match": true,
       "identity_index_jsonl_zst": {
-        "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\nvd\\20261212T080957Z\\identity_index.jsonl.zst",
+        "path": "data/normalized/nvd/20261212T080957Z/identity_index.jsonl.zst",
         "size_bytes": 23299394,
         "valid_json_lines": 444546
       },
@@ -34,7 +34,7 @@
     "cwe": {
       "expected_normalized_ok": 1477,
       "records_jsonl_zst": {
-        "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\cwe\\20261212T071640Z\\records.jsonl.zst",
+        "path": "data/normalized/cwe/20261212T071640Z/records.jsonl.zst",
         "size_bytes": 564649,
         "valid_json_lines": 1477
       },
@@ -43,7 +43,7 @@
     "mitre": {
       "expected_normalized_ok": 31975,
       "records_jsonl_zst": {
-        "path": "C:\\Projects\\aion-data-engineering\\data\\normalized\\mitre\\20261212T072502Z\\records.jsonl.zst",
+        "path": "data/normalized/mitre/20261212T072502Z/records.jsonl.zst",
         "size_bytes": 8346249,
         "valid_json_lines": 31975
       },

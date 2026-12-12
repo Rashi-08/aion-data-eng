@@ -117,9 +117,14 @@ def main() -> None:
 
     schema_res = validate_with_json_schemas(args.handoff_root)
     engine_res = validate_with_aion_engine(args.handoff_root, aion_source_src=args.aion_src)
+    rel_root = (
+        str(args.handoff_root.resolve().relative_to(REPO_ROOT)).replace("\\", "/")
+        if args.handoff_root.resolve().is_relative_to(REPO_ROOT)
+        else str(args.handoff_root)
+    )
     report = {
         "validated_utc": utc_now_iso(),
-        "handoff_root": str(args.handoff_root),
+        "handoff_root": rel_root,
         "json_schema_validation": schema_res,
         "aion_engine_validation": engine_res,
     }
