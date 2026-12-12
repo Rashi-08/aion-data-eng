@@ -1,0 +1,60 @@
+{
+  "$id": "urn:aion:schema:v1:DomainAdapterManifest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapter_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "title": "Adapter Id",
+      "type": "string"
+    },
+    "adapter_version": {
+      "minLength": 1,
+      "title": "Adapter Version",
+      "type": "string"
+    },
+    "format": {
+      "const": "turtle",
+      "title": "Format",
+      "type": "string"
+    },
+    "ontology_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+      "title": "Ontology Id",
+      "type": "string"
+    },
+    "ontology_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Ontology Sha256",
+      "type": "string"
+    },
+    "ontology_version": {
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+      "title": "Ontology Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "adapter_id",
+    "adapter_version",
+    "ontology_id",
+    "ontology_version",
+    "format",
+    "ontology_sha256",
+    "synthetic"
+  ],
+  "title": "DomainAdapterManifest",
+  "type": "object"
+}

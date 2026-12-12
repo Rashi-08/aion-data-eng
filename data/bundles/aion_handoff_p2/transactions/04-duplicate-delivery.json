@@ -1,0 +1,95 @@
+{
+  "schema_version": "3.0",
+  "request_id": "p2:tx4:duplicate-delivery",
+  "operations": [
+    {
+      "type": "evidence_recorded",
+      "evidence": {
+        "kind": "observed",
+        "content": "{\"affected_summary\": [{\"ecosystem\": \"PyPI\", \"name\": \"changedetection-io\", \"ranges\": [{\"events\": [{\"introduced\": \"0\"}, {\"fixed\": \"0.40.1.1\"}], \"type\": \"ECOSYSTEM\"}]}], \"aliases\": [\"CVE-2023-24769\"], \"id\": \"PYSEC-2023-10\", \"modified\": \"2026-06-10T17:00:35.555239Z\", \"withdrawn\": null}",
+        "metadata": {
+          "delivery": "duplicate_snapshot_replay"
+        },
+        "record": {
+          "schema_version": "1.0",
+          "evidence_id": "d001:ev:2e9d3475125d81d6da0f256d8327fb830b88eb26f4ee79677c874dc81ee0c4d0",
+          "source_id": "source:osv",
+          "source_record_id": "osv:PYSEC-2023-10",
+          "source_fingerprint": {
+            "snapshot_id": "osv:20261211T202925Z",
+            "content_sha256": "362700d2efbcfb1db85ba049c943cf5d25ba95b4e9acc4cb0478301e16f85845"
+          },
+          "locator": "https://storage.googleapis.com/osv-vulnerabilities/all.zip#PYSEC-2023-10.json",
+          "excerpt": "{\"affected_summary\": [{\"ecosystem\": \"PyPI\", \"name\": \"changedetection-io\", \"ranges\": [{\"events\": [{\"introduced\": \"0\"}, {\"fixed\": \"0.40.1.1\"}], \"type\": \"ECOSYSTEM\"}]}], \"aliases\": [\"CVE-2023-24769\"], \"id\": \"PYSEC-2023-10\", \"modified\": \"2026-06-10T17:00:35.555239Z\", \"withdrawn\": null}"
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "previous_id": null,
+      "reason": "Capture immutable source bytes for osv:PYSEC-2023-10",
+      "source_times": {
+        "published_at": "2023-02-17T22:15:00Z",
+        "modified_at": "2026-06-10T17:00:35.555239Z",
+        "retrieved_at": "2026-12-12T09:15:00Z"
+      }
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:9d6d23a417a585858cc5485df3e76fc08db638afb1ecd4b7a128f2971f050cbf",
+            "subject_id": "d001:revision:bd170b9576a9510897ed68c65b0ae1906bf5374b6bf25258681772f59d5b74f3",
+            "predicate_id": "https://aion.example/cybersecurity/advisoryRevisionStatus",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "active"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z",
+              "content_sha256": "362700d2efbcfb1db85ba049c943cf5d25ba95b4e9acc4cb0478301e16f85845"
+            },
+            "evidence_ids": [
+              "d001:ev:2e9d3475125d81d6da0f256d8327fb830b88eb26f4ee79677c874dc81ee0c4d0"
+            ],
+            "extraction_method": "duplicate-delivery-idempotent-observation",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-06-10T17:00:35.555239Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:15:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-06-10T17:00:35.555239Z",
+          "retrieved_at": "2026-12-12T09:15:00Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-06-10T17:00:35.555239Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion advisoryRevisionStatus"
+    }
+  ]
+}

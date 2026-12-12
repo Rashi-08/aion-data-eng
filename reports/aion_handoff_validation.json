@@ -1,0 +1,30 @@
+{
+  "validated_utc": "2026-12-12T08:37:58Z",
+  "handoff_root": "C:\\Projects\\aion-data-engineering\\data\\bundles\\aion_handoff_p2",
+  "json_schema_validation": {
+    "status": "PASS",
+    "instances_validated": 357
+  },
+  "aion_engine_validation": {
+    "status": "PASS",
+    "adapters": {
+      "d001_adapter": {
+        "cortex_outcome": "VALIDATED",
+        "facts_validated": true
+      },
+      "veritas_adapter": {
+        "cortex_outcome": "VALIDATED",
+        "facts_validated": true
+      }
+    },
+    "v3_transactions_committed": [
+      "01-initial-ingestion.json",
+      "02-evidence-correction.json",
+      "03-withdrawal-and-rejection.json",
+      "04-duplicate-delivery.json",
+      "05a-veritas-baseline.json",
+      "05b-same-scope-contradiction.json",
+      "06-unresolved-and-unsupported.json"
+    ]
+  }
+}

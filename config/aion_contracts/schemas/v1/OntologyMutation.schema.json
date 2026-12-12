@@ -1,0 +1,248 @@
+{
+  "$defs": {
+    "AddEntityType": {
+      "additionalProperties": false,
+      "properties": {
+        "entity_type": {
+          "$ref": "#/$defs/EntityType"
+        },
+        "op": {
+          "const": "add_entity_type",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "entity_type"
+      ],
+      "title": "AddEntityType",
+      "type": "object"
+    },
+    "AddPredicate": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "add_predicate",
+          "title": "Op",
+          "type": "string"
+        },
+        "predicate": {
+          "discriminator": {
+            "mapping": {
+              "datatype": "#/$defs/LiteralPredicate",
+              "object": "#/$defs/ObjectPredicate"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ObjectPredicate"
+            },
+            {
+              "$ref": "#/$defs/LiteralPredicate"
+            }
+          ],
+          "title": "Predicate"
+        }
+      },
+      "required": [
+        "op",
+        "predicate"
+      ],
+      "title": "AddPredicate",
+      "type": "object"
+    },
+    "EntityType": {
+      "additionalProperties": false,
+      "properties": {
+        "type_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+          "title": "Type Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type_id"
+      ],
+      "title": "EntityType",
+      "type": "object"
+    },
+    "LiteralPredicate": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+          "title": "Domain",
+          "type": "string"
+        },
+        "kind": {
+          "const": "datatype",
+          "title": "Kind",
+          "type": "string"
+        },
+        "predicate_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+          "title": "Predicate Id",
+          "type": "string"
+        },
+        "range": {
+          "enum": [
+            "http://www.w3.org/2001/XMLSchema#string",
+            "http://www.w3.org/2001/XMLSchema#boolean",
+            "http://www.w3.org/2001/XMLSchema#integer"
+          ],
+          "title": "Range",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "predicate_id",
+        "domain",
+        "range"
+      ],
+      "title": "LiteralPredicate",
+      "type": "object"
+    },
+    "ObjectPredicate": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+          "title": "Domain",
+          "type": "string"
+        },
+        "kind": {
+          "const": "object",
+          "title": "Kind",
+          "type": "string"
+        },
+        "predicate_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+          "title": "Predicate Id",
+          "type": "string"
+        },
+        "range": {
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+          "title": "Range",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "predicate_id",
+        "domain",
+        "range"
+      ],
+      "title": "ObjectPredicate",
+      "type": "object"
+    }
+  },
+  "$id": "urn:aion:schema:v1:OntologyMutation",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "affected_concepts": {
+      "items": {
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Affected Concepts",
+      "type": "array"
+    },
+    "approval_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "title": "Approval Status",
+      "type": "string"
+    },
+    "base_version": {
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+      "title": "Base Version",
+      "type": "string"
+    },
+    "gap_explanation": {
+      "minLength": 1,
+      "title": "Gap Explanation",
+      "type": "string"
+    },
+    "mutation_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "title": "Mutation Id",
+      "type": "string"
+    },
+    "operations": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "add_entity_type": "#/$defs/AddEntityType",
+            "add_predicate": "#/$defs/AddPredicate"
+          },
+          "propertyName": "op"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/AddEntityType"
+          },
+          {
+            "$ref": "#/$defs/AddPredicate"
+          }
+        ]
+      },
+      "minItems": 1,
+      "title": "Operations",
+      "type": "array"
+    },
+    "proposed_version": {
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+      "title": "Proposed Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "supporting_evidence_ids": {
+      "items": {
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Supporting Evidence Ids",
+      "type": "array"
+    },
+    "validation_status": {
+      "enum": [
+        "pending",
+        "valid",
+        "invalid"
+      ],
+      "title": "Validation Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "mutation_id",
+    "base_version",
+    "proposed_version",
+    "operations",
+    "supporting_evidence_ids",
+    "gap_explanation",
+    "affected_concepts",
+    "validation_status",
+    "approval_status"
+  ],
+  "title": "OntologyMutation",
+  "type": "object"
+}

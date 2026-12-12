@@ -1,0 +1,135 @@
+{
+  "$defs": {
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_payload",
+            "unknown_entity_type",
+            "unknown_predicate",
+            "missing_entity",
+            "missing_evidence",
+            "missing_claim",
+            "wrong_concept_kind",
+            "wrong_subject_type",
+            "wrong_object_type",
+            "wrong_object_kind",
+            "wrong_datatype",
+            "ontology_version_mismatch",
+            "identity_conflict",
+            "disallowed_claim_status",
+            "closed_transaction_time",
+            "unauthorized_mutation",
+            "untrusted_mutation_status",
+            "invalid_candidate_version",
+            "invalid_candidate",
+            "protected_invariant",
+            "affected_concepts_mismatch",
+            "candidate_regression"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "concept_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Concept Id"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "path": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "title": "Path",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "path",
+        "message"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    }
+  },
+  "$id": "urn:aion:schema:v1:ValidationResult",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "diagnostics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Diagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "outcome": {
+      "enum": [
+        "valid",
+        "invalid",
+        "representation_gap"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "record_id": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Record Id"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target": {
+      "enum": [
+        "entity",
+        "evidence",
+        "claim",
+        "mutation"
+      ],
+      "title": "Target",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "target",
+    "outcome"
+  ],
+  "title": "ValidationResult",
+  "type": "object"
+}

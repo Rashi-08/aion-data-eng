@@ -17,6 +17,10 @@ data/quarantine/*/*/
 reports/logs/*.log
 data/bundles/*/osv_to_cwe_explicit.jsonl.zst
 data/bundles/*/cwe_observed_examples_to_osv.jsonl.zst
+data/bundles/*/nvd_to_cwe_explicit.jsonl.zst
+data/bundles/*/osv_to_nvd_cve_explicit.jsonl.zst
+*.gz
+*.meta
 
 # Keep lightweight JSON manifests and directory markers tracked
 !data/raw/*/.gitkeep

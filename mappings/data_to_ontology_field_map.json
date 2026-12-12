@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "target_ontologies": {
+    "d001": {
+      "version": "https://aion.example/cybersecurity/v1",
+      "fingerprint": "7bcea125fd4876c4c41451571fc782dd98b685810a18cb89295233e3da83e0db"
+    },
+    "veritas": {
+      "version": "https://aion.example/cybersecurity/veritas-v1",
+      "fingerprint": "6d7bd6b3e8c68c20656d201d915f9bc97c8389ed8ed2ae5f08284a9217fb810e"
+    }
+  },
+  "core_wire_envelopes": {
+    "v1_evidence": "source_id, source_record_id, source_fingerprint{snapshot_id, content_sha256}, locator, excerpt, content(utf-8), kind='observed'",
+    "v1_claim": "claim_id=record_id('claim',...), subject_id, predicate_id, object{entity|literal}, source_id, source_record_id, source_fingerprint, evidence_ids, extraction_method, epistemic_status, valid_time{known|unknown}, transaction_time{recorded_at}, ontology_version",
+    "v2_batch": "schema_version='2.0', ontology_version, entities[], evidence[], claims[] (max 256 total items, 512 KiB)",
+    "v3_transaction": "schema_version='3.0', request_id, operations[] (max 256 ops) with source_times{published_at,modified_at,retrieved_at} and bitemporal validity"
+  },
+  "mappings": [
+    {
+      "feed": "OSV",
+      "source_field": "id (e.g. PYSEC-2023-..., GHSA-...)",
+      "aion_class": "d:SecurityAdvisory",
+      "predicate_or_envelope": "d:identifier + v1.source_record_id",
+      "normalization_rule": "external_identifier('osv'|'ghsa', value); record_id('advisory', ext_id); never collapse distinct advisory records",
+      "datatype_or_range": "xsd:string / Entity"
+    },
+    {
+      "feed": "OSV",
+      "source_field": "aliases[] (CVE-...)",
+      "aion_class": "d:Vulnerability",
+      "predicate_or_envelope": "d:advisoryDescribesVulnerability",
+      "normalization_rule": "external_identifier('cve', cve) only under reviewed alias_membership; upstream/related remain separate cross-references with NO equivalence semantics",
+      "datatype_or_range": "Entity(d:Vulnerability)"
+    },
+    {
+      "feed": "OSV",
+      "source_field": "modified, withdrawn, original_record_hash",
+      "aion_class": "d:AdvisoryRevision",
+      "predicate_or_envelope": "d:revisionOfAdvisory, d:advisoryRevisionStatus, d:revisionSupersedesRevision, v3.source_times",
+      "normalization_rule": "Each immutable snapshot/modification creates a new AdvisoryRevision; withdrawn sets advisoryRevisionStatus='withdrawn' and retracts active advisoryDefinesAffectedRange",
+      "datatype_or_range": "xsd:string ('active'|'withdrawn'|'rejected'|'superseded'|'unverified')"
+    },
+    {
+      "feed": "OSV",
+      "source_field": "affected[].package (ecosystem, name, purl)",
+      "aion_class": "d:Package",
+      "predicate_or_envelope": "d:identifier, d:packageEcosystem, d:packageName, d:affectedRangeTargetsPackage",
+      "normalization_rule": "D001 profile: package_purl('PyPI'|'npm', name) -> record_id('package', purl); original package_name preserved alongside canonical PURL",
+      "datatype_or_range": "xsd:string / Entity(d:Package)"
+    },
+    {
+      "feed": "OSV",
+      "source_field": "affected[].ranges[], affected[].versions[]",
+      "aion_class": "d:AffectedRange, d:RangeEvent",
+      "predicate_or_envelope": "d:rangeType, d:affectedRangeHasEvent, d:rangeEventKind, d:rangeEventVersion, d:rangeEventOrdinal, d:affectedRangeListedVersion, d:rangeRecordedInRevision, d:advisoryDefinesAffectedRange",
+      "normalization_rule": "Preserve source 0-based event ordinals; list-only entries use rangeType='EXPLICIT'; positive match emits d:rangeMatchesVersion with extraction_method='d001-osv-pypi-v1' and metadata.applicability JSON; unsupported/GIT stays unasserted",
+      "datatype_or_range": "xsd:string / xsd:integer / Entity"
+    },
+    {
+      "feed": "NVD",
+      "source_field": "cve.id, cve.vulnStatus, cve.cveTags, cve.sourceIdentifier",
+      "aion_class": "d:SecurityAdvisory, d:AdvisoryRevision, d:Vulnerability",
+      "predicate_or_envelope": "d:identifier, d:advisoryDescribesVulnerability, d:revisionOfAdvisory, d:advisoryRevisionStatus",
+      "normalization_rule": "external_identifier('cve', cve_id); vulnStatus='Rejected' maps to advisoryRevisionStatus='rejected' and is never discarded; disputed cveTags preserve source controversy",
+      "datatype_or_range": "xsd:string / Entity"
+    },
+    {
+      "feed": "NVD",
+      "source_field": "cve.weaknesses[].description[].value (CWE-...)",
+      "aion_class": "d:Weakness",
+      "predicate_or_envelope": "d:vulnerabilityHasWeakness",
+      "normalization_rule": "external_identifier('cwe', val) for positive CWE-N; preserve NVD-CWE-noinfo/Other in normalized metadata without fabricating CWE-N; keep conflicting OSV vs NVD CWE claims separate with source attribution",
+      "datatype_or_range": "Entity(d:Weakness)"
+    },
+    {
+      "feed": "NVD",
+      "source_field": "cve.configurations[].nodes[] (CPE 2.3 boolean tree), cve.metrics",
+      "aion_class": "Evidence metadata / normalized NVD record",
+      "predicate_or_envelope": "v1.EvidenceInput.content / metadata",
+      "normalization_rule": "Preserved untouched with Primary/Secondary CVSS attribution and boolean CPE criteria without conflating CPEs with PURLs; severity does not directly drive D001 positive rule derivation",
+      "datatype_or_range": "JSON structured observation"
+    },
+    {
+      "feed": "CWE",
+      "source_field": "Weakness/@ID, Grouping/@ID, View/@ID, Mapping_Notes/Usage, Related_Weaknesses",
+      "aion_class": "d:Weakness",
+      "predicate_or_envelope": "d:identifier, v1.EvidenceInput.metadata",
+      "normalization_rule": "external_identifier('cwe', 'CWE-'+ID); pin catalog release (e.g. 5.0 2026-10-28); never treat a weakness category as an individual vulnerability",
+      "datatype_or_range": "xsd:string ('cwe:CWE-N')"
+    },
+    {
+      "feed": "MITRE_ATTACK",
+      "source_field": "id (stix), external_references[mitre*].external_id, modified, revoked, x_mitre_deprecated, relationship(revoked-by)",
+      "aion_class": "d:AttackTechnique, d:TechniqueRevision",
+      "predicate_or_envelope": "d:identifier, d:revisionOfTechnique, d:techniqueRevoked, d:techniqueDeprecated, d:techniqueRevisionReplacedBy",
+      "normalization_rule": "external_identifier('attack', T-id) and external_identifier('stix', stix_id); preserve both booleans separately; replacement allowed only when techniqueRevoked='true'",
+      "datatype_or_range": "xsd:boolean / Entity(d:TechniqueRevision)"
+    },
+    {
+      "feed": "MITRE_ATTACK_EXPLICIT_ASSOC",
+      "source_field": "Observed source asserting vulnerability + technique + context",
+      "aion_class": "d:ExplicitTechniqueAssociation",
+      "predicate_or_envelope": "d:techniqueAssociationReferencesVulnerability, d:techniqueAssociationReferencesTechnique, d:techniqueAssociationContext",
+      "normalization_rule": "Strict R05: emitted ONLY when one observed source record explicitly supplies all 3 fields; never inferred from CAPEC/CWE/CVSS",
+      "datatype_or_range": "Entity / xsd:string"
+    },
+    {
+      "feed": "REPOSITORY_LOCKFILE_SBOM",
+      "source_field": "Repository HTTPS URL, direct & transitive dependency tree, pinned release",
+      "aion_class": "d:SoftwareRepository, d:DependencyOccurrence, d:Package, d:PackageVersion",
+      "predicate_or_envelope": "d:repositoryHasDependency, d:dependencyInRepository, d:dependencyHasChildOccurrence, d:dependencyResolvesToVersion, d:versionOfPackage, d:versionText, d:repositoryContainsComponent",
+      "normalization_rule": "repository_identity(url); version_purl(pkg, version); single immutable snapshot scope; unpinned versions omit dependencyResolvesToVersion (unresolved)",
+      "datatype_or_range": "Entity / xsd:string"
+    },
+    {
+      "feed": "CONFIGURATION_SETTING",
+      "source_field": "Configuration key/value observation",
+      "aion_class": "d:ConfigurationSetting",
+      "predicate_or_envelope": "d:identifier, d:settingValue",
+      "normalization_rule": "Explicit negative control: ConfigurationSetting assertions never emit vulnerabilityAffectsVersion or control effectiveness",
+      "datatype_or_range": "xsd:string"
+    },
+    {
+      "feed": "VERITAS_ASSURANCE",
+      "source_field": "Service, Deployment, BusinessAsset, ExposureAssessment, SecurityControl, ControlEffectivenessEvidence, RiskAcceptanceDecision, RemediationOption, prevent.1 Catalog",
+      "aion_class": "d:Service, d:Deployment, d:BusinessAsset, d:ExposureAssessment, d:ControlEffectivenessEvidence, d:RiskAcceptanceDecision, d:RemediationOption",
+      "predicate_or_envelope": "d:deploymentHostsService, d:deploymentUsesRepository, d:serviceSupportsAsset, d:assetCriticality, d:attestationMethod, d:attestationSourceFamily, d:optionEffect, etc.",
+      "normalization_rule": "Supported attestationMethod='scoped-functional-test'; distinct independent source_family strings; option costs/downtime carry units & provenance; v4 outputs (deploymentHasResolvedVersion, assessmentHasAffectedRelease, assessmentHasVerifiedAsset, vulnerabilityAffectsVersion, repositoryHasTransitiveDependency, potentialRepositoryExposure) are FORBIDDEN in source ingestion",
+      "datatype_or_range": "veritas-v1 ontology & prevent.1 schema"
+    }
+  ]
+}

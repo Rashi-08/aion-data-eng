@@ -1,0 +1,680 @@
+{
+  "source": "nvd",
+  "snapshot_id": "20261212T080957Z",
+  "snapshot_dir": "data/raw/nvd/snapshots/20261212T080957Z",
+  "acquisition_method": "https_streaming_resumable_nvd_json_2_0_feeds_with_meta_sha256",
+  "retrieval_started_utc": "2026-12-12T08:09:57Z",
+  "retrieval_completed_utc": "2026-12-12T08:14:55Z",
+  "source_version": {
+    "format": "NVD_CVE_2.0",
+    "years_range": "2002-2026",
+    "includes_modified_and_recent": true,
+    "modified_last_modified": "2026-12-10T10:00:08-05:00",
+    "recent_last_modified": "2026-12-10T10:00:01-05:00",
+    "api_2_0_probe": {
+      "api_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1&startIndex=0",
+      "totalResults": 445487,
+      "format": "NVD_CVE",
+      "version": "2.0",
+      "timestamp": "2026-12-12T08:14:54.293"
+    },
+    "feeds": {
+      "nvdcve-2.0-2002": {
+        "lastModifiedDate": "2026-11-12T03:02:59-05:00",
+        "meta_size": 27134878,
+        "meta_gzSize": 2192985,
+        "meta_uncompressed_sha256": "d7bb6863c179cc05f52639ffd008caa533bec69753800ceb7577a3a05f39bb3b",
+        "gz_sha256": "f15e1ded843f02f6d506b61270d21e9afd092e19c93c4a611e34c8ebab9024a6"
+      },
+      "nvdcve-2.0-2003": {
+        "lastModifiedDate": "2026-10-21T03:05:30-04:00",
+        "meta_size": 7908123,
+        "meta_gzSize": 728836,
+        "meta_uncompressed_sha256": "e8e7c63f304b544ae8fa5768b8b75b9eed9673475fbc98c6f7626159789a6fc1",
+        "gz_sha256": "d23483e89b1406872b1406546d060905fdc2fe483e05c5288160a493704925c1"
+      },
+      "nvdcve-2.0-2004": {
+        "lastModifiedDate": "2026-11-25T03:03:53-05:00",
+        "meta_size": 16381447,
+        "meta_gzSize": 1490126,
+        "meta_uncompressed_sha256": "7843942c0a5e7135fd485bac364aac430615c9af26431ae6fbe1428209f8eda8",
+        "gz_sha256": "8dbd1651a3b5e42e785732322a09daf5ccdd3fea27429221e546ca00ea2944c5"
+      },
+      "nvdcve-2.0-2005": {
+        "lastModifiedDate": "2026-10-21T03:05:25-04:00",
+        "meta_size": 25790311,
+        "meta_gzSize": 2172806,
+        "meta_uncompressed_sha256": "ef0783fd2178dfe857a9c8c7df4dcee5eb1400bdfab01b5fa329f69365a47b6d",
+        "gz_sha256": "380190361c509d26704ce988756bf64281abf055920e11a98158d31b18516331"
+      },
+      "nvdcve-2.0-2006": {
+        "lastModifiedDate": "2026-12-10T03:08:25-05:00",
+        "meta_size": 41239443,
+        "meta_gzSize": 3500858,
+        "meta_uncompressed_sha256": "be69198f81abe1055a16ecd66b90caf2a9773dcda5a8bc9a7d4ee215225fd671",
+        "gz_sha256": "8c8bbac52d8ff5471bac1929538975d9ad3784270252654f2acfc1c92df3ee13"
+      },
+      "nvdcve-2.0-2007": {
+        "lastModifiedDate": "2026-11-07T03:03:41-05:00",
+        "meta_size": 39413386,
+        "meta_gzSize": 3605971,
+        "meta_uncompressed_sha256": "bc27fa84f376dd1077606d2d1dc67a74e06307792daecff0a1d4fa8c7cb98661",
+        "gz_sha256": "7eea8dc7f0a12ec0570f671fbdeb3acb727bee489abcd8522c4120c415da072e"
+      },
+      "nvdcve-2.0-2008": {
+        "lastModifiedDate": "2026-12-10T03:08:15-05:00",
+        "meta_size": 45541385,
+        "meta_gzSize": 4185685,
+        "meta_uncompressed_sha256": "ac5bfae53405159317866e9233afabbe7f45d32156aceba5212e9a33593c7d28",
+        "gz_sha256": "4122419cb3a718d94c6a20f3b0a8662f702a7f7dae805e8501cbaf182e938095"
+      },
+      "nvdcve-2.0-2009": {
+        "lastModifiedDate": "2026-12-01T03:07:21-05:00",
+        "meta_size": 43665295,
+        "meta_gzSize": 4529552,
+        "meta_uncompressed_sha256": "bdce87fbc0946c9ae4158904713a8c99c8730756ca09dfecbce0c83687f505be",
+        "gz_sha256": "c63f0684a72e5799a36f3d74f96fb80897f42cddf0a5e4403bdff735e961d5de"
+      },
+      "nvdcve-2.0-2010": {
+        "lastModifiedDate": "2026-12-10T03:08:07-05:00",
+        "meta_size": 47126297,
+        "meta_gzSize": 4360963,
+        "meta_uncompressed_sha256": "38da76d8e031e1585e3b6370a39333930b4d817872fd7e452a405eba54723142",
+        "gz_sha256": "937b8246f1811438c8b2ddf511f124a4c533c99d589b73e5e37e0b074fcd2040"
+      },
+      "nvdcve-2.0-2011": {
+        "lastModifiedDate": "2026-12-10T03:07:57-05:00",
+        "meta_size": 46656438,
+        "meta_gzSize": 4277137,
+        "meta_uncompressed_sha256": "6080dd29340585ff3998526b369aae7233a1c614ac9c17c81c1edf831412e39e",
+        "gz_sha256": "a928030111c3e1e2d99aed58dbd0925fc21515ec97cd1fca8712890b33e00a8e"
+      },
+      "nvdcve-2.0-2012": {
+        "lastModifiedDate": "2026-12-10T03:07:39-05:00",
+        "meta_size": 54478810,
+        "meta_gzSize": 4873226,
+        "meta_uncompressed_sha256": "6337aba5f25dccdd2dd7167f2754289ce41d86abbed2937ec9277f5873221f27",
+        "gz_sha256": "0eabf91526990f899bf611adbef57fb415be77fd4c364c4b5a0c5582666d8a8e"
+      },
+      "nvdcve-2.0-2013": {
+        "lastModifiedDate": "2026-12-10T03:07:19-05:00",
+        "meta_size": 59700020,
+        "meta_gzSize": 5803616,
+        "meta_uncompressed_sha256": "0daa5338c37cfc38f28a78527ad24e7eb6df56dff0923a048fe0c07d9a8d856f",
+        "gz_sha256": "e5f6d68a2a14b425f5413216baf6c4e617a300af83497f8017334838419b3b56"
+      },
+      "nvdcve-2.0-2014": {
+        "lastModifiedDate": "2026-12-01T03:07:15-05:00",
+        "meta_size": 55315134,
+        "meta_gzSize": 4551991,
+        "meta_uncompressed_sha256": "22e532fd6cf4e3ae4b0b171565b3d340367eab95098e1d58aa3259c1f930807c",
+        "gz_sha256": "4a6345ba35a5f13fa57c864397e52a181d22fcbd9a690bcd5e4423b7e5bcd116"
+      },
+      "nvdcve-2.0-2015": {
+        "lastModifiedDate": "2026-12-10T03:07:01-05:00",
+        "meta_size": 55308150,
+        "meta_gzSize": 4214832,
+        "meta_uncompressed_sha256": "d55f483141c6b53288b20f23115ba25f88a12028d13fd42f35434f3a36ba05c7",
+        "gz_sha256": "f3d68da66795888050936bdc49f91381d510211e396355952c9af6886e0fcb1a"
+      },
+      "nvdcve-2.0-2016": {
+        "lastModifiedDate": "2026-12-10T03:06:53-05:00",
+        "meta_size": 70304271,
+        "meta_gzSize": 5172256,
+        "meta_uncompressed_sha256": "681bc47fef4d92e202dbad5f3ddd21300005de0d5764214c0e34e47bd6f3a247",
+        "gz_sha256": "7e50f4820785f73999c91831e3953474ef54962addc076fa5bcb06062832fcdd"
+      },
+      "nvdcve-2.0-2017": {
+        "lastModifiedDate": "2026-12-10T03:06:43-05:00",
+        "meta_size": 101852580,
+        "meta_gzSize": 7711157,
+        "meta_uncompressed_sha256": "62eacbd32d8aec6b6282124cceca645aa1152c5619c4edf0c42ddf505fb60d63",
+        "gz_sha256": "569fd76c9f08e79f85b2206052be9cb6d1e5efd9d5e98d72e5f226733d932f9c"
+      },
+      "nvdcve-2.0-2018": {
+        "lastModifiedDate": "2026-12-10T03:06:30-05:00",
+        "meta_size": 108768868,
+        "meta_gzSize": 8275500,
+        "meta_uncompressed_sha256": "a8be903d5a6e0c4b308a1a6a3715d7265322b22cd234a6abe90d7cd7154ae27e",
+        "gz_sha256": "f650fef49cc93a636f957ec19dd0a1e3716a900f70561dea2c3b7bb20c829774"
+      },
+      "nvdcve-2.0-2019": {
+        "lastModifiedDate": "2026-12-10T03:06:08-05:00",
+        "meta_size": 126158206,
+        "meta_gzSize": 10203937,
+        "meta_uncompressed_sha256": "9df0b7f97668ba9c61421acf9be00e4458f09f9424333cd46e28b79dd126b86c",
+        "gz_sha256": "b1ff79a0632cd160feab595e8e3b108f72f9c57c516f1987ea793b69a6dca0c5"
+      },
+      "nvdcve-2.0-2020": {
+        "lastModifiedDate": "2026-12-10T03:05:52-05:00",
+        "meta_size": 165738105,
+        "meta_gzSize": 14019156,
+        "meta_uncompressed_sha256": "0dffd0ee118c95d20937f7088bd56d6befeaa778c28444507b03a80be5a6f869",
+        "gz_sha256": "95558051b16df5a37b2d7112f9d8d1cf3a8bacc43a725797175c49bacb4fab81"
+      },
+      "nvdcve-2.0-2021": {
+        "lastModifiedDate": "2026-12-10T03:05:31-05:00",
+        "meta_size": 197971119,
+        "meta_gzSize": 16873425,
+        "meta_uncompressed_sha256": "5268a4531e76bd96df66a99c3b6a08f1f7e33cfed875bebcf19c8fce6f3f69df",
+        "gz_sha256": "f9e8830c3d46f829875afa6a32f3d73fcdbd394819f4e3bbf395916b281651ce"
+      },
+      "nvdcve-2.0-2022": {
+        "lastModifiedDate": "2026-12-10T03:05:09-05:00",
+        "meta_size": 217484775,
+        "meta_gzSize": 18470679,
+        "meta_uncompressed_sha256": "a5e69c72db3da4f8bdf93f61d2ee07035df671efd202fa20e24d709b0d35b7f4",
+        "gz_sha256": "6a90f5e86668a1edcdadc75c9da0c7332cf53203e190569c3add1d53f045ed18"
+      },
+      "nvdcve-2.0-2023": {
+        "lastModifiedDate": "2026-12-10T03:04:43-05:00",
+        "meta_size": 248706153,
+        "meta_gzSize": 20338332,
+        "meta_uncompressed_sha256": "b27edb624f3081652d50b25dca030a39d80c9bd0f26e693ed1be7e6a33bdbfa9",
+        "gz_sha256": "6f0945582a8c8058b0e47d7b8671a716017d847e656c6932401bc49d6230fda5"
+      },
+      "nvdcve-2.0-2024": {
+        "lastModifiedDate": "2026-12-10T03:04:12-05:00",
+        "meta_size": 294863771,
+        "meta_gzSize": 25226378,
+        "meta_uncompressed_sha256": "8ceed23274c2c1ab207b6cffcf13a71c2105d9331e8ff25c053bdbf85238224e",
+        "gz_sha256": "07ab43bbd36b7c8c304e4f85ae5b204a2dc5e319e4f4e1690531596943f3e3ef"
+      },
+      "nvdcve-2.0-2025": {
+        "lastModifiedDate": "2026-12-10T03:02:43-05:00",
+        "meta_size": 296947923,
+        "meta_gzSize": 25977610,
+        "meta_uncompressed_sha256": "9c44422852237716174b022066866a5ccc0a01031747d29df3354cd0c158f0c4",
+        "gz_sha256": "f07e8815681f95511ebe7429e99b0b06e41ea52a7fdf122c56789be1c5cee4ac"
+      },
+      "nvdcve-2.0-2026": {
+        "lastModifiedDate": "2026-12-10T03:01:40-05:00",
+        "meta_size": 651808388,
+        "meta_gzSize": 54350855,
+        "meta_uncompressed_sha256": "66209709796dff21f5482c20f3d688a3a91f8b737b40b5066311e86dfad7b330",
+        "gz_sha256": "bf37a270320ad2fb4ddffc0fddec824ee229344799e93a00e0f2859ec865c932"
+      },
+      "nvdcve-2.0-modified": {
+        "lastModifiedDate": "2026-12-10T10:00:08-05:00",
+        "meta_size": 69518602,
+        "meta_gzSize": 5348604,
+        "meta_uncompressed_sha256": "ee9c581a3e8e972559244d53dd85a0c5cea340aab42a9176a1f77203f1bdb536",
+        "gz_sha256": "670ffe7bc750f3e62af26258e6e6f861d3ecb58f0d9426c70abed1f6584f09de"
+      },
+      "nvdcve-2.0-recent": {
+        "lastModifiedDate": "2026-12-10T10:00:01-05:00",
+        "meta_size": 40766882,
+        "meta_gzSize": 3116691,
+        "meta_uncompressed_sha256": "b289e0001fa15124052e567689d75c284328173d1b4db76ff7a5260d8f17253e",
+        "gz_sha256": "e62a3fe5512b96ab9d7ea8a4bcf3a91fcb28a3d8e93bad918b7434647abce7f9"
+      }
+    }
+  },
+  "licensing": {
+    "spdx_id": "US-GOV-PUBLIC-DOMAIN",
+    "license_status": "verified_us_gov_public_domain",
+    "terms_url": "https://nvd.nist.gov/terms",
+    "documentation_url": "https://nvd.nist.gov/developers/vulnerabilities"
+  },
+  "artifacts": [
+    {
+      "filename": "nvdcve-2.0-2002.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2002.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2002.meta",
+      "size_bytes": 165,
+      "sha256": "dd8e5d050efe09e8e3b72df0aa1df5a3a1a5190d2a93fb76d665d02bf8b861ce"
+    },
+    {
+      "filename": "nvdcve-2.0-2002.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2002.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2002.json.gz",
+      "size_bytes": 2192985,
+      "sha256": "f15e1ded843f02f6d506b61270d21e9afd092e19c93c4a611e34c8ebab9024a6",
+      "decompressed_json_size_bytes": 27134878,
+      "decompressed_json_sha256": "d7bb6863c179cc05f52639ffd008caa533bec69753800ceb7577a3a05f39bb3b",
+      "meta_last_modified": "2026-11-12T03:02:59-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2003.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2003.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2003.meta",
+      "size_bytes": 162,
+      "sha256": "7cafb461fe83c03d182ff9e53bc57a741c34cebe8bc5b1f2f66c14845064a0c5"
+    },
+    {
+      "filename": "nvdcve-2.0-2003.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2003.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2003.json.gz",
+      "size_bytes": 728836,
+      "sha256": "d23483e89b1406872b1406546d060905fdc2fe483e05c5288160a493704925c1",
+      "decompressed_json_size_bytes": 7908123,
+      "decompressed_json_sha256": "e8e7c63f304b544ae8fa5768b8b75b9eed9673475fbc98c6f7626159789a6fc1",
+      "meta_last_modified": "2026-10-21T03:05:30-04:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2004.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2004.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2004.meta",
+      "size_bytes": 165,
+      "sha256": "8ee91b63b6a0265a53e4898a807c440fd6fce9909642bbbf101c9dc602a67999"
+    },
+    {
+      "filename": "nvdcve-2.0-2004.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2004.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2004.json.gz",
+      "size_bytes": 1490126,
+      "sha256": "8dbd1651a3b5e42e785732322a09daf5ccdd3fea27429221e546ca00ea2944c5",
+      "decompressed_json_size_bytes": 16381447,
+      "decompressed_json_sha256": "7843942c0a5e7135fd485bac364aac430615c9af26431ae6fbe1428209f8eda8",
+      "meta_last_modified": "2026-11-25T03:03:53-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2005.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2005.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2005.meta",
+      "size_bytes": 165,
+      "sha256": "ef9bc15b07e6146e46e1d147d3808e2a0e44aea28b24a04a3095c62e5939490a"
+    },
+    {
+      "filename": "nvdcve-2.0-2005.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2005.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2005.json.gz",
+      "size_bytes": 2172806,
+      "sha256": "380190361c509d26704ce988756bf64281abf055920e11a98158d31b18516331",
+      "decompressed_json_size_bytes": 25790311,
+      "decompressed_json_sha256": "ef0783fd2178dfe857a9c8c7df4dcee5eb1400bdfab01b5fa329f69365a47b6d",
+      "meta_last_modified": "2026-10-21T03:05:25-04:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2006.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2006.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2006.meta",
+      "size_bytes": 165,
+      "sha256": "542636ae33c12245f29e28a42aae6e61d31a3443d8090f4ac3c08676c9029a42"
+    },
+    {
+      "filename": "nvdcve-2.0-2006.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2006.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2006.json.gz",
+      "size_bytes": 3500858,
+      "sha256": "8c8bbac52d8ff5471bac1929538975d9ad3784270252654f2acfc1c92df3ee13",
+      "decompressed_json_size_bytes": 41239443,
+      "decompressed_json_sha256": "be69198f81abe1055a16ecd66b90caf2a9773dcda5a8bc9a7d4ee215225fd671",
+      "meta_last_modified": "2026-12-10T03:08:25-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2007.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2007.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2007.meta",
+      "size_bytes": 165,
+      "sha256": "4ad92360697b0da6da5d9808fd279b4609c26c6b5cdfb41c42016044ef6fcec6"
+    },
+    {
+      "filename": "nvdcve-2.0-2007.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2007.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2007.json.gz",
+      "size_bytes": 3605971,
+      "sha256": "7eea8dc7f0a12ec0570f671fbdeb3acb727bee489abcd8522c4120c415da072e",
+      "decompressed_json_size_bytes": 39413386,
+      "decompressed_json_sha256": "bc27fa84f376dd1077606d2d1dc67a74e06307792daecff0a1d4fa8c7cb98661",
+      "meta_last_modified": "2026-11-07T03:03:41-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2008.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2008.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2008.meta",
+      "size_bytes": 165,
+      "sha256": "ce57413e075ac5fc848dc26fda6352cba549cac309d45bb408efcac88e4ad518"
+    },
+    {
+      "filename": "nvdcve-2.0-2008.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2008.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2008.json.gz",
+      "size_bytes": 4185685,
+      "sha256": "4122419cb3a718d94c6a20f3b0a8662f702a7f7dae805e8501cbaf182e938095",
+      "decompressed_json_size_bytes": 45541385,
+      "decompressed_json_sha256": "ac5bfae53405159317866e9233afabbe7f45d32156aceba5212e9a33593c7d28",
+      "meta_last_modified": "2026-12-10T03:08:15-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2009.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2009.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2009.meta",
+      "size_bytes": 165,
+      "sha256": "35d6d27304800e03a95de9233ee493aac7ce22d1765c06b00dc05a814fe4ebe6"
+    },
+    {
+      "filename": "nvdcve-2.0-2009.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2009.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2009.json.gz",
+      "size_bytes": 4529552,
+      "sha256": "c63f0684a72e5799a36f3d74f96fb80897f42cddf0a5e4403bdff735e961d5de",
+      "decompressed_json_size_bytes": 43665295,
+      "decompressed_json_sha256": "bdce87fbc0946c9ae4158904713a8c99c8730756ca09dfecbce0c83687f505be",
+      "meta_last_modified": "2026-12-01T03:07:21-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2010.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2010.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2010.meta",
+      "size_bytes": 165,
+      "sha256": "b159111d49bf572148afac6b6401880c8ff4b7df671b0b7af9bb969cd6bddd54"
+    },
+    {
+      "filename": "nvdcve-2.0-2010.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2010.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2010.json.gz",
+      "size_bytes": 4360963,
+      "sha256": "937b8246f1811438c8b2ddf511f124a4c533c99d589b73e5e37e0b074fcd2040",
+      "decompressed_json_size_bytes": 47126297,
+      "decompressed_json_sha256": "38da76d8e031e1585e3b6370a39333930b4d817872fd7e452a405eba54723142",
+      "meta_last_modified": "2026-12-10T03:08:07-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2011.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2011.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2011.meta",
+      "size_bytes": 165,
+      "sha256": "c5edddf06ed8bce5b3ee8fe239a67ffec548c8b548958215284f2dacd15c5951"
+    },
+    {
+      "filename": "nvdcve-2.0-2011.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2011.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2011.json.gz",
+      "size_bytes": 4277137,
+      "sha256": "a928030111c3e1e2d99aed58dbd0925fc21515ec97cd1fca8712890b33e00a8e",
+      "decompressed_json_size_bytes": 46656438,
+      "decompressed_json_sha256": "6080dd29340585ff3998526b369aae7233a1c614ac9c17c81c1edf831412e39e",
+      "meta_last_modified": "2026-12-10T03:07:57-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2012.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2012.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2012.meta",
+      "size_bytes": 165,
+      "sha256": "6a5be3933949b6f4ca0ab2354934fb02e9450996b7c2fde77dd8bfb380642083"
+    },
+    {
+      "filename": "nvdcve-2.0-2012.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2012.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2012.json.gz",
+      "size_bytes": 4873226,
+      "sha256": "0eabf91526990f899bf611adbef57fb415be77fd4c364c4b5a0c5582666d8a8e",
+      "decompressed_json_size_bytes": 54478810,
+      "decompressed_json_sha256": "6337aba5f25dccdd2dd7167f2754289ce41d86abbed2937ec9277f5873221f27",
+      "meta_last_modified": "2026-12-10T03:07:39-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2013.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2013.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2013.meta",
+      "size_bytes": 165,
+      "sha256": "de6af36bf53724df06fb7df680e4903ab60f6a972fedcf4656c14f5b2282e8c3"
+    },
+    {
+      "filename": "nvdcve-2.0-2013.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2013.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2013.json.gz",
+      "size_bytes": 5803616,
+      "sha256": "e5f6d68a2a14b425f5413216baf6c4e617a300af83497f8017334838419b3b56",
+      "decompressed_json_size_bytes": 59700020,
+      "decompressed_json_sha256": "0daa5338c37cfc38f28a78527ad24e7eb6df56dff0923a048fe0c07d9a8d856f",
+      "meta_last_modified": "2026-12-10T03:07:19-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2014.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2014.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2014.meta",
+      "size_bytes": 165,
+      "sha256": "6c6ca8dfc09413b24128d395b63a061a1da8d779dab4048329881b3319f36fc9"
+    },
+    {
+      "filename": "nvdcve-2.0-2014.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2014.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2014.json.gz",
+      "size_bytes": 4551991,
+      "sha256": "4a6345ba35a5f13fa57c864397e52a181d22fcbd9a690bcd5e4423b7e5bcd116",
+      "decompressed_json_size_bytes": 55315134,
+      "decompressed_json_sha256": "22e532fd6cf4e3ae4b0b171565b3d340367eab95098e1d58aa3259c1f930807c",
+      "meta_last_modified": "2026-12-01T03:07:15-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2015.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2015.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2015.meta",
+      "size_bytes": 165,
+      "sha256": "e55c157cfe678e9c3c6f7dabd4a2559f55a2f427f463ef84703a74b5e9d60043"
+    },
+    {
+      "filename": "nvdcve-2.0-2015.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2015.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2015.json.gz",
+      "size_bytes": 4214832,
+      "sha256": "f3d68da66795888050936bdc49f91381d510211e396355952c9af6886e0fcb1a",
+      "decompressed_json_size_bytes": 55308150,
+      "decompressed_json_sha256": "d55f483141c6b53288b20f23115ba25f88a12028d13fd42f35434f3a36ba05c7",
+      "meta_last_modified": "2026-12-10T03:07:01-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2016.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2016.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2016.meta",
+      "size_bytes": 165,
+      "sha256": "c08c3469c341875889d88a26a7ad2c044be87a33f53734ab40ea4911a08ab618"
+    },
+    {
+      "filename": "nvdcve-2.0-2016.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2016.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2016.json.gz",
+      "size_bytes": 5172256,
+      "sha256": "7e50f4820785f73999c91831e3953474ef54962addc076fa5bcb06062832fcdd",
+      "decompressed_json_size_bytes": 70304271,
+      "decompressed_json_sha256": "681bc47fef4d92e202dbad5f3ddd21300005de0d5764214c0e34e47bd6f3a247",
+      "meta_last_modified": "2026-12-10T03:06:53-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2017.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2017.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2017.meta",
+      "size_bytes": 166,
+      "sha256": "a934e86ec6f47f3e86a8c7e44cdc231995e06b328018cd26fd7aa5a9ddc43dba"
+    },
+    {
+      "filename": "nvdcve-2.0-2017.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2017.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2017.json.gz",
+      "size_bytes": 7711157,
+      "sha256": "569fd76c9f08e79f85b2206052be9cb6d1e5efd9d5e98d72e5f226733d932f9c",
+      "decompressed_json_size_bytes": 101852580,
+      "decompressed_json_sha256": "62eacbd32d8aec6b6282124cceca645aa1152c5619c4edf0c42ddf505fb60d63",
+      "meta_last_modified": "2026-12-10T03:06:43-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2018.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2018.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2018.meta",
+      "size_bytes": 166,
+      "sha256": "a502ff1934abab5fb7df0c245a1090e55b40e83eccf3ae027be019c5d4bb4331"
+    },
+    {
+      "filename": "nvdcve-2.0-2018.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2018.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2018.json.gz",
+      "size_bytes": 8275500,
+      "sha256": "f650fef49cc93a636f957ec19dd0a1e3716a900f70561dea2c3b7bb20c829774",
+      "decompressed_json_size_bytes": 108768868,
+      "decompressed_json_sha256": "a8be903d5a6e0c4b308a1a6a3715d7265322b22cd234a6abe90d7cd7154ae27e",
+      "meta_last_modified": "2026-12-10T03:06:30-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2019.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2019.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2019.meta",
+      "size_bytes": 168,
+      "sha256": "5ab0943dcafd16c39ca5f4881cc96e8cbe1d40689e4e41590af1905d7fe855d4"
+    },
+    {
+      "filename": "nvdcve-2.0-2019.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2019.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2019.json.gz",
+      "size_bytes": 10203937,
+      "sha256": "b1ff79a0632cd160feab595e8e3b108f72f9c57c516f1987ea793b69a6dca0c5",
+      "decompressed_json_size_bytes": 126158206,
+      "decompressed_json_sha256": "9df0b7f97668ba9c61421acf9be00e4458f09f9424333cd46e28b79dd126b86c",
+      "meta_last_modified": "2026-12-10T03:06:08-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2020.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2020.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2020.meta",
+      "size_bytes": 168,
+      "sha256": "41db138ab800764e5fe10d5aa1596e861fb8ddbcc4c1e7e9b050ef13df1ee02a"
+    },
+    {
+      "filename": "nvdcve-2.0-2020.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2020.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2020.json.gz",
+      "size_bytes": 14019156,
+      "sha256": "95558051b16df5a37b2d7112f9d8d1cf3a8bacc43a725797175c49bacb4fab81",
+      "decompressed_json_size_bytes": 165738105,
+      "decompressed_json_sha256": "0dffd0ee118c95d20937f7088bd56d6befeaa778c28444507b03a80be5a6f869",
+      "meta_last_modified": "2026-12-10T03:05:52-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2021.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2021.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2021.meta",
+      "size_bytes": 168,
+      "sha256": "4ccd31143039ac26be78b29171994aa67eed61374cd564eaf2e3034a370fdd51"
+    },
+    {
+      "filename": "nvdcve-2.0-2021.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2021.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2021.json.gz",
+      "size_bytes": 16873425,
+      "sha256": "f9e8830c3d46f829875afa6a32f3d73fcdbd394819f4e3bbf395916b281651ce",
+      "decompressed_json_size_bytes": 197971119,
+      "decompressed_json_sha256": "5268a4531e76bd96df66a99c3b6a08f1f7e33cfed875bebcf19c8fce6f3f69df",
+      "meta_last_modified": "2026-12-10T03:05:31-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2022.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2022.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2022.meta",
+      "size_bytes": 168,
+      "sha256": "8b772037c54c9a7cf3bd6dac7ea115fe9cd74e07ca763a62153d33b3c9674581"
+    },
+    {
+      "filename": "nvdcve-2.0-2022.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2022.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2022.json.gz",
+      "size_bytes": 18470679,
+      "sha256": "6a90f5e86668a1edcdadc75c9da0c7332cf53203e190569c3add1d53f045ed18",
+      "decompressed_json_size_bytes": 217484775,
+      "decompressed_json_sha256": "a5e69c72db3da4f8bdf93f61d2ee07035df671efd202fa20e24d709b0d35b7f4",
+      "meta_last_modified": "2026-12-10T03:05:09-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2023.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2023.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2023.meta",
+      "size_bytes": 168,
+      "sha256": "6c1855c5e5a6a21be47c3d6f568558391a604ed824c09720ac563e46d5083d2f"
+    },
+    {
+      "filename": "nvdcve-2.0-2023.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2023.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2023.json.gz",
+      "size_bytes": 20338332,
+      "sha256": "6f0945582a8c8058b0e47d7b8671a716017d847e656c6932401bc49d6230fda5",
+      "decompressed_json_size_bytes": 248706153,
+      "decompressed_json_sha256": "b27edb624f3081652d50b25dca030a39d80c9bd0f26e693ed1be7e6a33bdbfa9",
+      "meta_last_modified": "2026-12-10T03:04:43-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2024.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2024.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2024.meta",
+      "size_bytes": 168,
+      "sha256": "22b3d76a1f5a5368022ade591a88016bc3b53783692bfd63963d3f7bdfa483d2"
+    },
+    {
+      "filename": "nvdcve-2.0-2024.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2024.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2024.json.gz",
+      "size_bytes": 25226378,
+      "sha256": "07ab43bbd36b7c8c304e4f85ae5b204a2dc5e319e4f4e1690531596943f3e3ef",
+      "decompressed_json_size_bytes": 294863771,
+      "decompressed_json_sha256": "8ceed23274c2c1ab207b6cffcf13a71c2105d9331e8ff25c053bdbf85238224e",
+      "meta_last_modified": "2026-12-10T03:04:12-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2025.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2025.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2025.meta",
+      "size_bytes": 168,
+      "sha256": "483300de4f71539af91be41a7aa43742e1f13ef1d0cd73293047f43ee74145d9"
+    },
+    {
+      "filename": "nvdcve-2.0-2025.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2025.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2025.json.gz",
+      "size_bytes": 25977610,
+      "sha256": "f07e8815681f95511ebe7429e99b0b06e41ea52a7fdf122c56789be1c5cee4ac",
+      "decompressed_json_size_bytes": 296947923,
+      "decompressed_json_sha256": "9c44422852237716174b022066866a5ccc0a01031747d29df3354cd0c158f0c4",
+      "meta_last_modified": "2026-12-10T03:02:43-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-2026.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2026.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2026.meta",
+      "size_bytes": 168,
+      "sha256": "b1961769bee86543852b909b3ad232abb2cd7bdfd7c427adf008e07e37a8dc28"
+    },
+    {
+      "filename": "nvdcve-2.0-2026.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-2026.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2026.json.gz",
+      "size_bytes": 54350855,
+      "sha256": "bf37a270320ad2fb4ddffc0fddec824ee229344799e93a00e0f2859ec865c932",
+      "decompressed_json_size_bytes": 651808388,
+      "decompressed_json_sha256": "66209709796dff21f5482c20f3d688a3a91f8b737b40b5066311e86dfad7b330",
+      "meta_last_modified": "2026-12-10T03:01:40-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-modified.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-modified.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-modified.meta",
+      "size_bytes": 165,
+      "sha256": "368c2ca4362ffa36ad730c24b68d8ce10b6499819de9067aef3096827b674e9d"
+    },
+    {
+      "filename": "nvdcve-2.0-modified.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-modified.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-modified.json.gz",
+      "size_bytes": 5348604,
+      "sha256": "670ffe7bc750f3e62af26258e6e6f861d3ecb58f0d9426c70abed1f6584f09de",
+      "decompressed_json_size_bytes": 69518602,
+      "decompressed_json_sha256": "ee9c581a3e8e972559244d53dd85a0c5cea340aab42a9176a1f77203f1bdb536",
+      "meta_last_modified": "2026-12-10T10:00:08-05:00"
+    },
+    {
+      "filename": "nvdcve-2.0-recent.meta",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-recent.meta",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-recent.meta",
+      "size_bytes": 165,
+      "sha256": "268891bd5b7761894d2011830233b4c78f09d1a1f0ea18694a91df0039cfb9f9"
+    },
+    {
+      "filename": "nvdcve-2.0-recent.json.gz",
+      "local_path": "data/raw/nvd/snapshots/20261212T080957Z/nvdcve-2.0-recent.json.gz",
+      "source_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-recent.json.gz",
+      "size_bytes": 3116691,
+      "sha256": "e62a3fe5512b96ab9d7ea8a4bcf3a91fcb28a3d8e93bad918b7434647abce7f9",
+      "decompressed_json_size_bytes": 40766882,
+      "decompressed_json_sha256": "b289e0001fa15124052e567689d75c284328173d1b4db76ff7a5260d8f17253e",
+      "meta_last_modified": "2026-12-10T10:00:01-05:00"
+    }
+  ]
+}

@@ -131,3 +131,26 @@ def resolve_mitre_attack_license(release_version: str | None = None) -> dict[str
         "source_url": "https://github.com/mitre-attack/attack-stix-data/blob/master/LICENSE",
         "warning": None,
     }
+
+
+def resolve_nvd_license(feed_format: str = "NVD_CVE_2.0") -> dict[str, Any]:
+    """Return official NIST NVD CVE data feed public-domain & attribution metadata."""
+    return {
+        "spdx_id": "US-GOV-PUBLIC-DOMAIN",
+        "upstream_source": f"NIST National Vulnerability Database ({feed_format})",
+        "license_status": "verified_us_gov_public_domain",
+        "attribution_required": True,
+        "attribution_text": (
+            "National Vulnerability Database (NVD) CVE JSON 2.0 feeds: U.S. Government work prepared by NIST "
+            "(17 U.S.C. 105; no domestic copyright). Attribution to NIST/NVD is requested; third-party "
+            "vendor/CNA advisory links, CVSS assignments, and CWE classifications retain source attribution."
+        ),
+        "commercial_use_allowed": True,
+        "share_alike_required": False,
+        "no_derivatives": False,
+        "internal_processing_permitted": True,
+        "redistribution_eligible": True,
+        "redistribution_restriction_reason": "nist_attribution_requested",
+        "source_url": "https://nvd.nist.gov/terms",
+        "warning": None,
+    }

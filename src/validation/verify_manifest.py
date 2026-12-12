@@ -63,8 +63,8 @@ def verify_manifest_artifacts(source_name: str, manifest_path: Path, test_zip_cr
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Verify OSV, CWE, and MITRE snapshot manifests and checksums.")
-    parser.add_argument("--sources", nargs="+", default=["osv", "cwe", "mitre"])
+    parser = argparse.ArgumentParser(description="Verify OSV, NVD, CWE, and MITRE snapshot manifests and checksums.")
+    parser.add_argument("--sources", nargs="+", default=["osv", "nvd", "cwe", "mitre"])
     parser.add_argument("--test-zip-crc", action="store_true")
     parser.add_argument("--output", type=Path, default=REPO_ROOT / "manifests" / "checksum_verification.json")
     args = parser.parse_args()

@@ -1,0 +1,39 @@
+{
+  "generated_utc": "2026-12-12T08:37:49Z",
+  "cortex_adapter_dir": "data/bundles/aion_handoff_p2/d001_adapter",
+  "veritas_adapter_dir": "data/bundles/aion_handoff_p2/veritas_adapter",
+  "prevent_catalog_path": "data/bundles/aion_handoff_p2/prevent_catalog.json",
+  "prevent_schema_version": "prevent.1",
+  "real_sample_sources": {
+    "osv_active_pypi": "PYSEC-2023-10",
+    "osv_withdrawn_pypi": "PYSEC-2006-10",
+    "osv_git_unsupported": "CURL-CVE-2000-0973",
+    "osv_index_skew_sample": "CLSA-2026-1796978448",
+    "nvd_matching_cve": "CVE-2023-24769",
+    "nvd_rejected_cve": "CVE-2023-0039",
+    "cwe_weakness": "CWE-79",
+    "cwe_alt_disagreement": "CWE-1004",
+    "mitre_revoked": "T1066",
+    "mitre_replacement": "T1027.005",
+    "mitre_deprecated": "T1153"
+  },
+  "d001_batch_counts": {
+    "entities": 28,
+    "evidence": 6,
+    "claims": 130
+  },
+  "veritas_batch_counts": {
+    "entities": 27,
+    "evidence": 3,
+    "claims": 149
+  },
+  "v3_transactions": [
+    "data/bundles/aion_handoff_p2/transactions/01-initial-ingestion.json",
+    "data/bundles/aion_handoff_p2/transactions/02-evidence-correction.json",
+    "data/bundles/aion_handoff_p2/transactions/03-withdrawal-and-rejection.json",
+    "data/bundles/aion_handoff_p2/transactions/04-duplicate-delivery.json",
+    "data/bundles/aion_handoff_p2/transactions/05a-veritas-baseline.json",
+    "data/bundles/aion_handoff_p2/transactions/05b-same-scope-contradiction.json",
+    "data/bundles/aion_handoff_p2/transactions/06-unresolved-and-unsupported.json"
+  ]
+}

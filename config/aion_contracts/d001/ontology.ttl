@@ -1,0 +1,132 @@
+# D001 local vocabulary. CORTEX consumes ontology.ttl, the concatenation of this file and shapes.ttl.
+@prefix d: <https://aion.example/cybersecurity/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+d:ontology a owl:Ontology ; owl:versionIRI d:v1 .
+
+# Software ecosystem and configuration inventory
+d:IdentifiedThing a owl:Class .
+d:SoftwareRepository a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:SoftwareComponent a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:Package a owl:Class ; rdfs:subClassOf d:SoftwareComponent ; owl:disjointWith d:PackageVersion .
+d:PackageVersion a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:DependencyOccurrence a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:ConfigurationSetting a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+
+# Vulnerability intelligence
+d:Vulnerability a owl:Class ; rdfs:subClassOf d:IdentifiedThing ; owl:disjointWith d:SecurityAdvisory .
+d:SecurityAdvisory a owl:Class ; rdfs:subClassOf d:IdentifiedThing ; owl:disjointWith d:AdvisoryRevision .
+d:AdvisoryRevision a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:AffectedRange a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:RangeEvent a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:Remediation a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:Weakness a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+
+# Threat intelligence
+d:AttackTechnique a owl:Class ; rdfs:subClassOf d:IdentifiedThing ; owl:disjointWith d:TechniqueRevision .
+d:TechniqueRevision a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:ExplicitTechniqueAssociation a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+
+# Optional ontology-level provenance projection. The AION record and event IDs remain authoritative.
+d:Source a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:SourceSnapshot a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:SourceRecord a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:Evidence a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:Claim a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+d:DerivationReference a owl:Class ; rdfs:subClassOf d:IdentifiedThing .
+
+d:identifier a owl:DatatypeProperty ; rdfs:domain d:IdentifiedThing ; rdfs:range xsd:string .
+d:packageEcosystem a owl:DatatypeProperty ; rdfs:domain d:Package ; rdfs:range xsd:string .
+d:packageName a owl:DatatypeProperty ; rdfs:domain d:Package ; rdfs:range xsd:string .
+d:versionText a owl:DatatypeProperty ; rdfs:domain d:PackageVersion ; rdfs:range xsd:string .
+d:repositoryContainsComponent a owl:ObjectProperty ; rdfs:domain d:SoftwareRepository ; rdfs:range d:SoftwareComponent .
+d:repositoryHasDependency a owl:ObjectProperty ; rdfs:domain d:SoftwareRepository ; rdfs:range d:DependencyOccurrence .
+d:dependencyInRepository a owl:ObjectProperty ; rdfs:domain d:DependencyOccurrence ; rdfs:range d:SoftwareRepository .
+d:dependencyHasChildOccurrence a owl:ObjectProperty ; rdfs:domain d:DependencyOccurrence ; rdfs:range d:DependencyOccurrence .
+d:dependencyResolvesToVersion a owl:ObjectProperty ; rdfs:domain d:DependencyOccurrence ; rdfs:range d:PackageVersion .
+d:versionOfPackage a owl:ObjectProperty ; rdfs:domain d:PackageVersion ; rdfs:range d:Package .
+d:advisoryDescribesVulnerability a owl:ObjectProperty ; rdfs:domain d:SecurityAdvisory ; rdfs:range d:Vulnerability .
+d:revisionOfAdvisory a owl:ObjectProperty ; rdfs:domain d:AdvisoryRevision ; rdfs:range d:SecurityAdvisory .
+d:revisionSupersedesRevision a owl:ObjectProperty ; rdfs:domain d:AdvisoryRevision ; rdfs:range d:AdvisoryRevision .
+d:advisoryRevisionStatus a owl:DatatypeProperty ; rdfs:domain d:AdvisoryRevision ; rdfs:range xsd:string .
+d:advisoryDefinesAffectedRange a owl:ObjectProperty ; rdfs:domain d:AdvisoryRevision ; rdfs:range d:AffectedRange .
+d:rangeRecordedInRevision a owl:ObjectProperty ; rdfs:domain d:AffectedRange ; rdfs:range d:AdvisoryRevision .
+d:affectedRangeTargetsPackage a owl:ObjectProperty ; rdfs:domain d:AffectedRange ; rdfs:range d:Package .
+d:affectedRangeHasEvent a owl:ObjectProperty ; rdfs:domain d:AffectedRange ; rdfs:range d:RangeEvent .
+d:affectedRangeListedVersion a owl:DatatypeProperty ; rdfs:domain d:AffectedRange ; rdfs:range xsd:string .
+d:rangeType a owl:DatatypeProperty ; rdfs:domain d:AffectedRange ; rdfs:range xsd:string .
+d:rangeEventKind a owl:DatatypeProperty ; rdfs:domain d:RangeEvent ; rdfs:range xsd:string .
+d:rangeEventVersion a owl:DatatypeProperty ; rdfs:domain d:RangeEvent ; rdfs:range xsd:string .
+d:rangeEventOrdinal a owl:DatatypeProperty ; rdfs:domain d:RangeEvent ; rdfs:range xsd:integer .
+d:rangeMatchesVersion a owl:ObjectProperty ; rdfs:domain d:AffectedRange ; rdfs:range d:PackageVersion .
+d:vulnerabilityHasWeakness a owl:ObjectProperty ; rdfs:domain d:Vulnerability ; rdfs:range d:Weakness .
+d:vulnerabilityHasRemediation a owl:ObjectProperty ; rdfs:domain d:Vulnerability ; rdfs:range d:Remediation .
+d:settingValue a owl:DatatypeProperty ; rdfs:domain d:ConfigurationSetting ; rdfs:range xsd:string .
+d:revisionOfTechnique a owl:ObjectProperty ; rdfs:domain d:TechniqueRevision ; rdfs:range d:AttackTechnique .
+d:techniqueRevoked a owl:DatatypeProperty ; rdfs:domain d:TechniqueRevision ; rdfs:range xsd:boolean .
+d:techniqueDeprecated a owl:DatatypeProperty ; rdfs:domain d:TechniqueRevision ; rdfs:range xsd:boolean .
+d:techniqueRevisionReplacedBy a owl:ObjectProperty ; rdfs:domain d:TechniqueRevision ; rdfs:range d:TechniqueRevision .
+d:techniqueAssociationReferencesVulnerability a owl:ObjectProperty ; rdfs:domain d:ExplicitTechniqueAssociation ; rdfs:range d:Vulnerability .
+d:techniqueAssociationReferencesTechnique a owl:ObjectProperty ; rdfs:domain d:ExplicitTechniqueAssociation ; rdfs:range d:AttackTechnique .
+d:techniqueAssociationContext a owl:DatatypeProperty ; rdfs:domain d:ExplicitTechniqueAssociation ; rdfs:range xsd:string .
+d:claimSupportedByEvidence a owl:ObjectProperty ; rdfs:domain d:Claim ; rdfs:range d:Evidence .
+d:evidenceDerivedFromSourceRecord a owl:ObjectProperty ; rdfs:domain d:Evidence ; rdfs:range d:SourceRecord .
+d:sourceRecordBelongsToSnapshot a owl:ObjectProperty ; rdfs:domain d:SourceRecord ; rdfs:range d:SourceSnapshot .
+d:snapshotOfSource a owl:ObjectProperty ; rdfs:domain d:SourceSnapshot ; rdfs:range d:Source .
+d:derivationSupportsClaim a owl:ObjectProperty ; rdfs:domain d:DerivationReference ; rdfs:range d:Claim .
+
+# SYNAPSE output terms. Source admission for these terms is disallowed by the domain gate.
+d:vulnerabilityAffectsVersion a owl:ObjectProperty ; rdfs:domain d:Vulnerability ; rdfs:range d:PackageVersion .
+d:repositoryHasTransitiveDependency a owl:ObjectProperty ; rdfs:domain d:SoftwareRepository ; rdfs:range d:DependencyOccurrence .
+d:potentialRepositoryExposure a owl:ObjectProperty ; rdfs:domain d:SoftwareRepository ; rdfs:range d:Vulnerability .
+
+# Portable SHACL Core cardinality subset used by CORTEX.
+@prefix d: <https://aion.example/cybersecurity/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+d:IdentityShape a sh:NodeShape ; sh:targetClass d:IdentifiedThing ;
+  sh:property [ sh:path d:identifier ; sh:minCount 1 ; sh:maxCount 1 ] .
+d:PackageShape a sh:NodeShape ; sh:targetClass d:Package ;
+  sh:property [ sh:path d:packageEcosystem ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:packageName ; sh:minCount 1 ; sh:maxCount 1 ] .
+d:VersionShape a sh:NodeShape ; sh:targetClass d:PackageVersion ;
+  sh:property [ sh:path d:versionText ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:versionOfPackage ; sh:minCount 1 ; sh:maxCount 1 ] .
+d:DependencyShape a sh:NodeShape ; sh:targetClass d:DependencyOccurrence ;
+  sh:property [ sh:path d:dependencyInRepository ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:dependencyResolvesToVersion ; sh:maxCount 1 ] .
+d:AdvisoryShape a sh:NodeShape ; sh:targetClass d:SecurityAdvisory ;
+  sh:property [ sh:path d:advisoryDescribesVulnerability ; sh:minCount 1 ; sh:maxCount 1 ] .
+d:RevisionShape a sh:NodeShape ; sh:targetClass d:AdvisoryRevision ;
+  sh:property [ sh:path d:revisionOfAdvisory ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:advisoryRevisionStatus ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:revisionSupersedesRevision ; sh:maxCount 1 ] .
+d:RangeShape a sh:NodeShape ; sh:targetClass d:AffectedRange ;
+  sh:property [ sh:path d:rangeRecordedInRevision ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:affectedRangeTargetsPackage ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:rangeType ; sh:minCount 1 ; sh:maxCount 1 ] .
+d:EventShape a sh:NodeShape ; sh:targetClass d:RangeEvent ;
+  sh:property [ sh:path d:rangeEventKind ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:rangeEventVersion ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:rangeEventOrdinal ; sh:minCount 1 ; sh:maxCount 1 ] .
+d:TechniqueRevisionShape a sh:NodeShape ; sh:targetClass d:TechniqueRevision ;
+  sh:property [ sh:path d:revisionOfTechnique ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:techniqueRevoked ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:techniqueDeprecated ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:techniqueRevisionReplacedBy ; sh:maxCount 1 ] .
+d:TechniqueAssociationShape a sh:NodeShape ; sh:targetClass d:ExplicitTechniqueAssociation ;
+  sh:property [ sh:path d:techniqueAssociationReferencesVulnerability ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:techniqueAssociationReferencesTechnique ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:techniqueAssociationContext ; sh:minCount 1 ; sh:maxCount 1 ] .
+d:ConfigurationShape a sh:NodeShape ; sh:targetClass d:ConfigurationSetting ;
+  sh:property [ sh:path d:settingValue ; sh:minCount 1 ; sh:maxCount 1 ] .
+d:EvidenceProjectionShape a sh:NodeShape ; sh:targetClass d:Evidence ;
+  sh:property [ sh:path d:evidenceDerivedFromSourceRecord ; sh:minCount 1 ; sh:maxCount 1 ] .
+d:ClaimProjectionShape a sh:NodeShape ; sh:targetClass d:Claim ;
+  sh:property [ sh:path d:claimSupportedByEvidence ; sh:minCount 1 ] .
+d:SourceRecordShape a sh:NodeShape ; sh:targetClass d:SourceRecord ;
+  sh:property [ sh:path d:sourceRecordBelongsToSnapshot ; sh:minCount 1 ; sh:maxCount 1 ] .
+d:SourceSnapshotShape a sh:NodeShape ; sh:targetClass d:SourceSnapshot ;
+  sh:property [ sh:path d:snapshotOfSource ; sh:minCount 1 ; sh:maxCount 1 ] .

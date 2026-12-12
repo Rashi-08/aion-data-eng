@@ -1,0 +1,60 @@
+{
+  "$id": "urn:aion:schema:v1:StructuredTask",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "context_token_budget": {
+      "exclusiveMinimum": 0,
+      "title": "Context Token Budget",
+      "type": "integer"
+    },
+    "entity_ids": {
+      "items": {
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+        "type": "string"
+      },
+      "title": "Entity Ids",
+      "type": "array"
+    },
+    "max_claims": {
+      "exclusiveMinimum": 0,
+      "title": "Max Claims",
+      "type": "integer"
+    },
+    "ontology_version": {
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+      "title": "Ontology Version",
+      "type": "string"
+    },
+    "question": {
+      "minLength": 1,
+      "title": "Question",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "task_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "title": "Task Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "ontology_version",
+    "question",
+    "entity_ids",
+    "max_claims",
+    "context_token_budget"
+  ],
+  "title": "StructuredTask",
+  "type": "object"
+}

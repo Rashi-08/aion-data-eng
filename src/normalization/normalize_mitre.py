@@ -196,6 +196,15 @@ def process_mitre_snapshot(manifest_path: Path) -> Path:
     started_utc = utc_now_iso()
     logger.info("Starting MITRE ATT&CK STIX 2.1 parse & normalize for %s (%s)", snapshot_id, release_label)
 
+    # First pass across lightweight STIX bundles (~66 MB) to capture explicit revoked-by replacement targets
+    revoked_by_map: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for raw in iter_mitre_stix_bundles(pinned_bundles, REPO_ROOT):
+        if raw.stix_type == "relationship" and raw.raw_obj.get("relationship_type") == "revoked-by":
+            s_ref = str(raw.raw_obj.get("source_ref") or "").lower()
+            t_ref = str(raw.raw_obj.get("target_ref") or "").lower()
+            if s_ref and t_ref and t_ref not in revoked_by_map[(raw.domain, s_ref)]:
+                revoked_by_map[(raw.domain, s_ref)].append(t_ref)
+
     cctx_rec = zstd.ZstdCompressor(level=3)
     cctx_rel = zstd.ZstdCompressor(level=3)
 
@@ -238,6 +247,9 @@ def process_mitre_snapshot(manifest_path: Path) -> Path:
                 continue
 
             seen_domain_stix_ids[norm["domain"]].add(norm["stix_id"])
+            norm["revoked_by_refs"] = revoked_by_map.get((norm["domain"], norm["stix_id"].lower()), [])
+            if norm["revoked_by_refs"]:
+                counts["objects_with_revoked_by_replacement"] += 1
             counts["normalized_ok"] += 1
             domain_counts[norm["domain"]] += 1
             type_counts[norm["stix_type"]] += 1

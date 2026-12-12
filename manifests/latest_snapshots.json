@@ -13,5 +13,10 @@
     "snapshot_id": "20261212T072502Z",
     "manifest_path": "manifests/mitre_20261212T072502Z.manifest.json",
     "updated_utc": "2026-12-12T07:27:10Z"
+  },
+  "nvd": {
+    "snapshot_id": "20261212T080957Z",
+    "manifest_path": "manifests/nvd_20261212T080957Z.manifest.json",
+    "updated_utc": "2026-12-12T08:14:55Z"
   }
 }

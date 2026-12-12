@@ -1,0 +1,198 @@
+{
+  "schema_version": "2.0",
+  "domain_id": "cybersecurity",
+  "namespace": "https://aion.example/cybersecurity/",
+  "protected_ids": [
+    "https://aion.example/cybersecurity/identifier",
+    "https://aion.example/cybersecurity/versionOfPackage",
+    "https://aion.example/cybersecurity/advisoryDefinesAffectedRange",
+    "https://aion.example/cybersecurity/affectedRangeTargetsPackage",
+    "https://aion.example/cybersecurity/rangeMatchesVersion"
+  ],
+  "required_cardinalities": [
+    {
+      "class_id": "https://aion.example/cybersecurity/AdvisoryRevision",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/advisoryRevisionStatus"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/AdvisoryRevision",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/revisionOfAdvisory"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/AdvisoryRevision",
+      "maximum": 1,
+      "minimum": null,
+      "predicate_id": "https://aion.example/cybersecurity/revisionSupersedesRevision"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/AffectedRange",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/affectedRangeTargetsPackage"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/AffectedRange",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/rangeRecordedInRevision"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/AffectedRange",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/rangeType"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/Claim",
+      "maximum": null,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/claimSupportedByEvidence"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/ConfigurationSetting",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/settingValue"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/DependencyOccurrence",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/dependencyInRepository"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/DependencyOccurrence",
+      "maximum": 1,
+      "minimum": null,
+      "predicate_id": "https://aion.example/cybersecurity/dependencyResolvesToVersion"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/Evidence",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/evidenceDerivedFromSourceRecord"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/ExplicitTechniqueAssociation",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/techniqueAssociationContext"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/ExplicitTechniqueAssociation",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/techniqueAssociationReferencesTechnique"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/ExplicitTechniqueAssociation",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/techniqueAssociationReferencesVulnerability"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/IdentifiedThing",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/identifier"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/Package",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/packageEcosystem"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/Package",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/packageName"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/PackageVersion",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/versionOfPackage"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/PackageVersion",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/versionText"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/RangeEvent",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/rangeEventKind"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/RangeEvent",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/rangeEventOrdinal"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/RangeEvent",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/rangeEventVersion"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/SecurityAdvisory",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/advisoryDescribesVulnerability"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/SourceRecord",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/sourceRecordBelongsToSnapshot"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/SourceSnapshot",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/snapshotOfSource"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/TechniqueRevision",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/revisionOfTechnique"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/TechniqueRevision",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/techniqueDeprecated"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/TechniqueRevision",
+      "maximum": 1,
+      "minimum": null,
+      "predicate_id": "https://aion.example/cybersecurity/techniqueRevisionReplacedBy"
+    },
+    {
+      "class_id": "https://aion.example/cybersecurity/TechniqueRevision",
+      "maximum": 1,
+      "minimum": 1,
+      "predicate_id": "https://aion.example/cybersecurity/techniqueRevoked"
+    }
+  ],
+  "provenance": {
+    "schema_version": "1.0",
+    "adapter_id": "cybersecurity-p2-d001",
+    "adapter_version": "2.0.0",
+    "ontology_id": "https://aion.example/cybersecurity/ontology",
+    "ontology_version": "https://aion.example/cybersecurity/v1",
+    "format": "turtle",
+    "ontology_sha256": "03012481e3be635f3b12f712357a336e06c6b4750f08bc42e27ee99361d3e8e2",
+    "synthetic": false
+  }
+}

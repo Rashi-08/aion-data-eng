@@ -1,0 +1,408 @@
+{
+  "$defs": {
+    "ClaimEvidenceDependencies": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "evidence_ids"
+      ],
+      "title": "ClaimEvidenceDependencies",
+      "type": "object"
+    },
+    "CortexDiagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_contract",
+            "input_limit",
+            "unauthorized",
+            "file_error",
+            "namespace_collision",
+            "invalid_ontology",
+            "ontology_version_mismatch",
+            "identity_conflict",
+            "disallowed_status",
+            "closed_transaction_time",
+            "source_fingerprint_conflict",
+            "unknown_entity_type",
+            "unknown_predicate",
+            "invalid_domain_range",
+            "missing_required_property",
+            "unresolved_entity",
+            "unresolved_claim",
+            "unresolved_evidence",
+            "unsupported_evidence",
+            "digest_mismatch",
+            "ambiguous_mapping",
+            "suspected_representation_gap",
+            "protected_constraint",
+            "unsupported_construct",
+            "max_cardinality",
+            "disjoint_classes"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "concept_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Concept Id"
+        },
+        "consider_extension": {
+          "default": false,
+          "title": "Consider Extension",
+          "type": "boolean"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "handling": {
+          "minLength": 1,
+          "title": "Handling",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "ontology_version": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ontology Version"
+        },
+        "path": {
+          "default": [],
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "title": "Path",
+          "type": "array"
+        },
+        "record_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Record Id"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "target": {
+          "enum": [
+            "adapter",
+            "ontology",
+            "evidence",
+            "entity",
+            "claim",
+            "batch"
+          ],
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "target",
+        "message",
+        "severity",
+        "handling"
+      ],
+      "title": "CortexDiagnostic",
+      "type": "object"
+    },
+    "EvidenceVerification": {
+      "additionalProperties": false,
+      "properties": {
+        "authenticity": {
+          "const": "unverified",
+          "default": "unverified",
+          "title": "Authenticity",
+          "type": "string"
+        },
+        "evidence_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "integrity": {
+          "enum": [
+            "verified",
+            "unverified",
+            "failed",
+            "not_applicable"
+          ],
+          "title": "Integrity",
+          "type": "string"
+        },
+        "reference": {
+          "enum": [
+            "verified",
+            "unverified",
+            "failed",
+            "not_applicable"
+          ],
+          "title": "Reference",
+          "type": "string"
+        },
+        "semantic_support": {
+          "const": "unverified",
+          "default": "unverified",
+          "title": "Semantic Support",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "reference",
+        "integrity"
+      ],
+      "title": "EvidenceVerification",
+      "type": "object"
+    },
+    "RuleResult": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "record_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Record Id"
+        },
+        "rule": {
+          "enum": [
+            "contract",
+            "identity",
+            "version",
+            "references",
+            "semantics",
+            "constraints",
+            "evidence"
+          ],
+          "title": "Rule",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed",
+            "not_evaluated"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "target": {
+          "enum": [
+            "adapter",
+            "ontology",
+            "evidence",
+            "entity",
+            "claim",
+            "batch"
+          ],
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule",
+        "target",
+        "status"
+      ],
+      "title": "RuleResult",
+      "type": "object"
+    }
+  },
+  "$id": "urn:aion:schema:v2:ValidationDecision",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "claim_evidence": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ClaimEvidenceDependencies"
+      },
+      "title": "Claim Evidence",
+      "type": "array"
+    },
+    "diagnostics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/CortexDiagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "diagnostics_truncated": {
+      "default": false,
+      "title": "Diagnostics Truncated",
+      "type": "boolean"
+    },
+    "domain_id": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Domain Id"
+    },
+    "evidence": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EvidenceVerification"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "ontology_fingerprint": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ontology Fingerprint"
+    },
+    "ontology_version": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ontology Version"
+    },
+    "outcome": {
+      "enum": [
+        "VALIDATED",
+        "QUARANTINED",
+        "REJECTED"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "rules": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RuleResult"
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "outcome"
+  ],
+  "title": "ValidationDecision",
+  "type": "object"
+}

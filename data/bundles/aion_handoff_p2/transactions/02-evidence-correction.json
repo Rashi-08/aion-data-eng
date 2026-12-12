@@ -1,0 +1,3818 @@
+{
+  "schema_version": "3.0",
+  "request_id": "p2:tx2:evidence-correction",
+  "operations": [
+    {
+      "type": "evidence_revised",
+      "evidence": {
+        "kind": "observed",
+        "content": "{\"affected_summary\": [{\"ecosystem\": \"PyPI\", \"name\": \"changedetection-io\", \"ranges\": [{\"events\": [{\"introduced\": \"0\"}, {\"fixed\": \"0.40.1.1\"}], \"type\": \"ECOSYSTEM\"}]}], \"aliases\": [\"CVE-2023-24769\"], \"id\": \"PYSEC-2023-10\", \"modified\": \"2026-12-12T09:00:00Z\", \"withdrawn\": null}",
+        "metadata": {
+          "license": "CC-BY-4.0"
+        },
+        "record": {
+          "schema_version": "1.0",
+          "evidence_id": "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617",
+          "source_id": "source:osv",
+          "source_record_id": "osv:PYSEC-2023-10",
+          "source_fingerprint": {
+            "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+            "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+          },
+          "locator": "https://storage.googleapis.com/osv-vulnerabilities/all.zip#PYSEC-2023-10.json",
+          "excerpt": "{\"affected_summary\": [{\"ecosystem\": \"PyPI\", \"name\": \"changedetection-io\", \"ranges\": [{\"events\": [{\"introduced\": \"0\"}, {\"fixed\": \"0.40.1.1\"}], \"type\": \"ECOSYSTEM\"}]}], \"aliases\": [\"CVE-2023-24769\"], \"id\": \"PYSEC-2023-10\", \"modified\": \"2026-12-12T09:00:00Z\", \"withdrawn\": null}"
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "previous_id": "d001:ev:62252557f2879aba25c8461a8bd84128de95da0443e7dd4674f3b2740b778f3e",
+      "reason": "Source advisory published corrected revision rev2",
+      "source_times": {
+        "published_at": "2023-02-17T22:15:00Z",
+        "modified_at": "2026-12-12T09:00:00Z",
+        "retrieved_at": "2026-12-11T21:09:11Z"
+      }
+    },
+    {
+      "type": "entity_registered",
+      "entity": {
+        "additional_types": [],
+        "record": {
+          "schema_version": "1.0",
+          "entity_id": "d001:revision:773cf69abd3b993bfc9eaa91aaa0fc3e64bd7a9b842ba8e5adebd0f172bace8c",
+          "type_id": "https://aion.example/cybersecurity/AdvisoryRevision",
+          "label": null
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Register entity d001:revision:773cf69abd3b993bfc9eaa91aaa0fc3e64bd7a9b842ba8e5adebd0f172bace8c"
+    },
+    {
+      "type": "entity_registered",
+      "entity": {
+        "additional_types": [],
+        "record": {
+          "schema_version": "1.0",
+          "entity_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+          "type_id": "https://aion.example/cybersecurity/AffectedRange",
+          "label": null
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Register entity d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f"
+    },
+    {
+      "type": "entity_registered",
+      "entity": {
+        "additional_types": [],
+        "record": {
+          "schema_version": "1.0",
+          "entity_id": "d001:range_event:ca5cb09745fc2a578b8f78ed43b9f2619780f31b389323f0a0fd0d134008e135",
+          "type_id": "https://aion.example/cybersecurity/RangeEvent",
+          "label": null
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Register entity d001:range_event:ca5cb09745fc2a578b8f78ed43b9f2619780f31b389323f0a0fd0d134008e135"
+    },
+    {
+      "type": "entity_registered",
+      "entity": {
+        "additional_types": [],
+        "record": {
+          "schema_version": "1.0",
+          "entity_id": "d001:range_event:6344645f1ab0d70ea8025e880a6eb805ca5796f03ed80d08df69d2548aa0f19c",
+          "type_id": "https://aion.example/cybersecurity/RangeEvent",
+          "label": null
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Register entity d001:range_event:6344645f1ab0d70ea8025e880a6eb805ca5796f03ed80d08df69d2548aa0f19c"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:f7101ce3c55f172fc1f50556059d15c16aff4171b1ea6b3d50d9746f4ddf2ba8",
+            "subject_id": "d001:revision:773cf69abd3b993bfc9eaa91aaa0fc3e64bd7a9b842ba8e5adebd0f172bace8c",
+            "predicate_id": "https://aion.example/cybersecurity/identifier",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "osv:PYSEC-2023-10@rev2-corrected"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion identifier"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:431fbd13d611bc60914fdb0dd640a706a43ab175641021de59a6f9048b669808",
+            "subject_id": "d001:revision:773cf69abd3b993bfc9eaa91aaa0fc3e64bd7a9b842ba8e5adebd0f172bace8c",
+            "predicate_id": "https://aion.example/cybersecurity/revisionOfAdvisory",
+            "object": {
+              "kind": "entity",
+              "entity_id": "d001:advisory:c1dbe850fd6a75015391520d832ac99c3fa3cdd033e6182a32d47d35c4332ad2"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion revisionOfAdvisory"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:25ec914a6eec3ddd57f30a84e88ff0298a5791c77988bebfc3d8955903e200ff",
+            "subject_id": "d001:revision:773cf69abd3b993bfc9eaa91aaa0fc3e64bd7a9b842ba8e5adebd0f172bace8c",
+            "predicate_id": "https://aion.example/cybersecurity/advisoryRevisionStatus",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "active"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion advisoryRevisionStatus"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:f25a0a572dcaca99805bfe8b1f09ae509116742cc38b03d3376c6a628567a209",
+            "subject_id": "d001:revision:773cf69abd3b993bfc9eaa91aaa0fc3e64bd7a9b842ba8e5adebd0f172bace8c",
+            "predicate_id": "https://aion.example/cybersecurity/revisionSupersedesRevision",
+            "object": {
+              "kind": "entity",
+              "entity_id": "d001:revision:bd170b9576a9510897ed68c65b0ae1906bf5374b6bf25258681772f59d5b74f3"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion revisionSupersedesRevision"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:16d439f67bc28f3dc43824c8efce9b20dc6479cc565192f30a5b2a2469854691",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/identifier",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "osv:PYSEC-2023-10@rev2-corrected:aff:0"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion identifier"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:b8e1090403d4cf8c63143802bfbd25c448719fac877d344b492715f6da9338d7",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/rangeRecordedInRevision",
+            "object": {
+              "kind": "entity",
+              "entity_id": "d001:revision:773cf69abd3b993bfc9eaa91aaa0fc3e64bd7a9b842ba8e5adebd0f172bace8c"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion rangeRecordedInRevision"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:a897faac09f82aadf920b55cffbca4e68dccc63a1a9a362cbaf4ea02cfd5f3ed",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeTargetsPackage",
+            "object": {
+              "kind": "entity",
+              "entity_id": "d001:package:b26d4907132dad7ccc0ce4b3d3d20697a5d77107ddf99ce52126c7a84b2c6562"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeTargetsPackage"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:27836209c6a8f68bf745f2a32c97d4c79cfc2910176cb303ed4e6c68a6c657e9",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/rangeType",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "ECOSYSTEM"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion rangeType"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:b300b186d760fa6ba9249f4eb3554851280d725232a7af1990cdfc112c514de9",
+            "subject_id": "d001:revision:773cf69abd3b993bfc9eaa91aaa0fc3e64bd7a9b842ba8e5adebd0f172bace8c",
+            "predicate_id": "https://aion.example/cybersecurity/advisoryDefinesAffectedRange",
+            "object": {
+              "kind": "entity",
+              "entity_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion advisoryDefinesAffectedRange"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:9cfe4de11180422bb69cc14573970915d2db471e1cf2bbbeb487bea6b99fa395",
+            "subject_id": "d001:range_event:ca5cb09745fc2a578b8f78ed43b9f2619780f31b389323f0a0fd0d134008e135",
+            "predicate_id": "https://aion.example/cybersecurity/identifier",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f#ev0"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion identifier"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:87a23c52f28743e3e32507889d277fbe2ce3c9a942ffb98053797fa3e1e8e828",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeHasEvent",
+            "object": {
+              "kind": "entity",
+              "entity_id": "d001:range_event:ca5cb09745fc2a578b8f78ed43b9f2619780f31b389323f0a0fd0d134008e135"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeHasEvent"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:ffc645270128fb7c59810d2391881056c34f631e72fd6c1d890343f82d97faea",
+            "subject_id": "d001:range_event:ca5cb09745fc2a578b8f78ed43b9f2619780f31b389323f0a0fd0d134008e135",
+            "predicate_id": "https://aion.example/cybersecurity/rangeEventKind",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "introduced"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion rangeEventKind"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:6f84c4004356f29c329b45f54b02897da12bcdfa2bb4781a3c51ecde84a13b6a",
+            "subject_id": "d001:range_event:ca5cb09745fc2a578b8f78ed43b9f2619780f31b389323f0a0fd0d134008e135",
+            "predicate_id": "https://aion.example/cybersecurity/rangeEventVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion rangeEventVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:b0ee78532bfc5c0491104f01ce30c192d5efcf00e469aadd335c781e33c356f0",
+            "subject_id": "d001:range_event:ca5cb09745fc2a578b8f78ed43b9f2619780f31b389323f0a0fd0d134008e135",
+            "predicate_id": "https://aion.example/cybersecurity/rangeEventOrdinal",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+              "value": "0"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion rangeEventOrdinal"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:28a20448204e180b1cba6c9a174ad799c07d4d7faf6d8c2b81ac7c08686383b6",
+            "subject_id": "d001:range_event:6344645f1ab0d70ea8025e880a6eb805ca5796f03ed80d08df69d2548aa0f19c",
+            "predicate_id": "https://aion.example/cybersecurity/identifier",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f#ev1"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion identifier"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:97ea5a53a3a4365075240d743ab1a8ea2c18421d6daa49daef4903b72ca9aacb",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeHasEvent",
+            "object": {
+              "kind": "entity",
+              "entity_id": "d001:range_event:6344645f1ab0d70ea8025e880a6eb805ca5796f03ed80d08df69d2548aa0f19c"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeHasEvent"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:4b23d2f455b3e97b64ad3e0207943a8b42982573434457710048f4b6641026aa",
+            "subject_id": "d001:range_event:6344645f1ab0d70ea8025e880a6eb805ca5796f03ed80d08df69d2548aa0f19c",
+            "predicate_id": "https://aion.example/cybersecurity/rangeEventKind",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "fixed"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion rangeEventKind"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:d121b7d642bc5419d77df444a892f11d0223ef312d9f9f5cdec114380385b613",
+            "subject_id": "d001:range_event:6344645f1ab0d70ea8025e880a6eb805ca5796f03ed80d08df69d2548aa0f19c",
+            "predicate_id": "https://aion.example/cybersecurity/rangeEventVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.40.1.1"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion rangeEventVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:f11f67a2c02471335ae03754fa61a6d44d2cd9cd870c5705bee0ab73df534a3f",
+            "subject_id": "d001:range_event:6344645f1ab0d70ea8025e880a6eb805ca5796f03ed80d08df69d2548aa0f19c",
+            "predicate_id": "https://aion.example/cybersecurity/rangeEventOrdinal",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+              "value": "1"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion rangeEventOrdinal"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:76d4d46e0a593558ae258468ffd50ad588bcc14d2d300a17f26c9cecf4e8d343",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.38.2"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:1f9b747b6b53dd4a9c9d316a749284b2000272e56309a91bcd28e2240ea258bf",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:97b210afbbf18ba27fcdbb993c2816cbcb1c7968626d135258151c9c2adc5705",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.1"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:4c897660754f4d89c6051f65893f96bc6f1320b4b379ce9c5cebbd75eec39483",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.10"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:dc5f0e851e98f8cfc56401b5bc3bc310a1d13f43b8b96d7fde23591d8b20576c",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.10.post1"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:14ed213f66c5a008a69431689cff6c29ebd6b7ab1eab11759810d9c72296fec2",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.10.post2"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:d7d58d1b35c45887176de8721416a323f0dc07cf9eece400c59152af0df42f29",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.11"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:2d7fd50518c8a9ddf27cc98f8ef0da9f538f2ff44ae5761b79c4fa4d44aa439f",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.12"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:6ffd33a792f7bb5360067f639e177f5de134e9928744e0a106cfe9ba501a3cc5",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.13"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:52a7c8d8a7e61311d172a6d11feb4f1ed5be4ca64044f1b1672186bb481b298f",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.13.1"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:010e4af9ee77e81f8b68d5ba4ba581c995b8c5fd690184dc799ad332465aa83d",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.14"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:e468fd830f25978c634198a115ae26c1dea64bd3ef0c8e83a506e4663ae73d76",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.14.1"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:5e0d55e873628fc0908689389d0fc928c6ab97f2da1c748811c2cba8300a6bf7",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.15"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:332189a94d7a5f54bf13f92a57fa8e33ec78bb0d67bf62589772e5cf9f680d42",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.16"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:25e721d239346266cef949fff07d90ccb9f03e6def8cc1f8312ba77531009753",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.17"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:c911a0e38e55f11e0fde107b4061961c8316a09db8135e7b4083e37e0dbdd4cd",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.17.1"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:cfc6542898975a9125bb3c34b6197b72a659407421bbe827e77cb98a9217a794",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.17.2"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:88494a870b962b7ae1504f8c695c195d135aa95968903764287f3f7d82f0baf8",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.18"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:422aa1811c285c25e10054e5b7e646062ea283ca2ab5cccdcaaab6d194159436",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.19"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:6588ed419b03599829486bb9e06fbfa3ec98f63e6b6952483f7ebb820ea66bbf",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.19.1"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:5321f86498bd73e8e0e354832b8634a1a0c73bffdc0f5887832e5e72f6d7dab9",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.2"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:3bec5c05ac11c88a757c1db3430d7d6db6a818e56c71f57ff1283d8b3b162fa3",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.20"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:7a759b3df53ee11a63fe956b6c8b06c1996b0c3f1e70146ca2c719ae90759cd0",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.20.1"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:246cdcf823db6c281402a96a8b5debb2c1c5f440c5ecc502012e3506cde63570",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.20.2"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:d0315dccb00a51f9d68bc08abaf642a11486fa916d3757314cf3f89e09f6aeb3",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.20.3"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:57ebe16c7cd1d69a967d2f1cd07000d2207f7fbf2fc267671c9009da62caaf8d",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.20.4"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:8cc8fcae4e635337c21b51a039bae3fcefd80c960e3503d7edf46907906a2d2b",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.21"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:dd1a2daad56d2eb108dbfee58068f029fd3c873f1e3950b45b08dcdf067610f4",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.21.1"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:9e84cdf91e8d7a2ff00dd4fbe645e87fa0c6b91bbc0165361aa78ec3e281fa4a",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.22"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:aed214320db615704a44fc2f92d016baa3e59f667b186f9de8d6a42da384f29a",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.22.1"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:84448bc6cf297d26c0fa7000550c855aaab50cf40968696e44c628bff64859b0",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.3"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:601fb02e8ddd0a20a2c15a5e9785018685bcd7548174bc565860392eb3ccef43",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.4"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:a3e120af630b63c271d4724493b9df968878d58328d70ab8f03c231082f9942a",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.5"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:2522e46ad56524d5130ed5e32683f499121575f2c8fde50d7dc44cbba0505ef7",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.6"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:ac7019629ef980aee3b8ea756b5b7023ff217d5283ac1cb7476944ea5b4c9f4c",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.7"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:81df64ccc82026896e7d6ea7b4d42be5a1a5d4f988977f40a4cefe6ce4df6e67",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.8"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:1c0fc44c053da37cb28003d317c3213619704eb4f8a6a1ff0bdf74a2ab5a17c2",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.39.9"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:4a41febd8adc80c3c18b7cf0fc3d53095782e4345d90c4bbafd8e24193638d4d",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.40.0"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:b3401549c866979c327665f327d98b43bd37c4f02021f0ced68c7713b7711d68",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.40.0.1"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:7ed362f7c1d6191d8db361d05b8d5e100cdbc2174e157451316e2cfd56217fc8",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.40.0.2"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:4a8cc3020179c33bb5405047b52b99a49bbfe41e8e4f2cb4b016b6de32d1e777",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.40.0.3"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:55da0d20931cdb6dbff1f4c9adc84e812412f718a16a493ab4b127d64f7adce4",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.40.0.4"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:e390b6a26ade931771066cb07c328526d19a7308d597295b297be8f262d8a05e",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/affectedRangeListedVersion",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "0.40.1.0"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion affectedRangeListedVersion"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {
+            "applicability": {
+              "outcome": "MATCH",
+              "reason": "included by this affected entry",
+              "normalized_version": "0.1",
+              "matched_ranges": [
+                0
+              ],
+              "explicit_match": false,
+              "unsupported_types": []
+            }
+          },
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:4263deaa28ab92d5561fe53a1f8937b298584008299c4cf144add8e77eccbe6c",
+            "subject_id": "d001:range:5ecb31e643181da1c51ff353efbb8a66f819c279436d1adfc769bd3f1a2af79f",
+            "predicate_id": "https://aion.example/cybersecurity/rangeMatchesVersion",
+            "object": {
+              "kind": "entity",
+              "entity_id": "d001:version:b1b6a77fa0f9df7aa7ce9a16913040e0cc16be42be0a126c200bcf6a6052fd62"
+            },
+            "source_id": "source:osv",
+            "source_record_id": "osv:PYSEC-2023-10",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z/rev2-corrected",
+              "content_sha256": "fe25c2a4ea6452065cef5ea3e32860086d096cf8dc1e3a3d11cddc1d5e8e7b10"
+            },
+            "evidence_ids": [
+              "d001:ev:2abb8db15d871577e89aca9f5dc9571006b02e427e859321a26d9704b4556617"
+            ],
+            "extraction_method": "d001-osv-pypi-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:00:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:05:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:00Z",
+          "modified_at": "2026-12-12T09:00:00Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:00:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion rangeMatchesVersion"
+    },
+    {
+      "type": "claim_retracted",
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "claim_id": "d001:claim:8bc2424e12044ba21e9e58c362fbb3f0d004ede73e916a21eba183ca80723f0c",
+      "reason": "Superseding revision rev2-corrected replaces prior rev1 range eligibility"
+    }
+  ]
+}

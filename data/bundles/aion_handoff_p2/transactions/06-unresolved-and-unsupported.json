@@ -1,0 +1,376 @@
+{
+  "schema_version": "3.0",
+  "request_id": "p2:tx6:unresolved-and-unsupported",
+  "operations": [
+    {
+      "type": "evidence_recorded",
+      "evidence": {
+        "kind": "observed",
+        "content": "{\"git_unsupported_advisory\": \"CURL-CVE-2000-0973\", \"osv_modified_csv_skew_id\": \"CLSA-2026-1796978448\", \"unpinned_requirement\": \"requests>=2.0\"}",
+        "metadata": {
+          "resolution_status": "UNRESOLVED_OR_UNSUPPORTED"
+        },
+        "record": {
+          "schema_version": "1.0",
+          "evidence_id": "d001:ev:904d5ddd68ca51f1fe2ea86f3801ff356b928910ac352595a16cd801221c9447",
+          "source_id": "source:osv-unresolved",
+          "source_record_id": "osv:CURL-CVE-2000-0973",
+          "source_fingerprint": {
+            "snapshot_id": "osv:20261211T202925Z",
+            "content_sha256": "bee1c1e880d3dd3a3c517600963d3ae7c310f6b7d97305197b340469211ffef3"
+          },
+          "locator": "https://storage.googleapis.com/osv-vulnerabilities/all.zip#CURL-CVE-2000-0973.json",
+          "excerpt": "{\"git_unsupported_advisory\": \"CURL-CVE-2000-0973\", \"osv_modified_csv_skew_id\": \"CLSA-2026-1796978448\", \"unpinned_requirement\": \"requests>=2.0\"}"
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "previous_id": null,
+      "reason": "Capture immutable source bytes for osv:CURL-CVE-2000-0973",
+      "source_times": {
+        "published_at": "2000-10-13T08:00:00Z",
+        "modified_at": "2026-10-25T01:05:09.417782Z",
+        "retrieved_at": "2026-12-11T21:09:11Z"
+      }
+    },
+    {
+      "type": "entity_registered",
+      "entity": {
+        "additional_types": [],
+        "record": {
+          "schema_version": "1.0",
+          "entity_id": "d001:vulnerability:e0d5f6ef0b97934148a6a273b1bc76b52a41ad9e009b959ab9af473d4b0ff2b3",
+          "type_id": "https://aion.example/cybersecurity/Vulnerability",
+          "label": null
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Register entity d001:vulnerability:e0d5f6ef0b97934148a6a273b1bc76b52a41ad9e009b959ab9af473d4b0ff2b3"
+    },
+    {
+      "type": "entity_registered",
+      "entity": {
+        "additional_types": [],
+        "record": {
+          "schema_version": "1.0",
+          "entity_id": "d001:advisory:e0d5f6ef0b97934148a6a273b1bc76b52a41ad9e009b959ab9af473d4b0ff2b3",
+          "type_id": "https://aion.example/cybersecurity/SecurityAdvisory",
+          "label": null
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Register entity d001:advisory:e0d5f6ef0b97934148a6a273b1bc76b52a41ad9e009b959ab9af473d4b0ff2b3"
+    },
+    {
+      "type": "entity_registered",
+      "entity": {
+        "additional_types": [],
+        "record": {
+          "schema_version": "1.0",
+          "entity_id": "d001:revision:62a4bad3b4a923f61fdb654adae005820e7c2d256a792d294cdf70deb98f3c9f",
+          "type_id": "https://aion.example/cybersecurity/AdvisoryRevision",
+          "label": null
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Register entity d001:revision:62a4bad3b4a923f61fdb654adae005820e7c2d256a792d294cdf70deb98f3c9f"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:affe9e49b46987b9967a43a0788c2d0de3b3dcf20d241a9dec722a8cc3babfb5",
+            "subject_id": "d001:vulnerability:e0d5f6ef0b97934148a6a273b1bc76b52a41ad9e009b959ab9af473d4b0ff2b3",
+            "predicate_id": "https://aion.example/cybersecurity/identifier",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "osv:CURL-CVE-2000-0973"
+            },
+            "source_id": "source:osv-unresolved",
+            "source_record_id": "osv:CURL-CVE-2000-0973",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z",
+              "content_sha256": "bee1c1e880d3dd3a3c517600963d3ae7c310f6b7d97305197b340469211ffef3"
+            },
+            "evidence_ids": [
+              "d001:ev:904d5ddd68ca51f1fe2ea86f3801ff356b928910ac352595a16cd801221c9447"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "unknown"
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:25:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2000-10-13T08:00:00Z",
+          "modified_at": "2026-10-25T01:05:09.417782Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "unknown"
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion identifier"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:a05f245f08a203636a06f2e79ac44563fdbd1f071b93a68beac2471678f54783",
+            "subject_id": "d001:advisory:e0d5f6ef0b97934148a6a273b1bc76b52a41ad9e009b959ab9af473d4b0ff2b3",
+            "predicate_id": "https://aion.example/cybersecurity/identifier",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "osv:CURL-CVE-2000-0973"
+            },
+            "source_id": "source:osv-unresolved",
+            "source_record_id": "osv:CURL-CVE-2000-0973",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z",
+              "content_sha256": "bee1c1e880d3dd3a3c517600963d3ae7c310f6b7d97305197b340469211ffef3"
+            },
+            "evidence_ids": [
+              "d001:ev:904d5ddd68ca51f1fe2ea86f3801ff356b928910ac352595a16cd801221c9447"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "unknown"
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:25:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2000-10-13T08:00:00Z",
+          "modified_at": "2026-10-25T01:05:09.417782Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "unknown"
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion identifier"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:d81427b97ff755d606e0e764e7eafa5dc66cc061b4a0519f0a53224afddd0e05",
+            "subject_id": "d001:advisory:e0d5f6ef0b97934148a6a273b1bc76b52a41ad9e009b959ab9af473d4b0ff2b3",
+            "predicate_id": "https://aion.example/cybersecurity/advisoryDescribesVulnerability",
+            "object": {
+              "kind": "entity",
+              "entity_id": "d001:vulnerability:e0d5f6ef0b97934148a6a273b1bc76b52a41ad9e009b959ab9af473d4b0ff2b3"
+            },
+            "source_id": "source:osv-unresolved",
+            "source_record_id": "osv:CURL-CVE-2000-0973",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z",
+              "content_sha256": "bee1c1e880d3dd3a3c517600963d3ae7c310f6b7d97305197b340469211ffef3"
+            },
+            "evidence_ids": [
+              "d001:ev:904d5ddd68ca51f1fe2ea86f3801ff356b928910ac352595a16cd801221c9447"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "unknown"
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:25:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2000-10-13T08:00:00Z",
+          "modified_at": "2026-10-25T01:05:09.417782Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "unknown"
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion advisoryDescribesVulnerability"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:4401f0eaf4d914e24b9e5e2fa3d6c4294576204e70b164a001f5450b09d3e066",
+            "subject_id": "d001:revision:62a4bad3b4a923f61fdb654adae005820e7c2d256a792d294cdf70deb98f3c9f",
+            "predicate_id": "https://aion.example/cybersecurity/identifier",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "osv:CURL-CVE-2000-0973@unverified"
+            },
+            "source_id": "source:osv-unresolved",
+            "source_record_id": "osv:CURL-CVE-2000-0973",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z",
+              "content_sha256": "bee1c1e880d3dd3a3c517600963d3ae7c310f6b7d97305197b340469211ffef3"
+            },
+            "evidence_ids": [
+              "d001:ev:904d5ddd68ca51f1fe2ea86f3801ff356b928910ac352595a16cd801221c9447"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "unknown"
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:25:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2000-10-13T08:00:00Z",
+          "modified_at": "2026-10-25T01:05:09.417782Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "unknown"
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion identifier"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:4f384e61571ce99f0ff26971821f928c507ebbd4d4d7871cb6afe163b5b6ece9",
+            "subject_id": "d001:revision:62a4bad3b4a923f61fdb654adae005820e7c2d256a792d294cdf70deb98f3c9f",
+            "predicate_id": "https://aion.example/cybersecurity/revisionOfAdvisory",
+            "object": {
+              "kind": "entity",
+              "entity_id": "d001:advisory:e0d5f6ef0b97934148a6a273b1bc76b52a41ad9e009b959ab9af473d4b0ff2b3"
+            },
+            "source_id": "source:osv-unresolved",
+            "source_record_id": "osv:CURL-CVE-2000-0973",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z",
+              "content_sha256": "bee1c1e880d3dd3a3c517600963d3ae7c310f6b7d97305197b340469211ffef3"
+            },
+            "evidence_ids": [
+              "d001:ev:904d5ddd68ca51f1fe2ea86f3801ff356b928910ac352595a16cd801221c9447"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "unknown"
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:25:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2000-10-13T08:00:00Z",
+          "modified_at": "2026-10-25T01:05:09.417782Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "unknown"
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion revisionOfAdvisory"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:b4323355953c831addc9daa7d81275ab584387fbce0cc4cb33019af21bb076d3",
+            "subject_id": "d001:revision:62a4bad3b4a923f61fdb654adae005820e7c2d256a792d294cdf70deb98f3c9f",
+            "predicate_id": "https://aion.example/cybersecurity/advisoryRevisionStatus",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "unverified"
+            },
+            "source_id": "source:osv-unresolved",
+            "source_record_id": "osv:CURL-CVE-2000-0973",
+            "source_fingerprint": {
+              "snapshot_id": "osv:20261211T202925Z",
+              "content_sha256": "bee1c1e880d3dd3a3c517600963d3ae7c310f6b7d97305197b340469211ffef3"
+            },
+            "evidence_ids": [
+              "d001:ev:904d5ddd68ca51f1fe2ea86f3801ff356b928910ac352595a16cd801221c9447"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "unknown"
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:25:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2000-10-13T08:00:00Z",
+          "modified_at": "2026-10-25T01:05:09.417782Z",
+          "retrieved_at": "2026-12-11T21:09:11Z"
+        },
+        "validity": {
+          "kind": "unknown"
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/v1",
+      "reason": "Record source assertion advisoryRevisionStatus"
+    }
+  ]
+}

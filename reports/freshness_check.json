@@ -1,10 +1,10 @@
 {
-  "checked_utc": "2026-12-12T07:34:50Z",
+  "checked_utc": "2026-12-12T08:43:54Z",
   "sources": {
     "osv": {
       "source": "osv",
       "snapshot_id": "20261211T202925Z",
-      "checked_utc": "2026-12-12T07:34:53Z",
+      "checked_utc": "2026-12-12T08:44:00Z",
       "is_stale": true,
       "local": {
         "x_goog_generation": "1797020366153789",
@@ -14,21 +14,37 @@
         "modified_csv_latest_entry": "2026-12-11T21:01:09.824523067Z"
       },
       "remote": {
-        "x_goog_generation": "1797060872136591",
-        "etag": "\"a1634c3356189231edfe30bb9969aa72\"",
-        "last_modified": "Sat, 12 Dec 2026 07:34:32 GMT",
-        "content_length": "3335608263",
-        "modified_csv_x_goog_generation": "1797060815643997",
-        "modified_csv_latest_entry": "2026-12-12T07:32:49.183939389Z"
+        "x_goog_generation": "1797064471811682",
+        "etag": "\"cbebb2790ad17655b55cc8516a2fdb2d\"",
+        "last_modified": "Sat, 12 Dec 2026 08:34:31 GMT",
+        "content_length": "3344512292",
+        "modified_csv_x_goog_generation": "1797064415236238",
+        "modified_csv_latest_entry": "2026-12-12T08:30:09.695494056Z"
       },
-      "new_or_modified_entries_since_all_zip": 7650,
-      "new_or_modified_entries_since_modified_csv": 7337,
+      "new_or_modified_entries_since_all_zip": 28974,
+      "new_or_modified_entries_since_modified_csv": 28662,
       "delta_scan_capped": false
+    },
+    "nvd": {
+      "source": "nvd",
+      "snapshot_id": "20261212T080957Z",
+      "checked_utc": "2026-12-12T08:44:10Z",
+      "is_stale": false,
+      "local": {
+        "modified_last_modified": "2026-12-10T10:00:08-05:00",
+        "modified_sha256": "ee9c581a3e8e972559244d53dd85a0c5cea340aab42a9176a1f77203f1bdb536",
+        "api_total_results": 445487
+      },
+      "remote": {
+        "modified_last_modified": "2026-12-10T10:00:08-05:00",
+        "modified_sha256": "ee9c581a3e8e972559244d53dd85a0c5cea340aab42a9176a1f77203f1bdb536",
+        "api_total_results": 445487
+      }
     },
     "cwe": {
       "source": "cwe",
       "snapshot_id": "20261212T071640Z",
-      "checked_utc": "2026-12-12T07:34:56Z",
+      "checked_utc": "2026-12-12T08:44:13Z",
       "is_stale": false,
       "local": {
         "catalog_version": "5.0",
@@ -47,7 +63,7 @@
     "mitre": {
       "source": "mitre",
       "snapshot_id": "20261212T072502Z",
-      "checked_utc": "2026-12-12T07:34:57Z",
+      "checked_utc": "2026-12-12T08:44:13Z",
       "is_stale": false,
       "local_domain_versions": {
         "x-mitre-collection--1f5f1533-f617-4ca8-9ab4-6a02367fa019": "20.1",

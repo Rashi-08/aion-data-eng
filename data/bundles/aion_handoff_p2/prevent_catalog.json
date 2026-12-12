@@ -1,0 +1,23 @@
+{
+  "schema_version": "prevent.1",
+  "catalog_id": "aion:p2:prevent-catalog-v1",
+  "changes": [
+    {
+      "change_id": "chg:remove-checkout-egress",
+      "engineering_change": "Disable egress proxy allowlist control on checkout API deployment.",
+      "kind": "omit_control",
+      "decision_ids": [
+        "dec:checkout-acceptance-1"
+      ],
+      "control_id": "ctrl:egress-proxy-allowlist"
+    },
+    {
+      "change_id": "chg:unmapped-proxy-mode",
+      "engineering_change": "Switch checkout egress routing to unmapped profile.",
+      "kind": "unknown_configuration",
+      "decision_ids": [
+        "dec:checkout-acceptance-1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "run_id": "20261212T083805Z",
+  "generated_utc": "2026-12-12T08:43:08Z",
+  "snapshots": {
+    "osv": "20261211T202925Z",
+    "nvd": "20261212T080957Z",
+    "cwe": "20261212T071640Z",
+    "mitre": "20261212T072502Z"
+  },
+  "totals": {
+    "osv_records_scanned": 2670858,
+    "osv_to_cwe_explicit_edges": 141760,
+    "nvd_to_cwe_explicit_edges": 403715,
+    "osv_to_nvd_cve_explicit_edges": 223914,
+    "osv_to_nvd_rejected_cve_links": 642,
+    "osv_nvd_cwe_set_differences": 8139,
+    "cwe_observed_example_to_osv_edges": 1195,
+    "cwe_to_attack_via_capec_edges": 69,
+    "shared_capec_bridge_ids": 27,
+    "osv_to_mitre_attack_direct_edges": 0,
+    "nvd_to_mitre_attack_direct_edges": 0
+  },
+  "osv_to_cwe_mapping_usage_breakdown": {
+    "Allowed": 86443,
+    "Allowed-with-Review": 32995,
+    "Discouraged": 21447,
+    "Prohibited": 875
+  },
+  "notes": "No direct CVE->ATT&CK or OSV->ATT&CK associations are invented (ATT&CK STIX 2.1 contains 0 CVE refs and 0 CWE refs). Cross-dataset edges are emitted strictly from explicit source assertions, and CWE disagreements between OSV and NVD are preserved rather than merged.",
+  "outputs": {
+    "osv_to_cwe_explicit": "data/bundles/cross_dataset_mappings_20261212T083805Z/osv_to_cwe_explicit.jsonl.zst",
+    "nvd_to_cwe_explicit": "data/bundles/cross_dataset_mappings_20261212T083805Z/nvd_to_cwe_explicit.jsonl.zst",
+    "osv_to_nvd_cve_explicit": "data/bundles/cross_dataset_mappings_20261212T083805Z/osv_to_nvd_cve_explicit.jsonl.zst",
+    "cwe_observed_examples_to_osv": "data/bundles/cross_dataset_mappings_20261212T083805Z/cwe_observed_examples_to_osv.jsonl.zst",
+    "cwe_to_attack_via_capec": "data/bundles/cross_dataset_mappings_20261212T083805Z/cwe_to_attack_via_capec.jsonl"
+  }
+}

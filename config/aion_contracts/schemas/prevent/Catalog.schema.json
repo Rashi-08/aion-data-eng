@@ -1,0 +1,95 @@
+{
+  "$defs": {
+    "ProposedChange": {
+      "additionalProperties": false,
+      "properties": {
+        "change_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+          "title": "Change Id",
+          "type": "string"
+        },
+        "control_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Control Id"
+        },
+        "decision_ids": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Decision Ids",
+          "type": "array"
+        },
+        "engineering_change": {
+          "minLength": 1,
+          "title": "Engineering Change",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "omit_control",
+            "unknown_configuration",
+            "no_modeled_effect"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "change_id",
+        "engineering_change",
+        "kind",
+        "decision_ids"
+      ],
+      "title": "ProposedChange",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "catalog_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "title": "Catalog Id",
+      "type": "string"
+    },
+    "changes": {
+      "items": {
+        "$ref": "#/$defs/ProposedChange"
+      },
+      "maxItems": 24,
+      "minItems": 1,
+      "title": "Changes",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "prevent.1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "catalog_id",
+    "changes"
+  ],
+  "title": "Catalog",
+  "type": "object"
+}

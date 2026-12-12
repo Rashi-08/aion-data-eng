@@ -48,8 +48,9 @@ def build_cross_dataset_mappings(
     mitre_norm_dir: Path,
     run_id: str | None = None,
     out_dir: Path | None = None,
+    nvd_norm_dir: Path | None = None,
 ) -> Path:
-    """Build explicit, reversible cross-dataset mapping bundles from normalized OSV, CWE, and MITRE records."""
+    """Build explicit, reversible cross-dataset mapping bundles from normalized OSV, NVD, CWE, and MITRE records."""
     rid = run_id or utc_snapshot_id()
     out_dir = out_dir or (REPO_ROOT / "data" / "bundles" / f"cross_dataset_mappings_{rid}")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -61,6 +62,11 @@ def build_cross_dataset_mappings(
     osv_sum = json.loads((osv_norm_dir / "summary.json").read_text(encoding="utf-8"))
     cwe_sum = json.loads((cwe_norm_dir / "summary.json").read_text(encoding="utf-8"))
     mitre_sum = json.loads((mitre_norm_dir / "summary.json").read_text(encoding="utf-8"))
+    nvd_sum = (
+        json.loads((nvd_norm_dir / "summary.json").read_text(encoding="utf-8"))
+        if nvd_norm_dir and (nvd_norm_dir / "summary.json").exists()
+        else None
+    )
 
     # 1. Index CWE catalog
     cwe_by_id: dict[str, dict[str, Any]] = {}
@@ -140,11 +146,50 @@ def build_cross_dataset_mappings(
                         + b"\n"
                     )
 
-    # 4. Stream OSV records to emit explicit OSV->CWE and CWE Observed_Example->OSV links
+    # 3b. Index NVD CVEs and emit explicit NVD -> CWE edges when NVD normalized index exists
+    nvd_by_cve: dict[str, dict[str, Any]] = {}
+    nvd_cwe_edges = 0
+    nvd_cwe_path = out_dir / "nvd_to_cwe_explicit.jsonl.zst"
+    if nvd_norm_dir and (nvd_norm_dir / "identity_index.jsonl.zst").exists():
+        logger.info("Indexing NVD CVE index from %s...", nvd_norm_dir)
+        cctx_nc = zstd.ZstdCompressor(level=3)
+        with nvd_cwe_path.open("wb") as f_nc, cctx_nc.stream_writer(f_nc) as w_nc:
+            for rec in _iter_zst_jsonl(nvd_norm_dir / "identity_index.jsonl.zst"):
+                cid = rec["cve_id"]
+                nvd_by_cve[cid] = {
+                    "cve_id": cid,
+                    "vuln_status": rec.get("vuln_status"),
+                    "is_rejected": bool(rec.get("is_rejected", False)),
+                    "is_disputed": bool(rec.get("is_disputed", False)),
+                    "cwe_ids": rec.get("cwe_ids") or [],
+                    "nvd_hash": rec["original_record_hash"],
+                }
+                for cwe_id in rec.get("cwe_ids") or []:
+                    cmeta = cwe_by_id.get(cwe_id)
+                    nvd_cwe_edges += 1
+                    w_nc.write(
+                        orjson.dumps(
+                            {
+                                "mapping_type": "nvd_weaknesses_cwe",
+                                "confidence": "source_asserted_explicit",
+                                "cve_id": cid,
+                                "nvd_record_hash": rec["original_record_hash"],
+                                "cwe_id": cwe_id,
+                                "cwe_exists_in_catalog": cmeta is not None,
+                                "cwe_mapping_usage": cmeta["mapping_usage"] if cmeta else "UNKNOWN_CWE_ID",
+                                "cwe_record_hash": cmeta["original_record_hash"] if cmeta else None,
+                            }
+                        )
+                        + b"\n"
+                    )
+
+    # 4. Stream OSV records to emit explicit OSV->CWE, CWE Observed_Example->OSV, and OSV<->NVD links
     osv_cwe_path = out_dir / "osv_to_cwe_explicit.jsonl.zst"
     cwe_obs_osv_path = out_dir / "cwe_observed_examples_to_osv.jsonl.zst"
+    osv_nvd_path = out_dir / "osv_to_nvd_cve_explicit.jsonl.zst"
     cctx_oc = zstd.ZstdCompressor(level=3)
     cctx_co = zstd.ZstdCompressor(level=3)
+    cctx_on = zstd.ZstdCompressor(level=3)
 
     counts = Counter()
     cwe_usage_counts = Counter()
@@ -155,6 +200,8 @@ def build_cross_dataset_mappings(
         cctx_oc.stream_writer(f_oc) as w_oc,
         cwe_obs_osv_path.open("wb") as f_co,
         cctx_co.stream_writer(f_co) as w_co,
+        osv_nvd_path.open("wb") as f_on,
+        cctx_on.stream_writer(f_on) as w_on,
     ):
         for rec in _iter_zst_jsonl(osv_norm_dir / "records.jsonl.zst"):
             counts["osv_records_scanned"] += 1
@@ -203,7 +250,7 @@ def build_cross_dataset_mappings(
                     + b"\n"
                 )
 
-            # CWE Observed_Examples CVE -> OSV CVE (primary/alias)
+            # CWE Observed_Examples CVE -> OSV CVE (primary/alias) and OSV CVE -> NVD CVE
             for cve in rec["identifiers"]["cves"]:
                 for ex in cve_to_cwe_examples.get(cve, []):
                     counts["cwe_observed_example_to_osv_edges"] += 1
@@ -223,30 +270,66 @@ def build_cross_dataset_mappings(
                         )
                         + b"\n"
                     )
+                nvd_meta = nvd_by_cve.get(cve)
+                if nvd_meta is not None:
+                    counts["osv_to_nvd_cve_edges"] += 1
+                    if nvd_meta["is_rejected"]:
+                        counts["osv_to_nvd_rejected_cve_links"] += 1
+                    if seen_cwe_for_rec and nvd_meta["cwe_ids"] and seen_cwe_for_rec != set(nvd_meta["cwe_ids"]):
+                        counts["osv_nvd_cwe_set_differences"] += 1
+                    w_on.write(
+                        orjson.dumps(
+                            {
+                                "mapping_type": "osv_alias_cve_to_nvd",
+                                "confidence": "explicit_cve_identifier_match",
+                                "cve_id": cve,
+                                "osv_id": oid,
+                                "osv_id_kind": rec["id_kind"],
+                                "osv_is_withdrawn": bool(rec.get("is_withdrawn", False)),
+                                "osv_cwe_ids": sorted(seen_cwe_for_rec),
+                                "osv_record_hash": osv_hash,
+                                "nvd_vuln_status": nvd_meta["vuln_status"],
+                                "nvd_is_rejected": nvd_meta["is_rejected"],
+                                "nvd_is_disputed": nvd_meta["is_disputed"],
+                                "nvd_cwe_ids": nvd_meta["cwe_ids"],
+                                "nvd_record_hash": nvd_meta["nvd_hash"],
+                            }
+                        )
+                        + b"\n"
+                    )
 
     summary = {
         "run_id": rid,
         "generated_utc": utc_now_iso(),
         "snapshots": {
             "osv": osv_sum["snapshot_id"],
+            "nvd": nvd_sum["snapshot_id"] if nvd_sum else None,
             "cwe": cwe_sum["snapshot_id"],
             "mitre": mitre_sum["snapshot_id"],
         },
         "totals": {
             "osv_records_scanned": counts["osv_records_scanned"],
             "osv_to_cwe_explicit_edges": counts["osv_to_cwe_edges"],
+            "nvd_to_cwe_explicit_edges": nvd_cwe_edges,
+            "osv_to_nvd_cve_explicit_edges": counts["osv_to_nvd_cve_edges"],
+            "osv_to_nvd_rejected_cve_links": counts["osv_to_nvd_rejected_cve_links"],
+            "osv_nvd_cwe_set_differences": counts["osv_nvd_cwe_set_differences"],
             "cwe_observed_example_to_osv_edges": counts["cwe_observed_example_to_osv_edges"],
             "cwe_to_attack_via_capec_edges": cwe_attack_edges,
             "shared_capec_bridge_ids": len(shared_capecs),
             "osv_to_mitre_attack_direct_edges": 0,
+            "nvd_to_mitre_attack_direct_edges": 0,
         },
         "osv_to_cwe_mapping_usage_breakdown": dict(cwe_usage_counts.most_common()),
         "notes": (
             "No direct CVE->ATT&CK or OSV->ATT&CK associations are invented (ATT&CK STIX 2.1 contains 0 CVE refs "
-            "and 0 CWE refs). Cross-dataset edges are emitted strictly from explicit source assertions."
+            "and 0 CWE refs). Cross-dataset edges are emitted strictly from explicit source assertions, and CWE "
+            "disagreements between OSV and NVD are preserved rather than merged."
         ),
         "outputs": {
             "osv_to_cwe_explicit": str(osv_cwe_path.relative_to(REPO_ROOT) if osv_cwe_path.is_relative_to(REPO_ROOT) else osv_cwe_path).replace("\\", "/"),
+            "nvd_to_cwe_explicit": str(nvd_cwe_path.relative_to(REPO_ROOT) if nvd_cwe_path.is_relative_to(REPO_ROOT) else nvd_cwe_path).replace("\\", "/") if nvd_by_cve else None,
+            "osv_to_nvd_cve_explicit": str(osv_nvd_path.relative_to(REPO_ROOT) if osv_nvd_path.is_relative_to(REPO_ROOT) else osv_nvd_path).replace("\\", "/") if nvd_by_cve else None,
             "cwe_observed_examples_to_osv": str(cwe_obs_osv_path.relative_to(REPO_ROOT) if cwe_obs_osv_path.is_relative_to(REPO_ROOT) else cwe_obs_osv_path).replace("\\", "/"),
             "cwe_to_attack_via_capec": str(cwe_attack_path.relative_to(REPO_ROOT) if cwe_attack_path.is_relative_to(REPO_ROOT) else cwe_attack_path).replace("\\", "/"),
         },
@@ -258,7 +341,7 @@ def build_cross_dataset_mappings(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build explicit cross-dataset mappings (OSV, CWE, MITRE).")
+    parser = argparse.ArgumentParser(description="Build explicit cross-dataset mappings (OSV, NVD, CWE, MITRE).")
     parser.add_argument("--run-id", default=None)
     args = parser.parse_args()
 
@@ -266,7 +349,12 @@ def main() -> None:
     osv_dir = REPO_ROOT / "data" / "normalized" / "osv" / latest["osv"]["snapshot_id"]
     cwe_dir = REPO_ROOT / "data" / "normalized" / "cwe" / latest["cwe"]["snapshot_id"]
     mitre_dir = REPO_ROOT / "data" / "normalized" / "mitre" / latest["mitre"]["snapshot_id"]
-    build_cross_dataset_mappings(osv_dir, cwe_dir, mitre_dir, run_id=args.run_id)
+    nvd_dir = (
+        REPO_ROOT / "data" / "normalized" / "nvd" / latest["nvd"]["snapshot_id"]
+        if "nvd" in latest
+        else None
+    )
+    build_cross_dataset_mappings(osv_dir, cwe_dir, mitre_dir, run_id=args.run_id, nvd_norm_dir=nvd_dir)
 
 
 if __name__ == "__main__":

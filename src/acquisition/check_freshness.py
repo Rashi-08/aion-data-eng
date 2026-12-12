@@ -17,6 +17,8 @@ from src.acquisition.common import DEFAULT_TIMEOUT, REPO_ROOT, utc_now_iso, writ
 
 CWE_LATEST_ZIP_URL = "https://cwe.mitre.org/data/xml/cwec_latest.xml.zip"
 MITRE_ATTACK_INDEX_URL = "https://api.github.com/repos/mitre-attack/attack-stix-data/contents/index.json"
+NVD_MODIFIED_META_URL = "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-modified.meta"
+NVD_API_PROBE_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1&startIndex=0"
 
 
 def _http_date_to_iso_utc(http_date: str | None) -> str | None:
@@ -166,13 +168,62 @@ def check_mitre_freshness(mitre_manifest: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def check_nvd_freshness(nvd_manifest: dict[str, Any]) -> dict[str, Any]:
+    """Compare local NVD modified.meta digest/date and API 2.0 totalResults against remote."""
+    local_ver = nvd_manifest.get("source_version", {})
+    local_mod_meta = local_ver.get("feeds", {}).get("nvdcve-2.0-modified", {})
+    local_sha = local_mod_meta.get("meta_uncompressed_sha256")
+    local_mod_dt = local_mod_meta.get("lastModifiedDate")
+    local_total = local_ver.get("api_2_0_probe", {}).get("totalResults")
+
+    meta_resp = requests.get(NVD_MODIFIED_META_URL, timeout=DEFAULT_TIMEOUT)
+    meta_resp.raise_for_status()
+    rem_meta: dict[str, str] = {}
+    for line in meta_resp.text.splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            rem_meta[k.strip()] = v.strip()
+
+    rem_sha = (rem_meta.get("sha256") or "").lower()
+    rem_mod_dt = rem_meta.get("lastModifiedDate")
+    rem_total: int | None = None
+    try:
+        api_r = requests.get(NVD_API_PROBE_URL, timeout=DEFAULT_TIMEOUT)
+        api_r.raise_for_status()
+        rem_total = api_r.json().get("totalResults")
+    except Exception:
+        rem_total = None
+
+    is_stale = (
+        (bool(rem_sha) and rem_sha != local_sha)
+        or (bool(rem_mod_dt) and rem_mod_dt != local_mod_dt)
+        or (rem_total is not None and local_total is not None and rem_total != local_total)
+    )
+    return {
+        "source": "nvd",
+        "snapshot_id": nvd_manifest.get("snapshot_id"),
+        "checked_utc": utc_now_iso(),
+        "is_stale": is_stale,
+        "local": {
+            "modified_last_modified": local_mod_dt,
+            "modified_sha256": local_sha,
+            "api_total_results": local_total,
+        },
+        "remote": {
+            "modified_last_modified": rem_mod_dt,
+            "modified_sha256": rem_sha,
+            "api_total_results": rem_total,
+        },
+    }
+
+
 def load_manifest(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as f:
         return json.load(f)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Check freshness of OSV, CWE, and MITRE snapshots.")
+    parser = argparse.ArgumentParser(description="Check freshness of OSV, NVD, CWE, and MITRE snapshots.")
     parser.add_argument("--no-stream-delta", action="store_true", help="Skip streaming remote modified_id.csv delta.")
     parser.add_argument("--output", type=Path, default=REPO_ROOT / "reports" / "freshness_check.json")
     args = parser.parse_args()
@@ -187,6 +238,10 @@ def main() -> None:
             results["sources"]["osv"] = check_osv_freshness(
                 load_manifest(mpath), stream_delta=not args.no_stream_delta
             )
+    if "nvd" in latest_ptr:
+        mpath = REPO_ROOT / latest_ptr["nvd"]["manifest_path"]
+        if mpath.exists():
+            results["sources"]["nvd"] = check_nvd_freshness(load_manifest(mpath))
     if "cwe" in latest_ptr:
         mpath = REPO_ROOT / latest_ptr["cwe"]["manifest_path"]
         if mpath.exists():

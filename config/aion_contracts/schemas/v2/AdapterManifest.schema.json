@@ -1,0 +1,163 @@
+{
+  "$defs": {
+    "Cardinality": {
+      "additionalProperties": false,
+      "properties": {
+        "class_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+          "title": "Class Id",
+          "type": "string"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "maximum": 256,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "maximum": 256,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "predicate_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+          "title": "Predicate Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "class_id",
+        "predicate_id"
+      ],
+      "title": "Cardinality",
+      "type": "object"
+    },
+    "DomainAdapterManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+          "title": "Adapter Id",
+          "type": "string"
+        },
+        "adapter_version": {
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "format": {
+          "const": "turtle",
+          "title": "Format",
+          "type": "string"
+        },
+        "ontology_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+          "title": "Ontology Id",
+          "type": "string"
+        },
+        "ontology_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Ontology Sha256",
+          "type": "string"
+        },
+        "ontology_version": {
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+          "title": "Ontology Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "synthetic": {
+          "title": "Synthetic",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "adapter_id",
+        "adapter_version",
+        "ontology_id",
+        "ontology_version",
+        "format",
+        "ontology_sha256",
+        "synthetic"
+      ],
+      "title": "DomainAdapterManifest",
+      "type": "object"
+    }
+  },
+  "$id": "urn:aion:schema:v2:AdapterManifest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "domain_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "title": "Domain Id",
+      "type": "string"
+    },
+    "namespace": {
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+      "title": "Namespace",
+      "type": "string"
+    },
+    "protected_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]+$",
+        "type": "string"
+      },
+      "maxItems": 256,
+      "title": "Protected Ids",
+      "type": "array"
+    },
+    "provenance": {
+      "$ref": "#/$defs/DomainAdapterManifest"
+    },
+    "required_cardinalities": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Cardinality"
+      },
+      "maxItems": 256,
+      "title": "Required Cardinalities",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "domain_id",
+    "namespace",
+    "provenance"
+  ],
+  "title": "AdapterManifest",
+  "type": "object"
+}

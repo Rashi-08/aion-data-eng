@@ -38,7 +38,7 @@ def count_and_validate_zst_jsonl(path: Path) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verify normalized .jsonl.zst readability and counts.")
-    parser.add_argument("--sources", nargs="+", default=["osv", "cwe", "mitre"])
+    parser.add_argument("--sources", nargs="+", default=["osv", "nvd", "cwe", "mitre"])
     args = parser.parse_args()
 
     latest = json.loads((REPO_ROOT / "manifests" / "latest_snapshots.json").read_text(encoding="utf-8"))

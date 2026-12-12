@@ -1,5 +1,14 @@
 {
-  "schema_note": "Official dataset/upstream licensing documented from https://google.github.io/osv.dev/data/, https://cwe.mitre.org/about/termsofuse.html, and https://github.com/mitre-attack/attack-stix-data. Records whose upstream prefix or ecosystem cannot be mapped unambiguously are flagged as 'unclear_or_unverified' rather than guessed.",
+  "schema_note": "Official dataset/upstream licensing documented from https://google.github.io/osv.dev/data/, https://nvd.nist.gov/terms, https://cwe.mitre.org/about/termsofuse.html, and https://github.com/mitre-attack/attack-stix-data. Records whose upstream prefix or ecosystem cannot be mapped unambiguously are flagged as 'unclear_or_unverified' rather than guessed.",
+  "nvd_official_terms": {
+    "upstream_source": "NIST National Vulnerability Database (NVD CVE JSON 2.0)",
+    "spdx_id": "US-GOV-PUBLIC-DOMAIN",
+    "attribution_required": true,
+    "commercial_use_allowed": true,
+    "share_alike_required": false,
+    "no_derivatives": false,
+    "reference_url": "https://nvd.nist.gov/terms"
+  },
   "osv_id_prefix_licenses": {
     "GHSA-": {
       "upstream_source": "GitHub Advisory Database",

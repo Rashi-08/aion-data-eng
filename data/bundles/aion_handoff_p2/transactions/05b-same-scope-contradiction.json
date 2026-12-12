@@ -1,0 +1,574 @@
+{
+  "schema_version": "3.0",
+  "request_id": "p2:tx5b:same-scope-contradiction",
+  "operations": [
+    {
+      "type": "evidence_recorded",
+      "evidence": {
+        "kind": "observed",
+        "content": "{\"assessment\": \"assess:checkout-cve\", \"configuration\": \"normal-payment-mode\", \"release\": \"pkg:pypi/changedetection-io@0.1\", \"source_family\": \"appsec-vendor-statement\", \"verdict\": \"not-affected\"}",
+        "metadata": {},
+        "record": {
+          "schema_version": "1.0",
+          "evidence_id": "d001:ev:0893797efcbcd4afbb5bd4ed3e5a7379d41de1abc0b693cea46b7d65b04ac25a",
+          "source_id": "source:independent-appsec-audit",
+          "source_record_id": "checkout-not-affected-statement-2026",
+          "source_fingerprint": {
+            "snapshot_id": "veritas-snap-20261212T092000Z",
+            "content_sha256": "82d76f0610290ce934da0f4588d8e179d1e65a8b27c372b8c03aa4e008fb7c74"
+          },
+          "locator": "veritas-feed:same-scope-contradiction-2026",
+          "excerpt": "{\"assessment\": \"assess:checkout-cve\", \"configuration\": \"normal-payment-mode\", \"release\": \"pkg:pypi/changedetection-io@0.1\", \"source_family\": \"appsec-vendor-statement\", \"verdict\": \"not-affected\"}"
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "previous_id": null,
+      "reason": "Capture immutable source bytes for checkout-not-affected-statement-2026",
+      "source_times": {
+        "published_at": "2026-12-12T09:18:00Z",
+        "modified_at": "2026-12-12T09:18:00Z",
+        "retrieved_at": "2026-12-12T09:20:00Z"
+      }
+    },
+    {
+      "type": "evidence_recorded",
+      "evidence": {
+        "kind": "observed",
+        "content": "{\"cve_id\": \"CVE-2023-24769\", \"cwe_id\": \"CWE-1004\"}",
+        "metadata": {},
+        "record": {
+          "schema_version": "1.0",
+          "evidence_id": "d001:ev:ed05188a8612638762246b45020c53e4cbf3f85dd2ba763cfad88112701e3b65",
+          "source_id": "source:nist-nvd",
+          "source_record_id": "cve:CVE-2023-24769",
+          "source_fingerprint": {
+            "snapshot_id": "nvd:20261212T080957Z",
+            "content_sha256": "40bf233250dc1afb41175db095588cbee0c51add734e80181a13e1fb500847af"
+          },
+          "locator": "https://nvd.nist.gov/vuln/detail/CVE-2023-24769",
+          "excerpt": "{\"cve_id\": \"CVE-2023-24769\", \"cwe_id\": \"CWE-1004\"}"
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "previous_id": null,
+      "reason": "Capture immutable source bytes for cve:CVE-2023-24769",
+      "source_times": {
+        "published_at": "2023-02-17T22:15:14.407Z",
+        "modified_at": "2026-06-17T05:39:50.357Z",
+        "retrieved_at": "2026-12-12T08:14:55Z"
+      }
+    },
+    {
+      "type": "entity_registered",
+      "entity": {
+        "additional_types": [],
+        "record": {
+          "schema_version": "1.0",
+          "entity_id": "stmt:independent-not-affected",
+          "type_id": "https://aion.example/cybersecurity/ApplicabilityStatement",
+          "label": null
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "reason": "Register entity stmt:independent-not-affected"
+    },
+    {
+      "type": "entity_registered",
+      "entity": {
+        "additional_types": [],
+        "record": {
+          "schema_version": "1.0",
+          "entity_id": "d001:weakness:bba75c443caa6afb4adadef271c8b26dc8a66759da34ec63a2c7428ea05720ef",
+          "type_id": "https://aion.example/cybersecurity/Weakness",
+          "label": null
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "reason": "Register entity d001:weakness:bba75c443caa6afb4adadef271c8b26dc8a66759da34ec63a2c7428ea05720ef"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:c462d3628db1f9453f78ac9d29d4dd6932574b73e441ed69c152ab549fa3df4e",
+            "subject_id": "stmt:independent-not-affected",
+            "predicate_id": "https://aion.example/cybersecurity/identifier",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "stmt:independent-not-affected"
+            },
+            "source_id": "source:independent-appsec-audit",
+            "source_record_id": "checkout-not-affected-statement-2026",
+            "source_fingerprint": {
+              "snapshot_id": "veritas-snap-20261212T092000Z",
+              "content_sha256": "82d76f0610290ce934da0f4588d8e179d1e65a8b27c372b8c03aa4e008fb7c74"
+            },
+            "evidence_ids": [
+              "d001:ev:0893797efcbcd4afbb5bd4ed3e5a7379d41de1abc0b693cea46b7d65b04ac25a"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:18:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:20:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2026-12-12T09:18:00Z",
+          "modified_at": "2026-12-12T09:18:00Z",
+          "retrieved_at": "2026-12-12T09:20:00Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:18:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "reason": "Record source assertion identifier"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:1831b3dc5cc2ae95fb5ded29c0a961651b3701af036a66aa2028c343530cb8f6",
+            "subject_id": "stmt:independent-not-affected",
+            "predicate_id": "https://aion.example/cybersecurity/statementForAssessment",
+            "object": {
+              "kind": "entity",
+              "entity_id": "assess:checkout-cve"
+            },
+            "source_id": "source:independent-appsec-audit",
+            "source_record_id": "checkout-not-affected-statement-2026",
+            "source_fingerprint": {
+              "snapshot_id": "veritas-snap-20261212T092000Z",
+              "content_sha256": "82d76f0610290ce934da0f4588d8e179d1e65a8b27c372b8c03aa4e008fb7c74"
+            },
+            "evidence_ids": [
+              "d001:ev:0893797efcbcd4afbb5bd4ed3e5a7379d41de1abc0b693cea46b7d65b04ac25a"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:18:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:20:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2026-12-12T09:18:00Z",
+          "modified_at": "2026-12-12T09:18:00Z",
+          "retrieved_at": "2026-12-12T09:20:00Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:18:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "reason": "Record source assertion statementForAssessment"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:3c586f2b62f0f63774d00b7c5ef41b6ca3c8ec08c04f044f0dac0d11afcb54d7",
+            "subject_id": "stmt:independent-not-affected",
+            "predicate_id": "https://aion.example/cybersecurity/statementRelease",
+            "object": {
+              "kind": "entity",
+              "entity_id": "d001:version:b1b6a77fa0f9df7aa7ce9a16913040e0cc16be42be0a126c200bcf6a6052fd62"
+            },
+            "source_id": "source:independent-appsec-audit",
+            "source_record_id": "checkout-not-affected-statement-2026",
+            "source_fingerprint": {
+              "snapshot_id": "veritas-snap-20261212T092000Z",
+              "content_sha256": "82d76f0610290ce934da0f4588d8e179d1e65a8b27c372b8c03aa4e008fb7c74"
+            },
+            "evidence_ids": [
+              "d001:ev:0893797efcbcd4afbb5bd4ed3e5a7379d41de1abc0b693cea46b7d65b04ac25a"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:18:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:20:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2026-12-12T09:18:00Z",
+          "modified_at": "2026-12-12T09:18:00Z",
+          "retrieved_at": "2026-12-12T09:20:00Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:18:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "reason": "Record source assertion statementRelease"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:71fee19f7898661360b0d79d102457ff5ca6a1408c82522c823bef412373096e",
+            "subject_id": "stmt:independent-not-affected",
+            "predicate_id": "https://aion.example/cybersecurity/statementConfiguration",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "normal-payment-mode"
+            },
+            "source_id": "source:independent-appsec-audit",
+            "source_record_id": "checkout-not-affected-statement-2026",
+            "source_fingerprint": {
+              "snapshot_id": "veritas-snap-20261212T092000Z",
+              "content_sha256": "82d76f0610290ce934da0f4588d8e179d1e65a8b27c372b8c03aa4e008fb7c74"
+            },
+            "evidence_ids": [
+              "d001:ev:0893797efcbcd4afbb5bd4ed3e5a7379d41de1abc0b693cea46b7d65b04ac25a"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:18:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:20:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2026-12-12T09:18:00Z",
+          "modified_at": "2026-12-12T09:18:00Z",
+          "retrieved_at": "2026-12-12T09:20:00Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:18:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "reason": "Record source assertion statementConfiguration"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:f5bc117cfae50325281f16141c5f85f79b8174d9c03236ab9f78727069d555db",
+            "subject_id": "stmt:independent-not-affected",
+            "predicate_id": "https://aion.example/cybersecurity/statementVerdict",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "not-affected"
+            },
+            "source_id": "source:independent-appsec-audit",
+            "source_record_id": "checkout-not-affected-statement-2026",
+            "source_fingerprint": {
+              "snapshot_id": "veritas-snap-20261212T092000Z",
+              "content_sha256": "82d76f0610290ce934da0f4588d8e179d1e65a8b27c372b8c03aa4e008fb7c74"
+            },
+            "evidence_ids": [
+              "d001:ev:0893797efcbcd4afbb5bd4ed3e5a7379d41de1abc0b693cea46b7d65b04ac25a"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:18:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:20:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2026-12-12T09:18:00Z",
+          "modified_at": "2026-12-12T09:18:00Z",
+          "retrieved_at": "2026-12-12T09:20:00Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:18:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "reason": "Record source assertion statementVerdict"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:453555f11e0b67a041d42d168b57828be81922ed14b2d69df5c772109cb90be1",
+            "subject_id": "stmt:independent-not-affected",
+            "predicate_id": "https://aion.example/cybersecurity/statementSourceFamily",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "appsec-vendor-statement"
+            },
+            "source_id": "source:independent-appsec-audit",
+            "source_record_id": "checkout-not-affected-statement-2026",
+            "source_fingerprint": {
+              "snapshot_id": "veritas-snap-20261212T092000Z",
+              "content_sha256": "82d76f0610290ce934da0f4588d8e179d1e65a8b27c372b8c03aa4e008fb7c74"
+            },
+            "evidence_ids": [
+              "d001:ev:0893797efcbcd4afbb5bd4ed3e5a7379d41de1abc0b693cea46b7d65b04ac25a"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-12-12T09:18:00Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:20:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2026-12-12T09:18:00Z",
+          "modified_at": "2026-12-12T09:18:00Z",
+          "retrieved_at": "2026-12-12T09:20:00Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-12-12T09:18:00Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "reason": "Record source assertion statementSourceFamily"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:bd2a327a9e61c162bc649ce8c814f1919ef35171836506cd97ae557c1942d6ca",
+            "subject_id": "d001:weakness:bba75c443caa6afb4adadef271c8b26dc8a66759da34ec63a2c7428ea05720ef",
+            "predicate_id": "https://aion.example/cybersecurity/identifier",
+            "object": {
+              "kind": "literal",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "value": "cwe:CWE-1004"
+            },
+            "source_id": "source:nist-nvd",
+            "source_record_id": "cve:CVE-2023-24769",
+            "source_fingerprint": {
+              "snapshot_id": "nvd:20261212T080957Z",
+              "content_sha256": "40bf233250dc1afb41175db095588cbee0c51add734e80181a13e1fb500847af"
+            },
+            "evidence_ids": [
+              "d001:ev:ed05188a8612638762246b45020c53e4cbf3f85dd2ba763cfad88112701e3b65"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-06-17T05:39:50.357Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:20:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:14.407Z",
+          "modified_at": "2026-06-17T05:39:50.357Z",
+          "retrieved_at": "2026-12-12T08:14:55Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-06-17T05:39:50.357Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "reason": "Record source assertion identifier"
+    },
+    {
+      "type": "claim_recorded",
+      "claim": {
+        "observation": {
+          "metadata": {},
+          "record": {
+            "schema_version": "1.0",
+            "claim_id": "d001:claim:f4dc10798bbd35e31101fa3060e7e57423ee05c550aca3cb1dbf9fa3e0195ac0",
+            "subject_id": "d001:vulnerability:1eb709760ad29c8d0325896741c1810e1045fa51c86dd370eb89bd530aec2016",
+            "predicate_id": "https://aion.example/cybersecurity/vulnerabilityHasWeakness",
+            "object": {
+              "kind": "entity",
+              "entity_id": "d001:weakness:bba75c443caa6afb4adadef271c8b26dc8a66759da34ec63a2c7428ea05720ef"
+            },
+            "source_id": "source:nist-nvd",
+            "source_record_id": "cve:CVE-2023-24769",
+            "source_fingerprint": {
+              "snapshot_id": "nvd:20261212T080957Z",
+              "content_sha256": "40bf233250dc1afb41175db095588cbee0c51add734e80181a13e1fb500847af"
+            },
+            "evidence_ids": [
+              "d001:ev:ed05188a8612638762246b45020c53e4cbf3f85dd2ba763cfad88112701e3b65"
+            ],
+            "extraction_method": "aion-p2-normalizer-v1",
+            "epistemic_status": "reported",
+            "valid_time": {
+              "kind": "known",
+              "start": "2026-06-17T05:39:50.357Z",
+              "end": null
+            },
+            "transaction_time": {
+              "recorded_at": "2026-12-12T09:20:00Z",
+              "superseded_at": null
+            },
+            "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+            "contradiction_ids": [],
+            "derivation_ids": []
+          }
+        },
+        "source_times": {
+          "published_at": "2023-02-17T22:15:14.407Z",
+          "modified_at": "2026-06-17T05:39:50.357Z",
+          "retrieved_at": "2026-12-12T08:14:55Z"
+        },
+        "validity": {
+          "kind": "interval",
+          "start": {
+            "kind": "known",
+            "at": "2026-06-17T05:39:50.357Z"
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      },
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "reason": "Record source assertion vulnerabilityHasWeakness"
+    },
+    {
+      "type": "disagreement_recorded",
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "left_id": "d001:claim:9e8ae62b8176c277e072a3d69128e0db27a1444101b30ab70ab115c3363da389",
+      "right_id": "d001:claim:f4dc10798bbd35e31101fa3060e7e57423ee05c550aca3cb1dbf9fa3e0195ac0",
+      "policy_id": "veritas:same-scope-contradiction:1",
+      "reason": "Independent source families disagree on exact same vulnerability weakness classification"
+    },
+    {
+      "type": "epistemic_status_changed",
+      "ontology_version": "https://aion.example/cybersecurity/veritas-v1",
+      "claim_id": "d001:claim:9e8ae62b8176c277e072a3d69128e0db27a1444101b30ab70ab115c3363da389",
+      "status": "disputed",
+      "reason": "Marked disputed pending human security review of conflicting source assertions"
+    }
+  ]
+}

@@ -81,6 +81,19 @@ def normalize_timestamp_utc(raw_value: Any) -> tuple[str | None, str | None, str
     return norm, orig_if_diff, None
 
 
+def normalize_nvd_timestamp_utc(raw_value: Any) -> tuple[str | None, str | None, str | None]:
+    """Normalize an NVD CVE JSON 2.0 timestamp where naive strings are documented UTC per NIST spec.
+
+    Still preserves the exact original string when `Z` or fractional normalization changes it.
+    Never guesses for non-ISO or non-string values.
+    """
+    norm, orig, warn = normalize_timestamp_utc(raw_value)
+    if warn == "timestamp_missing_timezone" and isinstance(raw_value, str):
+        # Per official NVD JSON 2.0 specification, naive timestamps in NVD CVE feeds represent UTC.
+        return normalize_timestamp_utc(raw_value.strip() + "Z")[0], raw_value, None
+    return norm, orig, warn
+
+
 def normalize_identifier(raw_id: Any) -> tuple[str | None, str | None, str]:
     """Normalize CVE and GHSA identifiers to canonical casing while preserving original if altered.
 
