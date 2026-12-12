@@ -123,11 +123,16 @@ def _generic_version_key(raw: str) -> tuple[tuple[int, int | str], ...] | None:
     return tuple(out)
 
 
+_WILDCARD_BOUND_RE = re.compile(r"(?:^|\.)x$|[*?]", re.IGNORECASE)
+
+
 def _compare_versions(a: str, b: str) -> int | None:
     """Compare two concrete CPE versions without naive ASCII comparison (`2.10` > `2.9`)."""
     ua = _unescape_cpe_token(a.strip())
     ub = _unescape_cpe_token(b.strip())
     if not ua or not ub or ua in {"*", "-"} or ub in {"*", "-"}:
+        return None
+    if _WILDCARD_BOUND_RE.search(ua) or _WILDCARD_BOUND_RE.search(ub):
         return None
     sa = SemVerKey.parse(ua)
     sb = SemVerKey.parse(ub)

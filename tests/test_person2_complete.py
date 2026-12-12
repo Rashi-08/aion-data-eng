@@ -39,6 +39,7 @@ from src.parsers.repo_manifest_parser import (
     parse_cyclonedx_sbom,
     parse_package_lock_json,
     parse_requirements_txt,
+    parse_spdx_sbom,
 )
 from src.validation.validate_aion_handoff import SCHEMAS_DIR, validate_with_json_schemas
 
@@ -433,6 +434,156 @@ class TestRepoManifestVeritasAndExporter(unittest.TestCase):
             evaluate_nvd_configurations(bad_cfg, ["cpe:2.3:a:vendor:app:1.0:*:*:*:*:*:*:*"])["outcome"],
             CPEMatchStatus.INVALID_CONFIGURATION.value,
         )
+
+        # 6. Real CVE-2008-2710 (`-` NA bound) and CVE-2000-0084 (`2.x` wildcard bound) must return UNKNOWN, never NO_MATCH
+        cve_2008_2710 = [
+            {
+                "nodes": [
+                    {
+                        "operator": "OR",
+                        "negate": False,
+                        "cpeMatch": [
+                            {"vulnerable": True, "criteria": "cpe:2.3:o:sun:solaris:*:*:sparc:*:*:*:*:*", "versionEndIncluding": "10"},
+                            {"vulnerable": True, "criteria": "cpe:2.3:o:sun:sunos:*:*:*:*:*:*:*:*", "versionEndIncluding": "-"},
+                        ],
+                    }
+                ]
+            }
+        ]
+        self.assertEqual(
+            evaluate_nvd_configurations(cve_2008_2710, ["cpe:2.3:o:sun:sunos:4.1:*:*:*:*:*:*:*"])["outcome"],
+            CPEMatchStatus.UNKNOWN.value,
+        )
+        self.assertEqual(
+            evaluate_nvd_configurations(cve_2008_2710, ["cpe:2.3:o:sun:solaris:9:*:sparc:*:*:*:*:*"])["outcome"],
+            CPEMatchStatus.MATCH.value,
+        )
+        wildcard_bound = [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": True, "criteria": "cpe:2.3:a:v:p:*:*:*:*:*:*:*:*", "versionEndIncluding": "2.x"}]}]}]
+        self.assertEqual(
+            evaluate_nvd_configurations(wildcard_bound, ["cpe:2.3:a:v:p:2.5:*:*:*:*:*:*:*"])["outcome"],
+            CPEMatchStatus.UNKNOWN.value,
+        )
+
+        # 7. Real CVE-2014-7874: node-level operator=AND
+        cve_2014_7874 = [
+            {
+                "nodes": [
+                    {
+                        "operator": "AND",
+                        "negate": False,
+                        "cpeMatch": [
+                            {"vulnerable": True, "criteria": "cpe:2.3:a:hp:system_management_homepage:*:*:*:*:*:*:*:*", "versionEndIncluding": "3.2.2"},
+                            {"vulnerable": True, "criteria": "cpe:2.3:o:hp:hp-ux:b.11.23:*:*:*:*:*:*:*"},
+                        ],
+                    }
+                ]
+            }
+        ]
+        self.assertEqual(
+            evaluate_nvd_configurations(cve_2014_7874, ["cpe:2.3:a:hp:system_management_homepage:3.2.1:*:*:*:*:*:*:*"])["outcome"],
+            CPEMatchStatus.NO_MATCH.value,
+        )
+        self.assertEqual(
+            evaluate_nvd_configurations(
+                cve_2014_7874,
+                ["cpe:2.3:a:hp:system_management_homepage:3.2.1:*:*:*:*:*:*:*", "cpe:2.3:o:hp:hp-ux:b.11.23:*:*:*:*:*:*:*"],
+            )["outcome"],
+            CPEMatchStatus.MATCH.value,
+        )
+
+    def test_osv_pep503_package_match_and_pep440_explicit_list(self) -> None:
+        affected = [
+            {"package": {"ecosystem": "PyPI", "name": "Empty_Entry"}},
+            {
+                "package": {"ecosystem": "PyPI", "name": "Django_Rest_Framework"},
+                "versions": ["1.2"],
+            },
+        ]
+        st_match, _ = evaluate_osv_affected(
+            "1.2.0", affected, target_ecosystem="PyPI", target_package="django-rest-framework"
+        )
+        self.assertEqual(st_match, MatchStatus.MATCH)
+
+        # If one matching affected entry has no ranges/versions (UNKNOWN) and sibling matches, MATCH wins unless INVALID_RANGE
+        multi_aff = [
+            {"package": {"ecosystem": "PyPI", "name": "pkg-a"}},
+            {
+                "package": {"ecosystem": "PyPI", "name": "pkg_a"},
+                "ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "1.0"}, {"fixed": "2.0"}]}],
+            },
+        ]
+        st_multi, _ = evaluate_osv_affected("1.5", multi_aff, target_ecosystem="PyPI", target_package="pkg-a")
+        self.assertEqual(st_multi, MatchStatus.MATCH)
+
+    def test_requirements_continuations_npm_v1_and_spdx_sbom(self) -> None:
+        # 1. pip-compile multiline backslash continuations + --hash + markers + URL ref
+        req_txt = (
+            "urllib3==2.0.7 \\\n"
+            "    --hash=sha256:aaa111 \\\n"
+            "    --hash=sha256:bbb222  # pinned hash\n"
+            "typing-extensions==4.8.0; python_version < '3.12'\n"
+            "custompkg @ https://example.com/custompkg-1.0.whl\n"
+        )
+        parsed_req = parse_requirements_txt(
+            req_txt, repo_url="https://github.com/Org/App", snapshot_id="reqsnap1"
+        )
+        by_name = {o.raw_name: o for o in parsed_req.occurrences}
+        self.assertEqual(by_name["urllib3"].resolution_status, "RESOLVED")
+        self.assertEqual(by_name["urllib3"].canonical_version_purl, "pkg:pypi/urllib3@2.0.7")
+        self.assertEqual(by_name["typing-extensions"].resolution_status, "RESOLVED")
+        self.assertTrue(any("environment_marker_conditional:typing-extensions" in w for w in parsed_req.warnings))
+        self.assertEqual(by_name["custompkg"].unresolved_reason, "url_or_vcs_direct_reference")
+
+        # 2. npm lockfileVersion 1 nested dependencies tree
+        npm_v1 = json.dumps(
+            {
+                "lockfileVersion": 1,
+                "dependencies": {
+                    "express": {
+                        "version": "4.18.2",
+                        "dependencies": {"qs": {"version": "6.11.0"}},
+                    }
+                },
+            }
+        )
+        parsed_v1 = parse_package_lock_json(npm_v1, repo_url="https://github.com/Org/Legacy", snapshot_id="npmsnap1")
+        v1_map = {o.raw_name: o for o in parsed_v1.occurrences}
+        self.assertTrue(v1_map["express"].is_direct)
+        self.assertFalse(v1_map["qs"].is_direct)
+        self.assertEqual(v1_map["qs"].parent_occurrence_keys, ["node_modules/express"])
+
+        # 3. SPDX 2.3 JSON SBOM direct + transitive extraction
+        spdx_doc = json.dumps(
+            {
+                "spdxVersion": "SPDX-2.3",
+                "documentDescribes": ["SPDXRef-RootApp"],
+                "packages": [
+                    {"SPDXID": "SPDXRef-RootApp", "name": "root-app", "versionInfo": "1.0.0"},
+                    {
+                        "SPDXID": "SPDXRef-Express",
+                        "name": "express",
+                        "versionInfo": "4.21.0",
+                        "externalRefs": [{"referenceType": "purl", "referenceLocator": "pkg:npm/express@4.21.0"}],
+                    },
+                    {
+                        "SPDXID": "SPDXRef-Qs",
+                        "name": "qs",
+                        "versionInfo": "6.11.0",
+                        "externalRefs": [{"referenceType": "purl", "referenceLocator": "pkg:npm/qs@6.11.0"}],
+                    },
+                ],
+                "relationships": [
+                    {"spdxElementId": "SPDXRef-RootApp", "relationshipType": "DEPENDS_ON", "relatedSpdxElement": "SPDXRef-Express"},
+                    {"spdxElementId": "SPDXRef-Express", "relationshipType": "DEPENDS_ON", "relatedSpdxElement": "SPDXRef-Qs"},
+                ],
+            }
+        )
+        parsed_spdx = parse_spdx_sbom(spdx_doc, repo_url="https://github.com/Org/App", snapshot_id="spdxsnap1")
+        spdx_map = {o.raw_name: o for o in parsed_spdx.occurrences}
+        self.assertEqual(len(spdx_map), 2)
+        self.assertTrue(spdx_map["express"].is_direct)
+        self.assertFalse(spdx_map["qs"].is_direct)
+        self.assertEqual(spdx_map["qs"].parent_occurrence_keys, ["SPDXRef-Express"])
 
 
 if __name__ == "__main__":

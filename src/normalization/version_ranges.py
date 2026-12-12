@@ -229,6 +229,17 @@ def evaluate_osv_range(
     return _evaluate_events(cand_key, events, rtype, ecosystem)
 
 
+def _canonical_pkg_match(eco: str | None, source_name: str, target_name: str) -> bool:
+    eco_l = (eco or "").split(":", 1)[0].strip().lower()
+    if eco_l == "pypi":
+        return re.sub(r"[-_.]+", "-", source_name.strip().lower()) == re.sub(
+            r"[-_.]+", "-", target_name.strip().lower()
+        )
+    if eco_l in {"npm", "go"}:
+        return source_name.strip().lower() == target_name.strip().lower()
+    return source_name == target_name
+
+
 def evaluate_osv_affected(
     candidate_version: str | None,
     affected_entries: list[dict[str, Any]],
@@ -259,7 +270,7 @@ def evaluate_osv_affected(
 
         if target_ecosystem and eco and eco.split(":", 1)[0].lower() != target_ecosystem.split(":", 1)[0].lower():
             continue
-        if target_package and pname and pname != target_package:
+        if target_package and pname and not _canonical_pkg_match(eco, str(pname), target_package):
             continue
 
         explicit_versions = aff.get("versions") or []
@@ -269,7 +280,19 @@ def evaluate_osv_affected(
             reasons.append("affected_entry_has_no_ranges_or_versions")
             continue
 
+        eco_l = (eco or "").split(":", 1)[0].strip().lower()
+        cand_scheme_key, _ = _parse_version_for_scheme(
+            cand_trimmed, "SEMVER" if eco_l in SEMVER_ECOSYSTEMS else "ECOSYSTEM", eco, allow_zero_floor=False
+        )
         entry_explicit = cand_trimmed in explicit_versions
+        if not entry_explicit and cand_scheme_key is not None and explicit_versions:
+            scheme = "SEMVER" if eco_l in SEMVER_ECOSYSTEMS else "ECOSYSTEM"
+            for ev in explicit_versions:
+                ev_key, _ = _parse_version_for_scheme(str(ev), scheme, eco, allow_zero_floor=False)
+                if ev_key is not None and ev_key == cand_scheme_key:
+                    entry_explicit = True
+                    break
+
         if entry_explicit:
             any_explicit_match = True
             statuses.append(MatchStatus.MATCH)
@@ -289,10 +312,10 @@ def evaluate_osv_affected(
     # Invalid supported range definitions must NOT be masked by positive list matches (DOMAIN_POLICY.md)
     if MatchStatus.INVALID_RANGE in statuses:
         return MatchStatus.INVALID_RANGE, reasons
-    if MatchStatus.UNKNOWN in statuses:
-        return MatchStatus.UNKNOWN, reasons
     if MatchStatus.MATCH in statuses or any_explicit_match:
         return MatchStatus.MATCH, reasons
+    if MatchStatus.UNKNOWN in statuses:
+        return MatchStatus.UNKNOWN, reasons
     if MatchStatus.UNSUPPORTED_RANGE in statuses:
         return MatchStatus.UNSUPPORTED_RANGE, reasons
     return MatchStatus.NO_MATCH, reasons

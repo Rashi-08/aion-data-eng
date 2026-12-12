@@ -58,6 +58,27 @@ def _try_pypi_resolve(name: str, version_raw: str | None) -> tuple[str | None, s
         return pkg_p, None, "UNRESOLVED_VERSION", str(err)
 
 
+def _logical_requirements_lines(content: str) -> list[tuple[int, str]]:
+    """Join backslash line-continuations and strip pip `# comments` / `--hash=...` tokens cleanly."""
+    raw_lines = content.splitlines()
+    logical: list[tuple[int, str]] = []
+    buf = ""
+    start_lineno = 1
+    for lineno, raw in enumerate(raw_lines, start=1):
+        stripped_end = raw.rstrip()
+        if not buf:
+            start_lineno = lineno
+        if stripped_end.endswith("\\"):
+            buf += stripped_end[:-1] + " "
+            continue
+        buf += raw
+        logical.append((start_lineno, buf))
+        buf = ""
+    if buf:
+        logical.append((start_lineno, buf))
+    return logical
+
+
 def parse_requirements_txt(
     content: str,
     *,
@@ -65,13 +86,15 @@ def parse_requirements_txt(
     snapshot_id: str,
     locator: str = "requirements.txt",
 ) -> ParsedRepositorySnapshot:
-    """Parse PyPI requirements.txt; only `==` / `===` exact pins resolve to a PackageVersion."""
+    """Parse PyPI requirements.txt (including line continuations & `--hash=`); only `==`/`===` exact pins resolve."""
     digest = sha256(content.encode("utf-8")).hexdigest()
     occurrences: list[ParsedOccurrence] = []
     warnings: list[str] = []
 
-    for lineno, raw_line in enumerate(content.splitlines(), start=1):
-        line = raw_line.split("#", 1)[0].strip()
+    for lineno, raw_line in _logical_requirements_lines(content):
+        no_comment = re.split(r"(?:^|\s)#", raw_line, maxsplit=1)[0].strip()
+        # Strip inline pip hash/option flags (--hash=..., -e, --no-binary, etc.) following requirement specs
+        line = re.sub(r"\s+--[A-Za-z0-9_-]+(?:=\S+|\s+\S+)?", "", no_comment).strip()
         if not line or line.startswith(("-", "--", "git+", "http:", "https:", "file:")):
             if line and not line.startswith(("-", "--")):
                 warnings.append(f"line_{lineno}:vcs_or_url_requirement_unresolved")
@@ -82,6 +105,9 @@ def parse_requirements_txt(
             warnings.append(f"line_{lineno}:unparseable_requirement:{line}")
             continue
 
+        if req.marker is not None:
+            warnings.append(f"line_{lineno}:environment_marker_conditional:{req.name}:{req.marker}")
+
         exact_ver: str | None = None
         for spec in req.specifier:
             if spec.operator in {"==", "==="} and "*" not in spec.version:
@@ -89,6 +115,8 @@ def parse_requirements_txt(
                 break
 
         pkg_p, ver_p, st, reason = _try_pypi_resolve(req.name, exact_ver)
+        if req.url and exact_ver is None:
+            reason = "url_or_vcs_direct_reference"
         occurrences.append(
             ParsedOccurrence(
                 occurrence_key=f"{locator}:L{lineno}:{req.name}",
@@ -207,6 +235,52 @@ def parse_package_lock_json(
                         occurrences_by_key[cand].parent_occurrence_keys.append(pkg_path)
                     break
 
+    # Fallback for npm lockfileVersion 1 (nested `dependencies` tree without `packages`)
+    if not packages and isinstance(doc.get("dependencies"), dict):
+        def _walk_v1(dep_map: dict[str, Any], prefix: str, parent_key: str | None) -> None:
+            for dep_name, info in dep_map.items():
+                if not isinstance(info, dict):
+                    continue
+                occ_key = f"{prefix}node_modules/{dep_name}"
+                ver_str = info.get("version")
+                pkg_p: str | None = None
+                ver_p: str | None = None
+                st = "RESOLVED"
+                reason: str | None = None
+                try:
+                    pkg_p = package_purl("npm", dep_name)
+                    if not ver_str:
+                        st = "UNRESOLVED_VERSION"
+                        reason = "missing_version_in_lockfile"
+                    else:
+                        ver_p = version_purl(pkg_p, str(ver_str))
+                except ValueError as err:
+                    st = "UNSUPPORTED_ECOSYSTEM" if pkg_p is None else "UNRESOLVED_VERSION"
+                    reason = str(err)
+                occ = occurrences_by_key.get(occ_key)
+                if occ is None:
+                    occ = ParsedOccurrence(
+                        occurrence_key=occ_key,
+                        raw_name=dep_name,
+                        ecosystem="npm",
+                        version_text=str(ver_str) if ver_str else None,
+                        canonical_package_purl=pkg_p,
+                        canonical_version_purl=ver_p,
+                        is_direct=(parent_key is None),
+                        parent_occurrence_keys=[],
+                        resolution_status=st,
+                        unresolved_reason=reason,
+                        raw_line_or_key=occ_key,
+                    )
+                    occurrences_by_key[occ_key] = occ
+                if parent_key and parent_key not in occ.parent_occurrence_keys:
+                    occ.parent_occurrence_keys.append(parent_key)
+                nested = info.get("dependencies")
+                if isinstance(nested, dict):
+                    _walk_v1(nested, f"{occ_key}/", occ_key)
+
+        _walk_v1(doc["dependencies"], "", None)
+
     return ParsedRepositorySnapshot(
         repo_url=repo_url,
         snapshot_id=snapshot_id,
@@ -217,6 +291,25 @@ def parse_package_lock_json(
         occurrences=list(occurrences_by_key.values()),
         warnings=warnings,
     )
+
+
+def _resolve_purl_entry(
+    raw_purl: str,
+    ver: Any,
+    missing_ver_reason: str = "missing_component_version",
+) -> tuple[str, str | None, str | None, str, str | None]:
+    if not raw_purl.startswith("pkg:"):
+        return "UNKNOWN", None, None, "UNSUPPORTED_ECOSYSTEM", "missing_purl"
+    base_purl = raw_purl.split("@", 1)[0].split("?", 1)[0].split("#", 1)[0]
+    eco_part = base_purl[4:].split("/", 1)[0].lower()
+    eco = "PyPI" if eco_part == "pypi" else ("npm" if eco_part == "npm" else eco_part)
+    try:
+        pkg_p = canonical_purl(base_purl)
+        if ver:
+            return eco, pkg_p, version_purl(pkg_p, str(ver)), "RESOLVED", None
+        return eco, pkg_p, None, "UNRESOLVED_VERSION", missing_ver_reason
+    except ValueError as err:
+        return eco, None, None, "UNSUPPORTED_ECOSYSTEM", str(err)
 
 
 def parse_cyclonedx_sbom(
@@ -256,29 +349,7 @@ def parse_cyclonedx_sbom(
         raw_purl = str(c.get("purl") or "")
         ver = c.get("version")
         name = str(c.get("name") or ref)
-        eco = "UNKNOWN"
-        pkg_p: str | None = None
-        ver_p: str | None = None
-        st = "UNSUPPORTED_ECOSYSTEM"
-        reason: str | None = None
-
-        if raw_purl.startswith("pkg:"):
-            base_purl = raw_purl.split("@", 1)[0].split("?", 1)[0].split("#", 1)[0]
-            eco_part = base_purl[4:].split("/", 1)[0].lower()
-            eco = "PyPI" if eco_part == "pypi" else ("npm" if eco_part == "npm" else eco_part)
-            try:
-                pkg_p = canonical_purl(base_purl)
-                if ver:
-                    ver_p = version_purl(pkg_p, str(ver))
-                    st = "RESOLVED"
-                else:
-                    st = "UNRESOLVED_VERSION"
-                    reason = "missing_component_version"
-            except ValueError as err:
-                st = "UNSUPPORTED_ECOSYSTEM"
-                reason = str(err)
-        else:
-            reason = "missing_purl"
+        eco, pkg_p, ver_p, st, reason = _resolve_purl_entry(raw_purl, ver)
 
         occurrences.append(
             ParsedOccurrence(
@@ -308,6 +379,87 @@ def parse_cyclonedx_sbom(
     )
 
 
+def parse_spdx_sbom(
+    content: str,
+    *,
+    repo_url: str,
+    snapshot_id: str,
+    locator: str = "sbom.spdx.json",
+) -> ParsedRepositorySnapshot:
+    """Parse SPDX 2.2/2.3 JSON SBOM preserving EXTERNALREF PURLs and DESCRIBES/DEPENDS_ON edges."""
+    digest = sha256(content.encode("utf-8")).hexdigest()
+    doc = json.loads(content)
+    pkg_map: dict[str, dict[str, Any]] = {}
+    for p in doc.get("packages") or []:
+        if isinstance(p, dict) and p.get("SPDXID"):
+            pkg_map[str(p["SPDXID"])] = p
+
+    direct_ids: set[str] = set()
+    parent_lookup: dict[str, list[str]] = {}
+    root_ids = set(str(x) for x in (doc.get("documentDescribes") or []))
+    for rel in doc.get("relationships") or []:
+        if not isinstance(rel, dict):
+            continue
+        el = str(rel.get("spdxElementId") or "")
+        rtype = str(rel.get("relationshipType") or "").upper()
+        tgt = str(rel.get("relatedSpdxElement") or "")
+        if rtype == "DESCRIBES" and el == "SPDXRef-DOCUMENT" and tgt:
+            root_ids.add(tgt)
+        elif rtype == "DEPENDS_ON" and el and tgt:
+            if el in root_ids or el == "SPDXRef-DOCUMENT":
+                direct_ids.add(tgt)
+            elif tgt in pkg_map:
+                parent_lookup.setdefault(tgt, [])
+                if el not in parent_lookup[tgt]:
+                    parent_lookup[tgt].append(el)
+        elif rtype == "DEPENDENCY_OF" and el and tgt:
+            if tgt in root_ids or tgt == "SPDXRef-DOCUMENT":
+                direct_ids.add(el)
+            elif el in pkg_map:
+                parent_lookup.setdefault(el, [])
+                if tgt not in parent_lookup[el]:
+                    parent_lookup[el].append(tgt)
+
+    occurrences: list[ParsedOccurrence] = []
+    for spdx_id, p in pkg_map.items():
+        if spdx_id in root_ids:
+            continue
+        raw_purl = ""
+        for ext in p.get("externalRefs") or []:
+            if isinstance(ext, dict) and ext.get("referenceType") == "purl":
+                raw_purl = str(ext.get("referenceLocator") or "")
+                break
+        ver = p.get("versionInfo")
+        name = str(p.get("name") or spdx_id)
+        eco, pkg_p, ver_p, st, reason = _resolve_purl_entry(raw_purl, ver)
+        occurrences.append(
+            ParsedOccurrence(
+                occurrence_key=spdx_id,
+                raw_name=name,
+                ecosystem=eco,
+                version_text=str(ver) if ver else None,
+                canonical_package_purl=pkg_p,
+                canonical_version_purl=ver_p,
+                is_direct=(spdx_id in direct_ids) or (not direct_ids and spdx_id not in parent_lookup),
+                parent_occurrence_keys=parent_lookup.get(spdx_id, []),
+                resolution_status=st,
+                unresolved_reason=reason,
+                raw_line_or_key=raw_purl or spdx_id,
+            )
+        )
+
+    return ParsedRepositorySnapshot(
+        repo_url=repo_url,
+        snapshot_id=snapshot_id,
+        manifest_format="spdx-json",
+        locator=locator,
+        raw_content=content,
+        content_sha256=digest,
+        occurrences=occurrences,
+        warnings=[],
+    )
+
+
 def parse_repository_manifest_file(
     path: Path,
     *,
@@ -323,4 +475,6 @@ def parse_repository_manifest_file(
         data = json.loads(content)
         if data.get("bomFormat") == "CycloneDX":
             return parse_cyclonedx_sbom(content, repo_url=repo_url, snapshot_id=snapshot_id, locator=path.name)
+        if data.get("spdxVersion") or "packages" in data:
+            return parse_spdx_sbom(content, repo_url=repo_url, snapshot_id=snapshot_id, locator=path.name)
     return parse_requirements_txt(content, repo_url=repo_url, snapshot_id=snapshot_id, locator=path.name)
